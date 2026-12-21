@@ -1,0 +1,98 @@
+'use client';
+import Image from 'next/image';
+import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, BellSimple, DotsThree, Microphone, PaperPlaneRight, WhatsappLogo } from '@phosphor-icons/react';
+import type { BellCard, BellMessage, BellReply } from '@/lib/bell';
+
+export function BellIcon({ size = 44 }: { size?: number }) {
+  return <span className="grid shrink-0 place-items-center rounded-full bg-gold text-ink" style={{ width: size, height: size }} aria-hidden><BellSimple weight="fill" style={{ width: size * 0.5, height: size * 0.5 }} /></span>;
+}
+
+const START: BellMessage[] = [{ from: 'bell', text: 'Hi, good to see you. What would you like to do tonight?', cards: [{ type: 'quick', options: ['Book a table', 'Order food', 'Track my order'] }] }];
+
+function Cards({ cards, onQuick, disabled }: { cards?: BellCard[]; onQuick: (t: string) => void; disabled: boolean }) {
+  if (!cards?.length) return null;
+  return (
+    <div className="ml-[42px] mt-2 space-y-2">
+      {cards.map((c, i) =>
+        c.type === 'quick' ? (
+          <div key={i} className="flex flex-wrap gap-2">{c.options.map((o) => <button key={o} type="button" disabled={disabled} onClick={() => onQuick(o)} className="rounded-full border border-gold px-3.5 py-2 text-xs font-semibold text-cream hover:bg-gold hover:text-ink disabled:opacity-50">{o}</button>)}</div>
+        ) : c.type === 'link' ? (
+          <Link key={i} href={c.href} className="inline-flex items-center gap-2 rounded-[2px] bg-gold px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.08em] text-ink hover:bg-gold-light">{c.label}<ArrowRight className="size-4" /></Link>
+        ) : (
+          <div key={i} className="flex flex-col gap-3 sm:flex-row">
+            {c.tables.map((t, k) => (
+              <div key={t.number} className={`w-full overflow-hidden rounded-[4px] border bg-rail sm:w-[220px] ${k === 0 ? 'border-gold' : 'border-line'}`}>
+                <div className="relative h-24"><Image src={k === 0 ? '/images/pages/table-view.jpg' : '/images/pages/room.jpg'} alt="" fill sizes="220px" className="object-cover" /></div>
+                <div className="space-y-1 p-3">
+                  <div className="flex items-center justify-between"><p className="font-semibold text-cream">Table {t.number}</p><span className="inline-flex items-center gap-1 text-[0.6875rem] font-semibold text-gold-light"><span className="size-1.5 rounded-full bg-gold" />Free</span></div>
+                  <p className="text-xs text-blush">{t.place}</p><p className="text-xs text-mute">{t.note}</p>
+                  <Link href={t.href} className={`btn btn-sm mt-2 w-full ${k === 0 ? 'btn-gold' : 'btn-outline'}`}>Book table {t.number}</Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        ),
+      )}
+    </div>
+  );
+}
+
+export function BellChat({ phone }: { phone: string }) {
+  const [msgs, setMsgs] = useState<BellMessage[]>(START);
+  const [text, setText] = useState('');
+  const [busy, setBusy] = useState(false);
+  const list = useRef<HTMLDivElement>(null);
+  const session = useRef(typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : String(Date.now()));
+
+  useEffect(() => { list.current?.scrollTo({ top: list.current.scrollHeight, behavior: 'smooth' }); }, [msgs, busy]);
+
+  const send = async (raw: string) => {
+    const t = raw.trim();
+    if (!t || busy) return;
+    const next: BellMessage[] = [...msgs, { from: 'guest', text: t }];
+    setMsgs(next); setText(''); setBusy(true);
+    try {
+      const r = await fetch('/api/bell', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sessionId: session.current, messages: next.map(({ from, text }) => ({ from, text })) }) });
+      const reply = (await r.json()) as BellReply;
+      setMsgs((m) => [...m, { from: 'bell', text: reply.text ?? 'Sorry, something went wrong.', cards: reply.cards }]);
+    } catch {
+      setMsgs((m) => [...m, { from: 'bell', text: `I could not send that. Check your internet and try again, or call ${phone}.` }]);
+    } finally { setBusy(false); }
+  };
+
+  return (
+    <div className="flex h-[calc(100dvh-4.5rem)] flex-col overflow-hidden bg-base lg:h-[720px] lg:rounded-[4px] lg:border lg:border-line">
+      <div className="flex items-center gap-3 bg-deep px-3 py-3 lg:px-6 lg:py-4">
+        <Link href="/" aria-label="Back to home" className="grid size-11 place-items-center lg:hidden"><ArrowLeft className="size-5" /></Link>
+        <BellIcon />
+        <div className="flex-1"><p className="font-semibold text-cream">Bell</p><p className="flex items-center gap-1.5 text-xs text-blush"><span className="size-2 rounded-full bg-green" />Online, replies in seconds</p></div>
+        <a href="https://wa.me/923005550164" target="_blank" rel="noreferrer" aria-label="Continue on WhatsApp" className="grid size-11 place-items-center rounded-full border border-line hover:border-gold"><WhatsappLogo className="size-5" /></a>
+        <button type="button" onClick={() => setMsgs(START)} aria-label="Start again" className="hidden size-11 place-items-center rounded-full border border-line hover:border-gold lg:grid"><DotsThree className="size-5" /></button>
+      </div>
+      <div ref={list} role="log" aria-live="polite" aria-label="Chat with Bell" className="flex-1 space-y-4 overflow-y-auto border-t border-line px-4 py-5 lg:px-7">
+        <p className="text-center text-xs text-mute">Today</p>
+        {msgs.map((m, i) => (
+          <div key={i}>
+            {m.from === 'guest' ? (
+              <div className="flex justify-end"><p className="max-w-[80%] rounded-[12px] bg-gold px-4 py-3 text-sm text-ink sm:max-w-[420px]">{m.text}</p></div>
+            ) : (
+              <div className="flex items-end gap-2.5"><BellIcon size={32} /><p className="max-w-[80%] rounded-[12px] bg-raise px-4 py-3 text-sm text-cream sm:max-w-[440px]">{m.text}</p></div>
+            )}
+            {m.from === 'bell' ? <Cards cards={m.cards} onQuick={send} disabled={busy || i < msgs.length - 1} /> : null}
+          </div>
+        ))}
+        {busy ? <div className="flex items-end gap-2.5"><BellIcon size={32} /><span className="flex gap-1.5 rounded-[12px] bg-raise px-4 py-4" aria-label="Bell is typing">{[0, 1, 2].map((d) => <span key={d} className="size-1.5 animate-pulse rounded-full bg-mute" style={{ animationDelay: `${d * 150}ms` }} />)}</span></div> : null}
+      </div>
+      <form onSubmit={(e) => { e.preventDefault(); send(text); }} className="flex items-center gap-2.5 bg-deep px-3 py-3 lg:px-5 lg:py-4">
+        <label className="flex flex-1 items-center gap-3 rounded-full border border-line bg-rail px-4 py-3 focus-within:border-gold">
+          <span className="sr-only">Message to Bell</span>
+          <input value={text} onChange={(e) => setText(e.target.value)} maxLength={600} placeholder="Type a message to Bell" className="w-full bg-transparent text-sm text-cream outline-none placeholder:text-mute" />
+          <Microphone className="size-5 text-gold" aria-hidden />
+        </label>
+        <button disabled={busy || !text.trim()} aria-label="Send" className="grid size-12 shrink-0 place-items-center rounded-full bg-gold text-ink disabled:opacity-50"><PaperPlaneRight weight="fill" className="size-5" /></button>
+      </form>
+    </div>
+  );
+}
