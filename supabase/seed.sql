@@ -76,6 +76,9 @@ insert into public.branches (restaurant_id, name, slug, address, phone, hours, i
   ) v(name, slug, address, phone, image, open, sort)
   where r.slug = 'ash-rasoi' on conflict do nothing;
 
+-- branch locations, for the delivery map
+update public.branches set lat = v.lat, lng = v.lng from (values ('gulberg', 31.5161, 74.3511), ('dha-phase-5', 31.4627, 74.4093), ('johar-town', 31.4697, 74.2728)) v(slug, lat, lng) where branches.slug = v.slug;
+
 -- ---------- floors: three in Gulberg, one in DHA Phase 5
 insert into public.floors (restaurant_id, branch_id, level, name, description, layout_key)
   select b.restaurant_id, b.id, v.level, v.name, v.description, v.layout
@@ -187,15 +190,7 @@ insert into public.item_options (group_id, name, price_change, sort)
 insert into public.discount_codes (restaurant_id, code, percent) select id, 'ASH10', 10 from public.restaurants where slug = 'ash-rasoi' on conflict do nothing;
 
 -- ---------- live demo: guests at the busy tables, a bill asked at the "free soon" tables, and three bookings
-insert into public.table_sessions (restaurant_id, branch_id, table_id, status)
-  select t.restaurant_id, t.branch_id, t.id, case when t.number in (7, 16, 25, 32, 44) then 'bill_requested'::public.session_status else 'open' end
-  from public.dining_tables t join public.branches b on b.id = t.branch_id and b.slug = 'gulberg'
-  where t.number not in (2, 6, 15, 18, 20, 11, 23, 27, 30, 35, 29, 38, 40, 42, 46, 48, 41)
-    and not exists (select 1 from public.table_sessions s where s.table_id = t.id and s.status <> 'closed');
-insert into public.table_sessions (restaurant_id, branch_id, table_id, status)
-  select t.restaurant_id, t.branch_id, t.id, 'open'
-  from public.dining_tables t join public.branches b on b.id = t.branch_id and b.slug = 'dha-phase-5'
-  where t.number not in (4, 15, 18) and not exists (select 1 from public.table_sessions s where s.table_id = t.id and s.status <> 'closed');
+-- No sample guests at tables: people show on the live map only after a guest scans a table QR code.
 
 insert into public.reservations (restaurant_id, branch_id, table_id, guest_name, guest_phone, party_size, starts_at, ends_at, channel, customer_id)
   select t.restaurant_id, t.branch_id, t.id, 'Sample guest', '0300 555 0100', 6, now() + v.mins * interval '1 minute', now() + (v.mins + 120) * interval '1 minute', v.channel::public.booking_channel, null

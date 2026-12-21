@@ -40,7 +40,7 @@ export const slides: HeroSlide[] = [
     image: '/images/hero/kebab.jpg', imageMobile: '/images/hero/kebab-mobile.jpg',
   },
   {
-    id: 'live', tab: 'Live tables', eyebrow: '14 tables free right now',
+    id: 'live', tab: 'Live tables', eyebrow: 'Tables free right now',
     title: 'Your table,', titleItalic: 'live on the map',
     text: 'See who is in, find a quiet corner and book it before you leave home.',
     primary: { label: 'Open live tables', href: '#live-tables' }, secondary: { label: 'Call the restaurant', href: 'tel:0425550164' },
@@ -55,11 +55,14 @@ export const floors: Floor[] = [
 ];
 
 type Row = [number, number, string];
-const t = (floorId: string, rows: Row[], free: number[], soon: Record<number, number>, reserved: Record<number, string>): DiningTable[] =>
+/**
+ * Every table starts free. Guests only appear when a table has an open visit, which starts when
+ * someone scans that table's QR code. With sample data nobody has scanned, so the room is empty
+ * apart from the booked tables.
+ */
+const t = (floorId: string, rows: Row[], reserved: Record<number, string>): DiningTable[] =>
   rows.map(([number, seats, area]) => ({
-    number, seats, area, floorId,
-    status: free.includes(number) ? 'free' : soon[number] ? 'soon' : reserved[number] ? 'reserved' : 'seated',
-    freeInMinutes: soon[number], reservedFor: reserved[number],
+    number, seats, area, floorId, status: reserved[number] ? 'reserved' : 'free', reservedFor: reserved[number],
   }));
 
 const groundSeats = [2, 4, 4, 6, 4, 4, 4, 2, 6, 4, 8, 4, 4, 6, 6, 4, 4, 8, 4, 4];
@@ -70,9 +73,9 @@ const secondSeats: Record<number, number> = { 37: 4, 38: 4, 39: 4, 40: 2, 41: 4,
 const secondRows: Row[] = Object.entries(secondSeats).map(([n, s]) => { const k = +n; return [k, s, k < 39 ? 'Sofa lounge' : 'Open deck']; });
 
 export const tables: DiningTable[] = [
-  ...t('ground', groundRows, [2, 6, 15, 18, 20], { 7: 10, 16: 20 }, { 11: '8:30 PM' }),
-  ...t('first', firstRows, [23, 27, 30, 35], { 25: 15, 32: 25 }, { 29: '9:00 PM' }),
-  ...t('second', secondRows, [38, 40, 42, 46, 48], { 44: 10 }, { 41: '8:45 PM' }),
+  ...t('ground', groundRows, { 11: '8:30 PM' }),
+  ...t('first', firstRows, { 29: '9:00 PM' }),
+  ...t('second', secondRows, { 41: '8:45 PM' }),
 ];
 
 const dish = (id: string, name: string, description: string, price: number, extra: Partial<Dish> = {}): Dish =>

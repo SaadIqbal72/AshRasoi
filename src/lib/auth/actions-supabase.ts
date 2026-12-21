@@ -46,8 +46,11 @@ export async function supabaseSaveProfile(name: string, phone: string): Promise<
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return 'Please sign in again.';
-  const { error } = await supabase.from('profiles').update({ full_name: name, phone }).eq('id', user.id);
-  return error ? 'We could not save your details. Please try again.' : null;
+  const { data, error } = await supabase.from('profiles').update({ full_name: name, phone }).eq('id', user.id).select('id');
+  if (error || !data?.length) return 'We could not save your details. Please try again.';
+  // The Supabase dashboard (Authentication > Users) shows the name kept on the sign-in account, so update it too.
+  await supabase.auth.updateUser({ data: { full_name: name, display_name: name, phone } });
+  return null;
 }
 
 export async function supabaseGoogleUrl(next: string): Promise<string | null> {

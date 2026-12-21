@@ -9,9 +9,17 @@ import { isSupabaseConfigured } from '@/lib/supabase/config';
 const useSupabase = () => process.env.NEXT_PUBLIC_DATA_SOURCE === 'supabase' && isSupabaseConfigured();
 export const defaultBranch = process.env.NEXT_PUBLIC_DEFAULT_BRANCH ?? 'gulberg';
 
-export function staticLiveSnapshot(branchId = defaultBranch): LiveSnapshot {
-  const free = S.tables.filter((t) => t.status === 'free').length;
-  return { branchId, guestsInside: 132, tablesFree: free, nextTableInMinutes: 10, floors: S.floors, tables: S.tables, updatedAt: new Date().toISOString() };
+export function staticLiveSnapshot(branchId = defaultBranch, booked: { table: number; time: string }[] = []): LiveSnapshot {
+  // bookings made on the website (sample mode keeps them in memory) show as reserved straight away
+  const tables = S.tables.map((t) => { const b = booked.find((x) => x.table === t.number); return b && t.status === 'free' ? { ...t, status: 'reserved' as const, reservedFor: b.time } : t; });
+  const busy = tables.filter((t) => t.status === 'seated' || t.status === 'soon');
+  return { branchId, guestsInside: busy.reduce((a, t) => a + Math.round(t.seats * 0.8), 0), tablesFree: tables.filter((t) => t.status === 'free').length,
+    nextTableInMinutes: 0, floors: S.floors, tables, updatedAt: new Date().toISOString() };
+}
+
+async function sampleBookedTonight() {
+  const { listAccount } = await import('./orders');
+  return (await listAccount()).bookings.filter((b) => b.dateText === 'Tonight').map((b) => ({ table: b.table, time: b.time }));
 }
 
 export async function getLiveSnapshot(branchSlug = defaultBranch): Promise<LiveSnapshot> {
@@ -19,7 +27,7 @@ export async function getLiveSnapshot(branchSlug = defaultBranch): Promise<LiveS
     const { fetchLiveSnapshot } = await import('./supabase');
     return fetchLiveSnapshot(branchSlug);
   }
-  return staticLiveSnapshot(branchSlug);
+  return staticLiveSnapshot(branchSlug, await sampleBookedTonight());
 }
 
 export async function getHomeData(branchSlug = defaultBranch): Promise<HomeData> {
@@ -28,7 +36,7 @@ export async function getHomeData(branchSlug = defaultBranch): Promise<HomeData>
     return fetchHomeData(branchSlug);
   }
   return {
-    site: S.site, slides: S.slides, live: staticLiveSnapshot(branchSlug), signature: S.signature,
+    site: S.site, slides: S.slides, live: await getLiveSnapshot(branchSlug), signature: S.signature,
     menu: S.menu, events: S.events, review: S.review, branches: S.branches,
   };
 }

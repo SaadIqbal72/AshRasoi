@@ -117,3 +117,34 @@ html.splash-seen .splash { display: none; }
   .teeth-left { background: conic-gradient(from 45deg at 0 50%, var(--color-cream) 90deg, transparent 0) 0 0 / 100% 16px repeat-y; }
   .rule-dash { height: 1px; background: repeating-linear-gradient(90deg, var(--color-edge) 0 8px, transparent 8px 14px); }
 }
+
+/* 5: a hand on everything you can click */
+a[href], button:not(:disabled), [role='button'], [role='radio'], [role='option'], [role='checkbox'], summary, select, label:has(input[type='checkbox']), label:has(input[type='radio']), input[type='date'] { cursor: pointer; }
+button:disabled, [aria-disabled='true'] { cursor: not-allowed; }
+
+/* 6: the Ask Bell button glows and pulses so guests notice it */
+@keyframes bell-ring { 0% { box-shadow: 0 0 0 0 rgb(212 175 55 / .55); } 70% { box-shadow: 0 0 0 12px rgb(212 175 55 / 0); } 100% { box-shadow: 0 0 0 0 rgb(212 175 55 / 0); } }
+@keyframes bell-shine { 0%, 60% { background-position: 200% 0; } 100% { background-position: -100% 0; } }
+@layer components {
+  .bell-cta { background: linear-gradient(110deg, var(--color-gold) 0%, var(--color-gold-light) 45%, #fff3c4 50%, var(--color-gold-light) 55%, var(--color-gold) 100%) 0 0 / 250% 100%;
+    animation: bell-ring 2.4s ease-out infinite, bell-shine 4s ease-in-out infinite; transition: transform .2s; }
+  .bell-cta:hover { transform: translateY(-1px); }
+  @media (prefers-reduced-motion: reduce) { .bell-cta { animation: none; } }
+}
+@keyframes dropdown-in { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
+@layer components {
+  .dropdown-panel { animation: dropdown-in .18s cubic-bezier(.22,1,.36,1); transform-origin: top; }
+  .dropdown-panel::-webkit-scrollbar { width: 6px; } .dropdown-panel::-webkit-scrollbar-thumb { background: var(--color-line); border-radius: 3px; }
+  @media (prefers-reduced-motion: reduce) { .dropdown-panel { animation: none; } }
+}
+/* pins on the live delivery map */
+.rider-pin { position: absolute; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; gap: 2px; width: max-content; }
+.rider-pin-dot { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9999px; box-shadow: 0 6px 16px rgb(0 0 0 / .5); border: 2px solid #fcf4ea; }
+.rider-pin-label { font: 600 11px/1.2 Inter, system-ui, sans-serif; color: #24060a; background: #e9d18a; padding: 2px 6px; border-radius: 9999px; white-space: nowrap; width: max-content; }
+.is-kitchen .rider-pin-dot { background: #4a0a10; color: #d4af37; }
+.is-home .rider-pin-dot { background: #fcf4ea; color: #4a0a10; border-color: #d4af37; }
+.is-rider .rider-pin-dot { width: 38px; height: 38px; background: #d4af37; color: #24060a; animation: bell-ring 2s ease-out infinite; }
+.is-rider.is-stale .rider-pin-dot { background: #b98e8b; animation: none; }
+.leaflet-container { font-family: inherit; background: #1b0407; }
+.leaflet-control-attribution { background: rgb(11 2 3 / .7) !important; color: #b98e8b !important; }
+.leaflet-control-attribution a { color: #e9d18a !important; }

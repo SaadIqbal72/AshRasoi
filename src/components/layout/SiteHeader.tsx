@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { Handbag, List, Sparkle, User, X } from '@phosphor-icons/react';
 import { Logo } from '@/components/ui/Logo';
 import { LiveDot } from '@/components/ui/LiveDot';
+import { Avatar } from '@/components/ui/Avatar';
 import { NAV } from './nav';
 import { useCart } from '@/components/cart/CartProvider';
 
@@ -21,7 +22,9 @@ function Bag({ size = 22 }: { size?: number }) {
   );
 }
 
-export function SiteHeader({ name, tablesFree, overlay }: { name: string; tablesFree: number; overlay?: boolean }) {
+export type HeaderGuest = { name: string; avatar?: string } | null;
+
+export function SiteHeader({ name, tablesFree, overlay, guest }: { name: string; tablesFree: number; overlay?: boolean; guest?: HeaderGuest }) {
   const path = usePathname();
   overlay = overlay ?? OVERLAY.includes(path);
   const [open, setOpen] = useState(false);
@@ -52,15 +55,19 @@ export function SiteHeader({ name, tablesFree, overlay }: { name: string; tables
           })}
         </nav>
         <div className="hidden items-center gap-2 xl:flex">
-          <Link href="/chat" className="inline-flex h-10 items-center gap-2 rounded-[2px] border border-line px-3.5 text-[0.75rem] font-semibold uppercase tracking-[0.08em] hover:border-gold">
-            <Sparkle weight="fill" className="size-[18px] text-gold" />Ask Bell
+          <Link href="/chat" className="bell-cta relative inline-flex h-10 items-center gap-2 rounded-full pl-1.5 pr-4 text-[0.75rem] font-bold uppercase tracking-[0.08em] text-ink">
+            <span className="grid size-7 place-items-center rounded-full bg-ink text-gold"><Sparkle weight="fill" className="size-4" /></span>Ask Bell
+            <span className="absolute -right-1.5 -top-2 rounded-full bg-live px-1.5 py-px text-[0.5625rem] font-bold tracking-normal text-cream">AI</span>
           </Link>
-          <Link href="/account" aria-label="My account" className="grid size-11 place-items-center hover:text-gold-light"><User className="size-[22px]" /></Link>
+          <Link href="/account" aria-label={guest ? `My account, signed in as ${guest.name}` : 'Sign in or create an account'} title={guest?.name} className="grid size-11 place-items-center hover:text-gold-light">
+            {guest ? <Avatar name={guest.name} src={guest.avatar} size={30} /> : <User className="size-[22px]" />}
+          </Link>
           <Bag />
           <Link href="/live-tables" className="btn btn-gold btn-sm ml-2">Reserve a table</Link>
         </div>
         <div className="flex items-center xl:hidden">
-          <Link href="/chat" aria-label="Ask Bell" className="grid size-11 place-items-center"><Sparkle weight="fill" className="size-[22px] text-gold" /></Link>
+          <Link href="/chat" aria-label="Ask Bell, our AI agent" className="bell-cta mr-1 grid size-10 place-items-center rounded-full text-ink"><Sparkle weight="fill" className="size-5" /></Link>
+          {guest ? <Link href="/account" aria-label={`My account, signed in as ${guest.name}`} className="grid size-10 place-items-center"><Avatar name={guest.name} src={guest.avatar} size={28} /></Link> : null}
           <Bag />
           <button type="button" aria-label="Open the menu" aria-expanded={open} onClick={() => setOpen(true)} className="grid size-11 place-items-center"><List className="size-[26px]" /></button>
         </div>
@@ -83,8 +90,8 @@ export function SiteHeader({ name, tablesFree, overlay }: { name: string; tables
           </nav>
           <div className="space-y-4 border-t border-line p-5">
             <div className="flex justify-between">
-              <Link href="/account" className="link-caps">My account</Link>
-              <Link href="/chat" className="link-caps">Ask Bell</Link>
+              <Link href="/account" className="link-caps inline-flex items-center gap-2">{guest ? <Avatar name={guest.name} src={guest.avatar} size={22} /> : null}{guest ? 'My account' : 'Sign in'}</Link>
+              <Link href="/chat" className="link-caps !text-gold">Ask Bell, AI</Link>
               <Link href="/track" className="link-caps">Track order</Link>
             </div>
             <Link href="/live-tables" className="btn btn-gold w-full">Reserve a table</Link>

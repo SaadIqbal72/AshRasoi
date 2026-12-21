@@ -7,6 +7,7 @@ import { getGuest } from '@/lib/auth/session';
 import { listAccount } from '@/lib/data/orders';
 import { getSavedAddresses } from '@/lib/data';
 import { Addresses, ProfileForm } from '@/components/account/AccountParts';
+import { Avatar } from '@/components/ui/Avatar';
 import { signOutAction } from '@/app/actions/auth';
 import { rupees } from '@/lib/format';
 import { trackHref } from '@/lib/ids';
@@ -29,13 +30,18 @@ export default async function AccountPage() {
   if (!guest) redirect('/sign-in?next=/account');
   const [{ orders, bookings }, addresses] = await Promise.all([listAccount(), getSavedAddresses()]);
   const first = guest.name.split(' ')[0];
+  // A guest whose account is under an hour old has not been here before: say "Welcome", not "Welcome back".
+  const isNew = !!guest.since && Date.now() - new Date(guest.since).getTime() < 60 * 60 * 1000 && !orders.length && !bookings.length;
   const live = orders.filter((o) => o.stage !== 'delivered');
   const next = bookings[0];
   const nav = [['orders', 'Orders', ReceiptIcon], ['tables', 'Tables', Armchair], ['addresses', 'Addresses', MapPin], ['profile', 'Profile', User]] as const;
   return (
     <section className="pt-header">
       <div className="site-container pb-20 pt-10 lg:pb-28 lg:pt-14">
-        <h1 className="font-display text-[2.75rem] leading-[1.05] text-cream lg:text-[3.5rem]">Welcome back,<span className="block italic text-gold-light">{first}</span></h1>
+        <div className="flex items-center gap-5 lg:gap-7">
+          <Avatar name={guest.name} src={guest.avatar} size={72} />
+          <h1 className="font-display text-[2.75rem] leading-[1.05] text-cream lg:text-[3.5rem]">{isNew ? 'Welcome,' : 'Welcome back,'}<span className="block italic text-gold-light">{first}</span></h1>
+        </div>
         <div className="mt-10 grid gap-10 lg:grid-cols-[180px_1fr] lg:gap-20">
           <nav aria-label="Account" className="scrollbar-none -mx-5 flex gap-2 overflow-x-auto px-5 lg:sticky lg:top-28 lg:mx-0 lg:flex-col lg:self-start lg:px-0">
             {nav.map(([id, label, I], i) => <a key={id} href={`#${id}`} className={`flex shrink-0 items-center gap-3 rounded-[2px] px-3 py-2.5 text-sm font-semibold ${i === 0 ? 'bg-gold text-ink' : 'text-cream hover:bg-raise'}`}><I className="size-4" />{label}</a>)}

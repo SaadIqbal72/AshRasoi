@@ -6,13 +6,14 @@ import { LiveTablesBoard } from '@/components/booking/LiveTablesBoard';
 import { LiveDot } from '@/components/ui/LiveDot';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { tonightText } from '@/lib/booking';
+import { getGuest } from '@/lib/auth/session';
 
 export const metadata: Metadata = { title: 'Live tables', description: 'See which tables are free right now and book one in a minute.' };
 export const dynamic = 'force-dynamic';
 
 export default async function LiveTablesPage({ searchParams }: { searchParams: Promise<{ branch?: string; table?: string; time?: string }> }) {
   const sp = await searchParams;
-  const [live, { branches }] = await Promise.all([getLiveSnapshot(sp.branch), getChrome()]);
+  const [live, { branches }, guest] = await Promise.all([getLiveSnapshot(sp.branch), getChrome(), getGuest()]);
   const branch = sp.branch ?? branches[0].slug;
   const floorName = (id: string) => live.floors.find((f) => f.id === id)?.name.toLowerCase() ?? '';
   const listed = live.tables.filter((t) => t.status !== 'seated').sort((a, b) => (a.status === 'free' ? 0 : 1) - (b.status === 'free' ? 0 : 1) || a.number - b.number).slice(0, 16);
@@ -36,7 +37,7 @@ export default async function LiveTablesPage({ searchParams }: { searchParams: P
               </dl>
             </div>
           </div>
-          <div className="mt-10"><LiveTablesBoard live={live} initialTable={sp.table ? +sp.table : 15} initialTime={sp.time} dateText={tonightText()} /></div>
+          <div className="mt-10"><LiveTablesBoard live={live} initialTable={sp.table ? +sp.table : 15} initialTime={sp.time} dateText={tonightText()} signedIn={!!guest} branch={branch} /></div>
         </div>
       </section>
       <section className="bg-fade-left py-16 lg:py-24">

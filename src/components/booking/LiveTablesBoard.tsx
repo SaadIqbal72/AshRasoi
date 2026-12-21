@@ -8,6 +8,7 @@ import { Armchair, CalendarBlank, Eye, Minus, Plus, Stack, Wheelchair, Leaf, Cou
 import type { LiveSnapshot, DiningTable } from '@/types/domain';
 import { FloorPicker } from '@/components/floor/FloorPicker';
 import { TIMES, FULL_TIMES, shortTime, tableFeatures } from '@/lib/booking';
+import { useLiveSnapshot } from '@/components/floor/useLiveSnapshot';
 
 const FloorMap3D = dynamic(() => import('@/components/floor/FloorMap3D').then((m) => m.FloorMap3D), {
   ssr: false, loading: () => <div className="grid h-full place-items-center text-sm text-mute">Loading the dining room…</div>,
@@ -15,7 +16,8 @@ const FloorMap3D = dynamic(() => import('@/components/floor/FloorMap3D').then((m
 
 const FEATURE_ICON: Record<string, typeof Couch> = { 'Sofa seats': Couch, 'Open air': Leaf, 'Quiet side': Armchair };
 
-export function LiveTablesBoard({ live, initialTable, initialTime, dateText }: { live: LiveSnapshot; initialTable?: number; initialTime?: string; dateText: string }) {
+export function LiveTablesBoard({ live: first, initialTable, initialTime, dateText, signedIn, branch }: { live: LiveSnapshot; initialTable?: number; initialTime?: string; dateText: string; signedIn: boolean; branch?: string }) {
+  const live = useLiveSnapshot(first, branch);
   const router = useRouter();
   const start = live.tables.find((t) => t.number === initialTable && t.status === 'free') ?? live.tables.find((t) => t.status === 'free');
   const levelOf = (t?: DiningTable) => live.floors.find((f) => f.id === t?.floorId)?.level ?? 0;
@@ -56,7 +58,7 @@ export function LiveTablesBoard({ live, initialTable, initialTime, dateText }: {
             <li className="flex items-center gap-1.5"><span className="size-2.5 rounded-full border border-mute bg-ink" />Seated</li>
           </ul>
         </div>
-        <div className="relative mt-4 overflow-hidden rounded-[4px] border border-line">
+        <div className="relative isolate mt-4 overflow-hidden rounded-[4px] border border-line">
           <div className="absolute left-3 top-3 z-[1150]"><FloorPicker floors={live.floors} tables={live.tables} value={level} onChange={(l) => { setLevel(l); setNote(null); }} /></div>
           <FloorMap3D level={floor.level} tables={tables} selected={selected} onSelect={pick} className="h-[460px] sm:h-[520px] lg:h-[560px]" />
         </div>
@@ -98,8 +100,8 @@ export function LiveTablesBoard({ live, initialTable, initialTime, dateText }: {
                   })}
                 </div>
               </div>
-              <button type="button" onClick={reserve} className="btn btn-gold w-full">Reserve table {table.number}</button>
-              <p className="text-center text-[0.6875rem] text-mute">No payment now. We hold the table for 15 minutes.</p>
+              <button type="button" onClick={reserve} className="btn btn-gold w-full">{signedIn ? `Reserve table ${table.number}` : `Sign in to reserve table ${table.number}`}</button>
+              <p className="text-center text-[0.6875rem] text-mute">{signedIn ? 'No payment now. We hold the table for 15 minutes.' : 'Booking needs an account, so the table is saved under your name.'}</p>
             </div>
           </>
         ) : (

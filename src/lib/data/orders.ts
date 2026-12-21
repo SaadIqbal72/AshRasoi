@@ -32,6 +32,8 @@ export interface OrderInput {
   branch?: string;
   /** Save a new delivery address to the account under this label */
   saveAddressAs?: string;
+  /** Where the guest is, if they shared it, for the rider and the live map */
+  dropoff?: { lat: number; lng: number };
 }
 
 /** Rebuild every line from the menu, so the price always comes from us, never from the browser. */
@@ -90,7 +92,7 @@ export async function getOrder(number: string, pin?: string): Promise<PlacedOrde
 
 /** Sample mode only: move a new order forward with the clock, so tracking looks alive. */
 function withProgress(o: PlacedOrder): PlacedOrder {
-  if (sampleOrders.some((s) => s.number === o.number)) return o;
+  if (sampleOrders.some((s) => s.number === o.number) || o.riderLocked) return o;
   const placed = new Date(o.placedAt), min = (Date.now() - placed.getTime()) / 60000;
   const steps: PlacedOrder['stage'][] = o.service === 'delivery' ? ['received', 'cooking', 'on_the_way', 'delivered'] : ['received', 'cooking', 'ready'];
   const marks = o.service === 'delivery' ? [0, 3, 22, 40] : [0, 3, 20];
@@ -194,4 +196,19 @@ export async function saveAddress(email: string, label: string, line: string): P
   const id = `a${Date.now()}`;
   addrs.set(email, [...list, { id, label, line, icon: /office|work/i.test(label) ? 'office' : 'home' }]);
   return id;
+}
+
+/* ---------- rider steps in sample mode ---------- */
+export async function markOnTheWay(number: string, riderName: string) {
+  const o = store.orders.get(number);
+  if (!o) throw new Error('Order not found');
+  if ((o.payment === 'card' || o.payment === 'wallet') && o.paymentStatus !== 'paid') throw new Error('This order is not paid yet');
+  o.stage = 'on_the_way'; o.rider = { name: riderName, phone: o.rider?.phone ?? '' }; o.riderLocked = true;
+  const t = o.timeline.find((x) => x.stage === 'on_the_way'); if (t) t.at = clock(new Date());
+}
+export async function markDelivered(number: string) {
+  const o = store.orders.get(number);
+  if (!o) throw new Error('Order not found');
+  o.stage = 'delivered'; o.riderLocked = true; if (o.payment === 'cod') o.paymentStatus = 'paid';
+  const t = o.timeline.find((x) => x.stage === 'delivered'); if (t) t.at = clock(new Date());
 }

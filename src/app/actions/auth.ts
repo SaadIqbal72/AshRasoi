@@ -1,5 +1,6 @@
 'use server';
 import { redirect } from 'next/navigation';
+import { revalidatePath } from 'next/cache';
 import { setSampleGuest, clearSampleGuest } from '@/lib/auth/session';
 import { emailError, nameError, phoneError, formatPhone } from '@/lib/validate';
 
@@ -35,7 +36,7 @@ export async function signUpAction(_: AuthState, f: FormData): Promise<AuthState
     const r = await supabaseSignUp(v('email').toLowerCase(), String(f.get('password')), v('name'), formatPhone(v('phone')));
     if (r) return { message: r };
   } else {
-    await setSampleGuest({ name: v('name'), email: v('email').toLowerCase(), phone: formatPhone(v('phone')) }, true);
+    await setSampleGuest({ name: v('name'), email: v('email').toLowerCase(), phone: formatPhone(v('phone')), since: new Date().toISOString() }, true);
   }
   redirect(safeNext(v('next')));
 }
@@ -72,9 +73,13 @@ export async function saveProfileAction(_: AuthState, f: FormData): Promise<Auth
     const r = await supabaseSaveProfile(v('name'), formatPhone(v('phone')));
     if (r) return { message: r };
   } else {
-    await setSampleGuest({ name: v('name'), phone: formatPhone(v('phone')), email: v('email').toLowerCase() }, true);
+    const { getGuest } = await import('@/lib/auth/session');
+    const old = await getGuest();
+    await setSampleGuest({ ...old, name: v('name'), phone: formatPhone(v('phone')), email: v('email').toLowerCase() }, true);
   }
-  return { message: 'Saved. Your new details show on your next order.' };
+  // Show the new name everywhere (header, account page, booking forms) straight away.
+  revalidatePath('/', 'layout');
+  return { message: 'Saved. Your details are updated.' };
 }
 
 export async function googleAction(f: FormData) {

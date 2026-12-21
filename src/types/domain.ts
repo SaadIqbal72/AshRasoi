@@ -172,6 +172,8 @@ export interface PlacedOrder {
   stage: OrderStage;
   timeline: { stage: OrderStage; label: string; at?: string }[];
   rider?: { name: string; phone: string };
+  /** sample mode: a rider took over, so the order no longer moves forward by the clock */
+  riderLocked?: boolean;
 }
 
 /* ---------- Table bookings ---------- */

@@ -1,9 +1,11 @@
 'use client';
 import Link from 'next/link';
 import { useRef, useState, useTransition } from 'react';
-import { Briefcase, CreditCard, DeviceMobile, Envelope, ForkKnife, House, Moped, NotePencil, Phone, Plus, ShieldCheck, Storefront, User, Money, Armchair, Check, MapPin } from '@phosphor-icons/react';
+import { Crosshair, Clock, Briefcase, CreditCard, DeviceMobile, Envelope, ForkKnife, House, Moped, NotePencil, Phone, Plus, ShieldCheck, Storefront, User, Money, Armchair, Check, MapPin } from '@phosphor-icons/react';
 import { useCart } from '@/components/cart/CartProvider';
+import { PhoneField } from '@/components/ui/PhoneField';
 import { Field } from '@/components/ui/Field';
+import { Dropdown } from '@/components/ui/Dropdown';
 import { Chips, RadioCard } from '@/components/ui/Chips';
 import { Receipt, ReceiptLines, ReceiptTotals, PAYMENT_TEXT, CHANNEL_TEXT } from '@/components/ui/Receipt';
 import { rupees } from '@/lib/format';
@@ -44,6 +46,17 @@ export function CheckoutForm({ addresses, branchName, branches, guest }: {
   const [newLabel, setNewLabel] = useState(addresses.length ? 'Other' : 'Home');
   const [saveNew, setSaveNew] = useState(true);
   const [riderNote, setRiderNote] = useState('');
+  const [spot, setSpot] = useState<{ lat: number; lng: number } | null>(null);
+  const [spotMsg, setSpotMsg] = useState<string | null>(null);
+  const shareSpot = () => {
+    if (!('geolocation' in navigator)) { setSpotMsg('This browser cannot share a location.'); return; }
+    setSpotMsg('Finding you…');
+    navigator.geolocation.getCurrentPosition(
+      (p) => { setSpot({ lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6) }); setSpotMsg(`Location added, accurate to about ${Math.round(p.coords.accuracy)} m. The rider sees it on the map.`); },
+      () => setSpotMsg('We could not get your location. Allow location in the browser, or just write the address.'),
+      { enableHighAccuracy: true, timeout: 12000 },
+    );
+  };
   const [table, setTable] = useState('');
   const open = branches.filter((b) => b.isOpen);
   const [pickupFrom, setPickupFrom] = useState(open[0]?.slug ?? '');
@@ -92,6 +105,7 @@ export function CheckoutForm({ addresses, branchName, branches, guest }: {
         requestId: requestId.current, service: c.mode, code: c.code || undefined, name, phone, email: email || undefined,
         address: c.mode === 'delivery' ? address : undefined, riderNote: c.mode === 'delivery' ? riderNote || undefined : undefined,
         saveAddressAs: c.mode === 'delivery' && addr === 'new' && saveNew ? newLabel : undefined,
+        dropoff: c.mode === 'delivery' && spot ? spot : undefined,
         table: c.mode === 'dine_in' ? +table : undefined, branch: c.mode === 'pickup' ? pickupFrom : undefined,
         when, laterTime: when === 'later' ? later : undefined, payment: pay,
         lines: c.lines.map((l) => ({ slug: l.slug, quantity: l.quantity, sizeId: l.sizeId, extraIds: l.extraIds, note: l.note })),
@@ -129,9 +143,8 @@ export function CheckoutForm({ addresses, branchName, branches, guest }: {
               <div className="mt-2 flex flex-wrap items-center gap-3">
                 <Chips label="When" value={when} onChange={setWhen} options={[{ value: 'now', label: 'As soon as possible' }, { value: 'later', label: 'Schedule for later' }]} />
                 {when === 'later' ? (
-                  <select aria-label="Time" value={later} onChange={(e) => setLater(e.target.value)} className="h-10 rounded-[2px] border border-line bg-rail px-3 text-sm text-cream">
-                    {TIMES.map((t) => <option key={t}>{t}</option>)}
-                  </select>
+                  <Dropdown label="Time" icon={<Clock className="size-5" />} value={later} onChange={setLater} className="w-52"
+                    options={TIMES.map((t) => ({ value: t, label: `Tonight, ${t}` }))} />
                 ) : null}
               </div>
             </>
@@ -141,7 +154,7 @@ export function CheckoutForm({ addresses, branchName, branches, guest }: {
         <Block n={2} title="Your details" text="From your account. We send order updates to this number">
           <div className="grid gap-3 sm:grid-cols-2">
             <Field id="name" label="Name" icon={<User className="size-5" />} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder="Your full name" error={err.name} />
-            <Field id="phone" label="Phone" icon={<Phone className="size-5" />} value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" inputMode="tel" placeholder="0300 555 0164" error={err.phone} />
+            <PhoneField id="phone" value={phone} onChange={setPhone} error={err.phone} />
             <Field id="email" label="Email, for the receipt" icon={<Envelope className="size-5" />} value={email} onChange={(e) => setEmail(e.target.value)} type="email" autoComplete="email" placeholder="you@example.com" error={err.email} className="sm:col-span-2" />
           </div>
         </Block>
@@ -167,6 +180,10 @@ export function CheckoutForm({ addresses, branchName, branches, guest }: {
                 </div>
               </div>
             ) : err.address ? <p className="mt-2 text-xs text-rose">{err.address}</p> : null}
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <button type="button" onClick={shareSpot} className={`chip ${spot ? '!border-gold !text-gold-light' : ''}`}><Crosshair className="size-4" />{spot ? 'Location shared' : 'Use my current location'}</button>
+              {spotMsg ? <p aria-live="polite" className="text-xs text-blush">{spotMsg}</p> : <p className="text-xs text-mute">Optional. It helps the rider find you and shows you on the live map.</p>}
+            </div>
             <Field id="rider" label="Note for the rider" icon={<NotePencil className="size-5" />} value={riderNote} onChange={(e) => setRiderNote(e.target.value)} maxLength={200} placeholder="Ring the bell at the side gate" className="mt-3" />
           </Block>
         ) : c.mode === 'dine_in' ? (

@@ -5,7 +5,8 @@ import { cookies } from 'next/headers';
  * Sample sign in while Supabase is off: a cookie with the guest's name and email.
  * In Supabase mode, Supabase Auth replaces this (see lib/auth/supabase.ts).
  */
-export type Guest = { name: string; email: string; phone: string };
+/** avatar: photo URL (from Google), if any. since: when the account was made, to greet new guests. */
+export type Guest = { name: string; email: string; phone: string; avatar?: string; since?: string };
 const KEY = 'ash_guest';
 
 export async function getGuest(): Promise<Guest | null> {

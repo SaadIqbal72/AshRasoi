@@ -1,6 +1,7 @@
 'use client';
 import { useActionState, useState } from 'react';
 import { Briefcase, Envelope, House, Phone, Plus, User } from '@phosphor-icons/react';
+import { PhoneField } from '@/components/ui/PhoneField';
 import { Field } from '@/components/ui/Field';
 import { RadioCard } from '@/components/ui/Chips';
 import { addAddressAction, saveProfileAction } from '@/app/actions/auth';
@@ -41,7 +42,7 @@ export function ProfileForm({ guest }: { guest: { name: string; phone: string; e
     <form action={action} noValidate>
       <div className="grid gap-3 sm:grid-cols-2">
         <Field id="p-name" name="name" defaultValue={guest.name} label="Name" icon={<User className="size-5" />} autoComplete="name" error={err.name} />
-        <Field id="p-phone" name="phone" defaultValue={guest.phone} label="Phone" icon={<Phone className="size-5" />} autoComplete="tel" error={err.phone} />
+        <PhoneField id="p-phone" name="phone" defaultValue={guest.phone} error={err.phone} />
         <Field id="p-email" name="email" defaultValue={guest.email} label="Email" icon={<Envelope className="size-5" />} autoComplete="email" readOnly className="sm:col-span-2" hint="To change your email, write to us." />
       </div>
       {state.message ? <p role="status" className="mt-3 text-sm text-gold-light">{state.message}</p> : null}

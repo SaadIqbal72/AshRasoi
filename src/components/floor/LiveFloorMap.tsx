@@ -1,4 +1,6 @@
 'use client';
+import { Dropdown } from '@/components/ui/Dropdown';
+import { useLiveSnapshot } from './useLiveSnapshot';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
@@ -14,7 +16,8 @@ const FloorMap3D = dynamic(() => import('./FloorMap3D').then((m) => m.FloorMap3D
 
 const TIMES = ['7:30 PM', '8:00 PM', '8:30 PM', '9:00 PM', '9:30 PM', '10:00 PM'];
 
-export function LiveFloorMap({ live, initialTable = 15 }: { live: LiveSnapshot; initialTable?: number }) {
+export function LiveFloorMap({ live: first, initialTable = 15 }: { live: LiveSnapshot; initialTable?: number }) {
+  const live = useLiveSnapshot(first);
   const start = live.tables.find((t) => t.number === initialTable);
   const [level, setLevel] = useState<number>(start ? live.floors.find((f) => f.id === start.floorId)?.level ?? 0 : 0);
   const [selected, setSelected] = useState<number | null>(start?.status === 'free' ? initialTable : null);
@@ -39,7 +42,7 @@ export function LiveFloorMap({ live, initialTable = 15 }: { live: LiveSnapshot; 
 
   return (
     <div>
-      <div className="relative">
+      <div className="relative isolate">
         <div className="absolute left-0 top-0 z-[1150] p-3 lg:left-[max(0px,calc((100%-75rem)/2))] lg:p-0 lg:pt-6">
           <FloorPicker floors={live.floors} tables={live.tables} value={level} onChange={changeFloor} />
         </div>
@@ -56,16 +59,12 @@ export function LiveFloorMap({ live, initialTable = 15 }: { live: LiveSnapshot; 
             <span className="text-[1rem] font-semibold">{table ? `${table.seats}, ${table.area.toLowerCase()}` : 'Tap a gold table on the map'}</span>
           </Field>
           <Field icon={<Users className="size-5" />} label="Guests">
-            <select value={guests} onChange={(e) => setGuests(+e.target.value)} disabled={!table} aria-label="Guests"
-              className="w-full appearance-none bg-transparent text-[1rem] font-semibold text-cream outline-none">
-              {Array.from({ length: Math.max(table?.seats ?? 8, 1) }, (_, i) => i + 1).map((n) => <option key={n} value={n} className="bg-rail">{n} {n === 1 ? 'guest' : 'guests'}</option>)}
-            </select>
+            <Dropdown variant="bar" label="Guests" disabled={!table} value={String(guests)} onChange={(v) => setGuests(+v)}
+              options={Array.from({ length: Math.max(table?.seats ?? 8, 1) }, (_, i) => i + 1).map((n) => ({ value: String(n), label: `${n} ${n === 1 ? 'guest' : 'guests'}`, note: n === table?.seats ? 'A full table' : undefined }))} />
           </Field>
           <Field icon={<Clock className="size-5" />} label="Time">
-            <select value={time} onChange={(e) => setTime(e.target.value)} aria-label="Time"
-              className="w-full appearance-none bg-transparent text-[1rem] font-semibold text-cream outline-none">
-              {TIMES.map((t) => <option key={t} value={t} className="bg-rail">Tonight, {t}</option>)}
-            </select>
+            <Dropdown variant="bar" label="Time" value={time} onChange={setTime}
+              options={TIMES.map((t) => ({ value: t, label: `Tonight, ${t}`, note: t === TIMES[0] ? 'The earliest table' : undefined }))} />
           </Field>
           <button type="submit" disabled={!table} className="btn btn-gold disabled:opacity-50 lg:ml-2">{table ? `Reserve table ${table.number}` : 'Reserve a table'}</button>
         </form>

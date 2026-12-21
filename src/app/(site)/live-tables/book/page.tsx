@@ -6,12 +6,18 @@ import { ArrowRight, CalendarBlank, Clock, Users } from '@phosphor-icons/react/s
 import { getLiveSnapshot, getChrome } from '@/lib/data';
 import { BookingForm, HoldTimer } from '@/components/booking/BookingForm';
 import { TIMES, tonightText } from '@/lib/booking';
+import { getGuest } from '@/lib/auth/session';
 
 export const metadata: Metadata = { title: 'Book your table' };
 export const dynamic = 'force-dynamic';
 
 export default async function BookPage({ searchParams }: { searchParams: Promise<{ table?: string; guests?: string; time?: string }> }) {
   const sp = await searchParams;
+  const guest = await getGuest();
+  if (!guest) {
+    const back = `/live-tables/book?table=${encodeURIComponent(sp.table ?? '')}&guests=${encodeURIComponent(sp.guests ?? '')}&time=${encodeURIComponent(sp.time ?? '')}`;
+    redirect(`/sign-in?next=${encodeURIComponent(back)}`);
+  }
   const [live, { branches }] = await Promise.all([getLiveSnapshot(), getChrome()]);
   const t = live.tables.find((x) => x.number === Number(sp.table));
   const time = TIMES.includes(sp.time ?? '') ? sp.time! : '8:30 PM';
@@ -26,7 +32,7 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
           <HoldTimer />
           <h1 className="mt-4 font-display text-[2.75rem] leading-[1.05] text-cream lg:text-[3.5rem]">Who is<span className="block italic text-gold-light">the table for?</span></h1>
           <p className="mt-4 mb-8 text-blush">We keep table {t.number} for you while you fill this in.</p>
-          <BookingForm table={t.number} guests={guests} time={time} />
+          <BookingForm table={t.number} guests={guests} time={time} guest={guest} />
         </div>
         <aside className="self-start overflow-hidden rounded-[4px] border border-line bg-deep/70 lg:sticky lg:top-28">
           <div className="relative h-48"><Image src="/images/pages/table-view.jpg" alt={`The view from table ${t.number}`} fill sizes="380px" className="object-cover" /></div>

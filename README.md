@@ -88,3 +88,39 @@ supabase/seed.sql    sample data
 Bell sends `{ sessionId, message, history, guest }` to `N8N_BELL_WEBHOOK_URL` (guest has name, phone and email, or is null when signed out) and expects `{ text, cards? }` back.
 Cards can be `{ type: "link", label, href }`, `{ type: "quick", options: [...] }` or
 `{ type: "tables", tables: [{ number, seats, place, note, href }] }`.
+
+## Live tables (what the map shows)
+
+- The map starts empty. People appear at a table only when a guest scans that table's QR code (that opens a visit in `table_sessions`) and stay until the staff close the table.
+- A table booked for the next 12 hours shows the word **Reserved** and the time.
+- The map asks the server again every 20 seconds (`/api/live`), so a new booking or a new scan shows without a reload.
+- Booking a table needs sign in. Signed-out guests go to sign in and come back to the same table.
+
+## Phone numbers
+
+Every phone box formats while you type: `0300 555 0164`. `+92 300...` turns into `0300...`. The format is written under the box.
+
+## Rider live tracking (like Foodpanda)
+
+1. At checkout the guest can press **Use my current location**. That saves the drop-off point on the order.
+2. The rider opens **/rider** on their phone and signs in. They see delivery orders that are ready.
+3. The rider presses **Take this order**, then **Start the trip**. The phone sends its GPS position every 5 seconds (`/api/rider/location` → `rider_update_location`).
+4. The guest's tracking page (`/track/A-1288?p=last 4 digits`) shows a live map with the kitchen, the rider and their home, and the time left. It checks every 5 seconds.
+5. The rider presses **Delivered**. Cash orders are marked paid, and the position is deleted.
+
+Online (card or wallet) orders can't be taken until they are paid.
+
+**Add a rider (Supabase mode).** The rider makes an account on the website first. Then run in the SQL editor:
+
+```sql
+insert into public.staff (restaurant_id, user_id, role, full_name)
+select r.id, u.id, 'rider', 'Imran Khan'
+from public.restaurants r, auth.users u
+where r.slug = 'ash-rasoi' and u.email = 'rider@example.com';
+```
+
+In sample mode anyone signed in can try the rider app.
+
+**Map tiles.** The map uses free OpenStreetMap / CARTO tiles. For a busy live service, move to a paid map provider (Mapbox or Google Maps) for road routes and better time estimates.
+
+**New migrations** (already applied to your Supabase project): `20261222090000_live_tables_reserved_tonight`, `20261222100000_rider_role`, `20261222100100_rider_tracking`.

@@ -8,6 +8,8 @@ import { FULL_TIMES, TIMES } from '@/lib/booking';
 export type BookState = { errors?: Record<string, string>; message?: string };
 
 export async function bookTableAction(_: BookState, f: FormData): Promise<BookState> {
+  const { getGuest } = await import('@/lib/auth/session');
+  if (!(await getGuest())) return { message: 'Please sign in to reserve a table. It keeps the booking under your name.' };
   const v = (k: string) => String(f.get(k) ?? '').trim();
   const table = Number(v('table')), guests = Number(v('guests')), time = v('time');
   const errors: Record<string, string> = {};

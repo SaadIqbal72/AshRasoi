@@ -9,7 +9,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const [c, guest] = await Promise.all([getChrome(), getGuest()]);
   return (
     <>
-      <SiteHeader name={c.site.name} tablesFree={c.tablesFree} />
+      <SiteHeader name={c.site.name} tablesFree={c.tablesFree} guest={guest ? { name: guest.name, avatar: guest.avatar } : null} />
       <main id="main">{children}</main>
       <SiteFooter site={c.site} branches={c.branches} />
       <CartDrawer branchName={c.branchName} signedIn={!!guest} />

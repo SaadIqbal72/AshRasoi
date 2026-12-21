@@ -4,8 +4,10 @@ import { notFound, redirect } from 'next/navigation';
 import { cleanPhone } from '@/lib/validate';
 import { Check, MapPin, Moped, Phone } from '@phosphor-icons/react/ssr';
 import { getOrder } from '@/lib/data/orders';
-import { orderFromSlug } from '@/lib/ids';
+import { orderFromSlug, orderSlug } from '@/lib/ids';
 import { RouteMap } from '@/components/order/RouteMap';
+import { LiveRiderMap } from '@/components/order/LiveRiderMap';
+import { getRiderView } from '@/lib/data/tracking';
 import { Receipt, ReceiptLines, ReceiptTotals, PaymentBox } from '@/components/ui/Receipt';
 import { PrintButton } from '@/components/order/PrintButton';
 
@@ -20,6 +22,7 @@ export default async function TrackOrder({ params, searchParams }: { params: Pro
   if (!order) redirect('/track');
   // The link carries the last 4 digits of the phone, so a guessed order number shows nothing private.
   if (pin !== cleanPhone(order.customer.phone).slice(-4)) redirect('/track');
+  const riderView = order.service === 'delivery' ? await getRiderView(order.number, pin!) : null;
   const stageIdx = order.timeline.findIndex((s) => s.stage === order.stage);
   const left = order.stage === 'delivered' ? 0 : order.stage === 'on_the_way' ? 14 : order.service === 'delivery' ? 38 : 20;
   const title = order.stage === 'delivered' ? ['Enjoy', 'your dinner'] : left <= 20 ? [`${WORDS[left]} minutes`, 'to dinner'] : ['On the fire', 'right now'];
@@ -31,7 +34,7 @@ export default async function TrackOrder({ params, searchParams }: { params: Pro
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_440px] lg:gap-6">
           <div>
-            {order.service === 'delivery' ? <RouteMap stage={order.stage} /> : <div className="grid aspect-[4/3] place-items-center rounded-[4px] border border-line text-blush">{order.service === 'pickup' ? 'Pick it up at the counter' : 'We bring it to your table'}</div>}
+            {order.service === 'delivery' ? (riderView?.kitchen ? <LiveRiderMap order={orderSlug(order.number)} pin={pin!} initial={riderView} /> : <RouteMap stage={order.stage} />) : <div className="grid aspect-[4/3] place-items-center rounded-[4px] border border-line text-blush">{order.service === 'pickup' ? 'Pick it up at the counter' : 'We bring it to your table'}</div>}
             {order.address ? <p className="mt-4 flex items-center gap-2 text-sm text-blush"><MapPin className="size-4 text-gold" />{order.address}.{order.riderNote ? ` ${order.riderNote}.` : ''}</p> : null}
           </div>
           <div className="space-y-5">

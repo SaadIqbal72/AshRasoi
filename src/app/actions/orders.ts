@@ -31,6 +31,10 @@ export async function placeOrderAction(input: OrderInput): Promise<CheckoutState
     }
     const pickupFrom = input.service === 'pickup' ? branches.find((b) => b.slug === input.branch) : undefined;
     const order = await placeOrder({ ...input, phone: formatPhone(input.phone), name: input.name.trim(), branch: pickupFrom?.slug }, pickupFrom ? `Ash Rasoi, ${pickupFrom.name}` : branchName);
+    if (input.dropoff && input.service === 'delivery') {
+      const { setDropoff } = await import('@/lib/data/tracking');
+      await setDropoff(order.number, order.customer.phone.replace(/\D/g, '').slice(-4), input.dropoff).catch(() => null);
+    }
     const online = order.payment === 'card' || order.payment === 'wallet';
     href = online ? trackHref(order).replace('/track/', '/pay/') : trackHref(order).replace('/track/', '/order/') + '&new=1';
   } catch (err) {

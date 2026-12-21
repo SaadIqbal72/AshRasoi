@@ -7,7 +7,7 @@ export function LiveTablesSection({ live }: { live: LiveSnapshot }) {
   const stats = [
     [String(live.guestsInside), 'guests inside'],
     [String(live.tablesFree), 'tables free'],
-    [`${live.nextTableInMinutes} min`, 'next table opens'],
+    live.nextTableInMinutes ? [`${live.nextTableInMinutes} min`, 'next table opens'] : [String(live.tables.filter((t) => t.status === 'reserved').length), 'tables reserved'],
   ];
   return (
     <section id="live-tables" aria-labelledby="live-title" className="scroll-mt-20 bg-base pb-20 pt-16 lg:pb-[7.5rem] lg:pt-28">
@@ -15,7 +15,7 @@ export function LiveTablesSection({ live }: { live: LiveSnapshot }) {
         <div className="space-y-6">
           <p className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-cream"><LiveDot />Live now</p>
           <SectionHeading id="live-title" title="See the room" italic="before you arrive"
-            text="This is our dining room right now. Gold tables are free. Tap one and it is yours." />
+            text="This is our dining room right now. People show only where guests have scanned the table QR code. Gold tables are free." />
         </div>
         <dl className="flex divide-x divide-line">
           {stats.map(([v, l]) => (

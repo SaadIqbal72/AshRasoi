@@ -22,6 +22,8 @@ export type Database = {
           id: string
           image_url: string | null
           is_open: boolean
+          lat: number | null
+          lng: number | null
           name: string
           phone: string | null
           restaurant_id: string
@@ -36,6 +38,8 @@ export type Database = {
           id?: string
           image_url?: string | null
           is_open?: boolean
+          lat?: number | null
+          lng?: number | null
           name: string
           phone?: string | null
           restaurant_id: string
@@ -49,6 +53,8 @@ export type Database = {
           id?: string
           image_url?: string | null
           is_open?: boolean
+          lat?: number | null
+          lng?: number | null
           name?: string
           phone?: string | null
           restaurant_id?: string
@@ -822,6 +828,8 @@ export type Database = {
           discount: number
           discount_code: string | null
           dishes_total: number
+          dropoff_lat: number | null
+          dropoff_lng: number | null
           estimated_minutes: number
           id: string
           note: string
@@ -831,6 +839,7 @@ export type Database = {
           placed_at: string
           request_id: string
           restaurant_id: string
+          rider_id: string | null
           rider_name: string | null
           rider_note: string | null
           rider_phone: string | null
@@ -855,6 +864,8 @@ export type Database = {
           discount?: number
           discount_code?: string | null
           dishes_total?: number
+          dropoff_lat?: number | null
+          dropoff_lng?: number | null
           estimated_minutes?: number
           id?: string
           note?: string
@@ -864,6 +875,7 @@ export type Database = {
           placed_at?: string
           request_id: string
           restaurant_id: string
+          rider_id?: string | null
           rider_name?: string | null
           rider_note?: string | null
           rider_phone?: string | null
@@ -887,6 +899,8 @@ export type Database = {
           discount?: number
           discount_code?: string | null
           dishes_total?: number
+          dropoff_lat?: number | null
+          dropoff_lng?: number | null
           estimated_minutes?: number
           id?: string
           note?: string
@@ -896,6 +910,7 @@ export type Database = {
           placed_at?: string
           request_id?: string
           restaurant_id?: string
+          rider_id?: string | null
           rider_name?: string | null
           rider_note?: string | null
           rider_phone?: string | null
@@ -1161,6 +1176,58 @@ export type Database = {
           },
         ]
       }
+      rider_positions: {
+        Row: {
+          accuracy: number | null
+          heading: number | null
+          lat: number
+          lng: number
+          order_id: string
+          restaurant_id: string
+          rider_id: string
+          speed: number | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          accuracy?: number | null
+          heading?: number | null
+          lat: number
+          lng: number
+          order_id: string
+          restaurant_id: string
+          rider_id: string
+          speed?: number | null
+          updated_at?: string
+        }
+        Update: {
+          accuracy?: number | null
+          heading?: number | null
+          lat?: number
+          lng?: number
+          order_id?: string
+          restaurant_id?: string
+          rider_id?: string
+          speed?: number | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "rider_positions_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "rider_positions_restaurant_id_fkey"
+            columns: ["restaurant_id"]
+            isOneToOne: false
+            referencedRelation: "restaurants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       service_requests: {
         Row: {
           created_at: string
@@ -1359,6 +1426,14 @@ export type Database = {
         }
         Returns: Json
       }
+      get_rider_location: {
+        Args: {
+          p_order_no: number
+          p_phone_last4?: string
+          p_restaurant: string
+        }
+        Returns: Json
+      }
       get_visit: { Args: { p_guest_key: string }; Returns: Json }
       get_web_order: {
         Args: {
@@ -1369,6 +1444,7 @@ export type Database = {
         Returns: Json
       }
       open_table: { Args: { p_token: string }; Returns: Json }
+      open_table_web: { Args: { p_token: string }; Returns: Json }
       place_order: {
         Args: {
           p_guest_key: string
@@ -1409,6 +1485,27 @@ export type Database = {
         }
         Returns: undefined
       }
+      rider_delivered: {
+        Args: { p_order_no: number; p_restaurant: string }
+        Returns: undefined
+      }
+      rider_orders: { Args: { p_restaurant: string }; Returns: Json }
+      rider_take_order: {
+        Args: { p_order_no: number; p_restaurant: string }
+        Returns: undefined
+      }
+      rider_update_location: {
+        Args: {
+          p_accuracy?: number
+          p_heading?: number
+          p_lat: number
+          p_lng: number
+          p_order_no: number
+          p_restaurant: string
+          p_speed?: number
+        }
+        Returns: undefined
+      }
       send_guest_message: {
         Args: {
           p_branch?: string
@@ -1418,6 +1515,16 @@ export type Database = {
           p_name: string
           p_phone: string
           p_reference?: string
+          p_restaurant: string
+        }
+        Returns: undefined
+      }
+      set_order_dropoff: {
+        Args: {
+          p_lat: number
+          p_lng: number
+          p_order_no: number
+          p_phone_last4: string
           p_restaurant: string
         }
         Returns: undefined
@@ -1469,7 +1576,7 @@ export type Database = {
       service_kind: "waiter" | "bill"
       service_mode: "dine_in" | "pickup" | "delivery"
       session_status: "open" | "bill_requested" | "closed"
-      staff_role: "owner" | "manager" | "cashier" | "waiter" | "chef"
+      staff_role: "owner" | "manager" | "cashier" | "waiter" | "chef" | "rider"
       web_payment: "cod" | "card" | "wallet" | "pay_at_table"
       web_payment_status: "unpaid" | "pending" | "paid" | "failed"
     }
@@ -1631,7 +1738,7 @@ export const Constants = {
       service_kind: ["waiter", "bill"],
       service_mode: ["dine_in", "pickup", "delivery"],
       session_status: ["open", "bill_requested", "closed"],
-      staff_role: ["owner", "manager", "cashier", "waiter", "chef"],
+      staff_role: ["owner", "manager", "cashier", "waiter", "chef", "rider"],
       web_payment: ["cod", "card", "wallet", "pay_at_table"],
       web_payment_status: ["unpaid", "pending", "paid", "failed"],
     },

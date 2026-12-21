@@ -1,6 +1,7 @@
 'use client';
 import { useActionState, useState } from 'react';
 import { ChatText, Phone, Receipt as ReceiptIcon, User } from '@phosphor-icons/react';
+import { PhoneField } from '@/components/ui/PhoneField';
 import { Field, AreaField } from '@/components/ui/Field';
 import { Chips } from '@/components/ui/Chips';
 import { contactAction } from '@/app/actions/misc';
@@ -20,7 +21,7 @@ export function ContactForm({ branch, initialTopic = 'order', initialRef = '' }:
       <div className="mt-2"><Chips label="What is it about?" name="topic" value={topic} onChange={setTopic} options={TOPICS} /></div>
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
         <Field id="c-name" name="name" label="Name" icon={<User className="size-5" />} placeholder="Your full name" autoComplete="name" error={err.name} />
-        <Field id="c-phone" name="phone" label="Phone" icon={<Phone className="size-5" />} placeholder="0300 555 0164" inputMode="tel" autoComplete="tel" error={err.phone} />
+        <PhoneField id="c-phone" name="phone" error={err.phone} />
         {topic === 'order' || topic === 'booking' ? (
           <Field id="c-ref" name="ref" defaultValue={initialRef} label={topic === 'order' ? 'Order number' : 'Booking number'} icon={<ReceiptIcon className="size-5" />} placeholder={topic === 'order' ? 'A 1287' : '2041'} className="sm:col-span-2" />
         ) : null}
