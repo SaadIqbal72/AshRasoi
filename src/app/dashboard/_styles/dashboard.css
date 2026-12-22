@@ -1,0 +1,41 @@
+/* RestoraOS dashboard. Its own colours, separate from the Ash Rasoi website. */
+@theme {
+  --color-dash-ink: #1f1f1f;
+  --color-dash-char: #272727;
+  --color-dash-coal: #3a3a3e;
+  --color-dash-maroon: #4a0a10;
+  --color-dash-maroon-2: #64151b;
+  --color-dash-blush: #f3c9c5;
+  --color-dash-red: #d92b20;
+  --color-dash-red-dark: #b82118;
+  --color-dash-red-press: #971a12;
+  --color-dash-tint: #fdecea;
+  --color-dash-green: #1c7549;
+  --color-dash-green-tint: #e3f4eb;
+  --color-dash-canvas: #f5f5f6;
+  --color-dash-line: #e6e6e9;
+  --color-dash-edge: #d5d5da;
+  --color-dash-mute: #8e8e95;
+  --color-dash-sub: #5f5f66;
+  --color-dash-ash: #d4d4d8;
+  --shadow-dash-pop: 0 24px 48px -16px rgb(0 0 0 / 0.45);
+}
+
+.dash {
+  font-family: 'Inter Variable', Inter, system-ui, sans-serif;
+  color: var(--color-dash-ink);
+  -webkit-font-smoothing: antialiased;
+}
+.dash :focus-visible:not(input, textarea) { outline: 2px solid var(--color-dash-red); outline-offset: 2px; }
+.dash input:focus-visible { outline: none; }
+
+/* the receipt: dashed cut line and the torn bottom edge */
+.dash-cut { height: 2px; background: repeating-linear-gradient(90deg, var(--cut, var(--color-dash-edge)) 0 5px, transparent 5px 10px); }
+.dash-teeth { height: 10px; background: linear-gradient(135deg, var(--paper, #fff) 50%, transparent 50%) 0 0 / 16px 10px repeat-x, linear-gradient(225deg, var(--paper, #fff) 50%, transparent 50%) 0 0 / 16px 10px repeat-x; }
+
+/* the receipt slides out of the printer once */
+@keyframes dash-print { from { transform: translateY(-24px); clip-path: inset(0 0 100% 0); } to { transform: none; clip-path: inset(0 0 -20px 0); } }
+.dash-print { animation: dash-print 700ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes dash-shake { 10%, 90% { transform: translateX(-1px); } 20%, 80% { transform: translateX(2px); } 30%, 50%, 70% { transform: translateX(-4px); } 40%, 60% { transform: translateX(4px); } }
+.dash-shake { animation: dash-shake 420ms both; }
+@media (prefers-reduced-motion: reduce) { .dash-print, .dash-shake { animation: none; } }

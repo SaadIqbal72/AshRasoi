@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { MonogramLoader } from './Loader';
 
 /**
@@ -7,6 +8,8 @@ import { MonogramLoader } from './Loader';
  * It is in the first HTML, so it shows before anything else, and it fades out once the page has loaded.
  */
 export function Splash() {
+  // the RestoraOS dashboard has its own look, so the Ash Rasoi splash is not shown there
+  const staff = usePathname()?.startsWith('/dashboard') ?? false;
   const [state, setState] = useState<'show' | 'leaving' | 'gone'>('show');
   useEffect(() => {
     let seen = false;
@@ -21,7 +24,7 @@ export function Splash() {
     return () => window.removeEventListener('load', finish);
   }, []);
   useEffect(() => { if (state === 'gone') window.dispatchEvent(new Event('ash-splash-done')); }, [state]);
-  if (state === 'gone') return null;
+  if (state === 'gone' || staff) return null;
   return (
     <div aria-hidden={state === 'leaving'} className={`splash fixed inset-0 z-[200] grid place-items-center bg-base transition-opacity duration-[450ms] ${state === 'leaving' ? 'opacity-0' : 'opacity-100'}`}>
       <MonogramLoader label="Opening Ash Rasoi" size={84} />

@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './dashboard/_styles/dashboard.css';
 
 /* Ash Rasoi website tokens. They match the Figma variables "Ash site". */
 @theme {
