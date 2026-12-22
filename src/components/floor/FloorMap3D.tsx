@@ -14,6 +14,8 @@ type Props = {
   selected: number | null;
   onSelect: (n: number) => void;
   className?: string;
+  /** The staff dashboard draws its own labels (order status). The website uses TableTag. */
+  renderTag?: (table: DiningTable, selected: boolean, compact: boolean) => React.ReactNode;
 };
 
 const TARGET = new THREE.Vector3(0.15, 0, 0.25);
@@ -31,7 +33,7 @@ function homeView(aspect: number) {
 
 type Three = { scene: THREE.Scene; camera: THREE.PerspectiveCamera; renderer: THREE.WebGLRenderer; controls: OrbitControls; floor?: THREE.Object3D; lamps: THREE.Group; ring: THREE.Mesh; build?: FloorBuild; frame?: number; dirty: boolean };
 
-export function FloorMap3D({ level, tables, selected, onSelect, className = '' }: Props) {
+export function FloorMap3D({ level, tables, selected, onSelect, className = '', renderTag }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvasHost = useRef<HTMLDivElement>(null);
   const tagRefs = useRef(new Map<number, HTMLDivElement>());
@@ -266,7 +268,7 @@ export function FloorMap3D({ level, tables, selected, onSelect, className = '' }
         {build ? onFloor.map((t) => (
           <div key={t.number} ref={(el) => { if (el) tagRefs.current.set(t.number, el); else tagRefs.current.delete(t.number); }}
             className="pointer-events-auto absolute left-0 top-0 will-change-transform" style={{ visibility: 'hidden' }}>
-            <TableTag table={t} selected={selected === t.number} compact={compact} onSelect={onSelect} />
+            {renderTag ? renderTag(t, selected === t.number, compact) : <TableTag table={t} selected={selected === t.number} compact={compact} onSelect={onSelect} />}
           </div>
         )) : null}
         {build && !compact ? build.zones.map((z) => (

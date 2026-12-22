@@ -1,0 +1,55 @@
+'use server';
+import { revalidatePath } from 'next/cache';
+import { db, staffContext } from './data';
+
+const PATHS = ['/dashboard/live-tables', '/dashboard/live-tables/orders', '/dashboard/orders', '/dashboard/pos'];
+const fresh = () => PATHS.forEach((p) => revalidatePath(p));
+const run = async (f) => { try { const data = await f(); fresh(); return { ok: true, data }; } catch (e) { return { ok: false, error: e.message || 'Something went wrong. Please try again.' }; } };
+const STATUSES = ['accepted', 'cooking', 'ready', 'served', 'on_the_way', 'cancelled'];
+
+/** Accept, start cooking, mark ready, mark served, reject. Optional new time in minutes. */
+export async function setStatusAction(orderId, status, minutes) {
+  const { who } = await staffContext();
+  if (status && !STATUSES.includes(status)) return { ok: false, error: 'Unknown step' };
+  const m = minutes ? Math.round(Number(minutes)) : null;
+  return run(() => (db.isSupabase() ? db.rpc('dash_set_status', { p_order: orderId, p_status: status, p_minutes: m }) : db.sample.sampleSetStatus(orderId, status, m, who)));
+}
+
+export async function answerCallAction(sessionId) {
+  await staffContext();
+  return run(() => (db.isSupabase() ? db.rpc('dash_answer_call', { p_session: sessionId }) : db.sample.sampleAnswerCall(sessionId)));
+}
+
+export async function freeTableAction(sessionId) {
+  await staffContext();
+  return run(() => (db.isSupabase() ? db.rpc('dash_free_table', { p_session: sessionId }) : db.sample.sampleFreeTable(sessionId)));
+}
+
+/** Point of sale: send to kitchen. Prices are worked out on the server, never taken from the screen. */
+export async function posOrderAction(input) {
+  const { branch, who } = await staffContext();
+  const service = ['dine_in', 'pickup', 'delivery'].includes(input?.service) ? input.service : 'dine_in';
+  const items = (Array.isArray(input?.items) ? input.items : []).slice(0, 40).map((l) => ({ itemId: String(l.itemId), quantity: Math.round(Number(l.quantity)) || 1, optionIds: (l.optionIds ?? []).map(String).slice(0, 10), extra: String(l.extra ?? '').slice(0, 80) }));
+  const a = { requestId: String(input?.requestId ?? ''), service, table: service === 'dine_in' ? Number(input?.table) || null : null, items, note: String(input?.note ?? '').slice(0, 300), guests: Number(input?.guests) || null, customer: String(input?.customer ?? '').slice(0, 60), phone: String(input?.phone ?? '').slice(0, 20), address: String(input?.address ?? '').slice(0, 200) };
+  if (!/^[0-9a-f-]{36}$/i.test(a.requestId)) return { ok: false, error: 'Please try again.' };
+  return run(() => (db.isSupabase()
+    ? db.rpc('dash_pos_order', { p_branch: branch.branchId, p_request_id: a.requestId, p_service: a.service, p_table: a.table, p_items: a.items, p_note: a.note, p_guests: a.guests, p_customer: a.customer || null, p_phone: a.phone || null, p_address: a.address || null })
+    : db.sample.samplePosOrder({ ...a, by: who })));
+}
+
+/** Cash, card or wallet, for a whole table visit or one takeaway order. */
+export async function takePaymentAction({ sessionId, orderId, method, received, discount }) {
+  await staffContext();
+  if (!['cash', 'card', 'wallet'].includes(method)) return { ok: false, error: 'Pick how they pay' };
+  const args = { sessionId: sessionId || null, orderId: sessionId ? null : orderId || null, method, received: received == null ? null : Number(received), discount: Number(discount) || 0 };
+  if (!args.sessionId && !args.orderId) return { ok: false, error: 'Nothing to pay' };
+  return run(() => (db.isSupabase()
+    ? db.rpc('dash_take_payment', { p_session: args.sessionId, p_order: args.orderId, p_method: method, p_received: args.received, p_discount: args.discount })
+    : db.sample.sampleTakePayment(args)));
+}
+
+export async function orderAction(orderId) {
+  await staffContext();
+  const { getOrder } = await import('./data');
+  try { return { ok: true, data: await getOrder(orderId) }; } catch (e) { return { ok: false, error: e.message }; }
+}

@@ -26,7 +26,7 @@
   color: var(--color-dash-ink);
   -webkit-font-smoothing: antialiased;
 }
-.dash :focus-visible:not(input, textarea) { outline: 2px solid var(--color-dash-red); outline-offset: 2px; }
+.dash :focus-visible:not(input, textarea, [tabindex="-1"]) { outline: 2px solid var(--color-dash-red); outline-offset: 2px; }
 .dash input:focus-visible { outline: none; }
 
 /* the receipt: dashed cut line and the torn bottom edge */
@@ -39,3 +39,10 @@
 @keyframes dash-shake { 10%, 90% { transform: translateX(-1px); } 20%, 80% { transform: translateX(2px); } 30%, 50%, 70% { transform: translateX(-4px); } 40%, 60% { transform: translateX(4px); } }
 .dash-shake { animation: dash-shake 420ms both; }
 @media (prefers-reduced-motion: reduce) { .dash-print, .dash-shake { animation: none; } }
+
+/* printing a receipt: only the receipt goes on paper */
+@media print {
+  body * { visibility: hidden !important; }
+  .print-receipt, .print-receipt * { visibility: visible !important; }
+  .print-receipt { position: absolute; inset: 0 auto auto 0; width: 80mm; background: #fff !important; }
+}
