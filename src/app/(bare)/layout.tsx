@@ -9,7 +9,7 @@ export default async function BareLayout({ children }: { children: React.ReactNo
   const [c, guest] = await Promise.all([getChrome(), getGuest()]);
   return (
     <>
-      <SiteHeader name={c.site.name} tablesFree={c.tablesFree} overlay guest={guest ? { name: guest.name, avatar: guest.avatar } : null} />
+      <SiteHeader name={c.site.name} tablesFree={c.tablesFree} overlay />
       <main id="main">{children}</main>
       <CartDrawer branchName={c.branchName} signedIn={!!guest} />
       <WelcomeModal tablesFree={c.tablesFree} />

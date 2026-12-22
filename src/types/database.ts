@@ -1444,7 +1444,6 @@ export type Database = {
         Returns: Json
       }
       open_table: { Args: { p_token: string }; Returns: Json }
-      open_table_web: { Args: { p_token: string }; Returns: Json }
       place_order: {
         Args: {
           p_guest_key: string

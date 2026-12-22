@@ -124,3 +124,26 @@ In sample mode anyone signed in can try the rider app.
 **Map tiles.** The map uses free OpenStreetMap / CARTO tiles. For a busy live service, move to a paid map provider (Mapbox or Google Maps) for road routes and better time estimates.
 
 **New migrations** (already applied to your Supabase project): `20261222090000_live_tables_reserved_tonight`, `20261222100000_rider_role`, `20261222100100_rider_tracking`.
+
+## Guest at the table (QR code)
+
+The guest scans the QR code on the table. No app and no sign in: the code on the table is the proof they are there.
+
+| Screen | Address | What happens |
+|---|---|---|
+| Welcome | `/t/<code>` | Shows the table number and floor. See the menu, Ask Bell, Call waiter. |
+| Menu | `/t/<code>/menu` | Categories, search, dish sheet with size and extras. |
+| Your order | `/t/<code>/cart` | Check the food, add a kitchen note, send to the kitchen. |
+| My order | `/t/<code>/order` | Live status every 5 seconds: sent → accepted → cooking → on its way → served, with minutes left. |
+| Ask Bell | `/t/<code>/bell` | Bell suggests food (also "order for 4 people"), adds dishes, says how long the food takes and calls the waiter. |
+| Bill | `/t/<code>/bill` | All orders of the table on one receipt. "Ask for the bill" tells the waiter. Pay by cash or card at the table. |
+| Rate | `/t/<code>/rate` | Stars for each served dish and a note for the chef. |
+
+- Everyone at one table who scans the code shares one visit, one order list and one bill.
+- The live floor map shows people at a table as soon as someone scans its code. The table is free again when staff close it.
+- The order screen counts down from the moment staff accept the order.
+- Bell at the table uses `/api/table/bell`. With `N8N_BELL_WEBHOOK_URL` set, n8n gets `mode: "table"`, the table, its orders and the menu, and can answer with `text`, `cards` and `action: "waiter"`. Without n8n, built-in rules answer.
+
+**Testing.** Open **/table-qr** on your computer.
+- Sample mode: pick a table and scan the code with your phone (same Wi-Fi). The sample kitchen accepts after 20 seconds, cooks at 45 seconds and serves at 3 minutes.
+- Supabase mode: paste a table's `qr_token` (the page shows the SQL to get them). The order then shows up for staff in the dashboard (next step).
