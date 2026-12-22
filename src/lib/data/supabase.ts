@@ -3,7 +3,7 @@ import 'server-only';
  * Reads the website data from Supabase. Used when NEXT_PUBLIC_DATA_SOURCE=supabase.
  * Everything goes through the security definer functions in supabase/migrations/*_website.sql.
  */
-import { createClient } from '@/lib/supabase/server';
+import { createClient, createPublicClient } from '@/lib/supabase/server';
 import type { Branch, DiningTable, Dish, Floor, HomeData, LiveSnapshot, TableStatus } from '@/types/domain';
 import * as S from './static';
 
@@ -103,7 +103,8 @@ type MenuRow = {
 };
 
 export async function fetchMenu(): Promise<{ categories: MenuCategory[]; items: MenuItem[] }> {
-  const supabase = await createClient();
+  // The menu is the same for everyone, so no sign-in cookies are needed (and none exist at build time).
+  const supabase = createPublicClient();
   const { data, error } = await supabase.rpc('get_menu_web', { p_restaurant: RESTAURANT });
   if (error) throw error;
   const m = data as unknown as MenuRow;

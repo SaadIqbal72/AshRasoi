@@ -1,4 +1,5 @@
 import { createServerClient } from '@supabase/ssr';
+import { createClient as createPlainClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 import type { Database } from '@/types/database';
 import { supabaseKey, supabaseUrl } from './config';
@@ -14,4 +15,12 @@ export async function createClient() {
       },
     },
   });
+}
+
+/**
+ * Supabase client with no sign-in, for public data such as the menu.
+ * Works at build time too (for example in generateStaticParams), where there are no cookies.
+ */
+export function createPublicClient() {
+  return createPlainClient<Database>(supabaseUrl, supabaseKey, { auth: { persistSession: false, autoRefreshToken: false } });
 }
