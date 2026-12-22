@@ -18,7 +18,9 @@ export default async function TableQr({ searchParams }: { searchParams: Promise<
   const supa = process.env.NEXT_PUBLIC_DATA_SOURCE === 'supabase';
   const all = lanAddresses();
   const host = sp.ip && all.includes(sp.ip) ? sp.ip : all[0];
-  const site = (process.env.NEXT_PUBLIC_SITE_URL ?? (host ? `http://${host}:${process.env.PORT ?? 3000}` : 'http://localhost:3000')).replace(/\/$/, '');
+  // a phone cannot open "localhost" (that is the phone itself), so use this computer's Wi-Fi address instead
+  const fixed = process.env.NEXT_PUBLIC_SITE_URL && !/localhost|127\.0\.0\.1/.test(process.env.NEXT_PUBLIC_SITE_URL) ? process.env.NEXT_PUBLIC_SITE_URL : null;
+  const site = (fixed ?? (host ? `http://${host}:${process.env.PORT ?? 3000}` : 'http://localhost:3000')).replace(/\/$/, '');
   const n = Math.max(1, Math.min(50, Number(sp.table) || 7));
   const token = supa ? (sp.token ?? '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 80) : sampleToken(n);
   const url = token ? `${site}/t/${token}` : '';
@@ -59,7 +61,7 @@ export default async function TableQr({ searchParams }: { searchParams: Promise<
           )}
           {url ? <p className="mt-6 break-all text-xs text-mute">{url}</p> : null}
           {url ? <Link href={`/t/${token}`} className="link-caps mt-3">Open it on this computer</Link> : null}
-          {!process.env.NEXT_PUBLIC_SITE_URL && all.length > 1 ? <p className="mt-4 text-xs text-mute">Phone does not open it? Try another address: {all.filter((a) => a !== host).map((a) => <Link key={a} href={`/table-qr?ip=${a}${supa ? `&token=${token}` : `&table=${n}`}`} className="mr-2 underline">{a}</Link>)}</p> : null}
+          {!fixed && all.length > 1 ? <p className="mt-4 text-xs text-mute">Phone does not open it? Try another address: {all.filter((a) => a !== host).map((a) => <Link key={a} href={`/table-qr?ip=${a}${supa ? `&token=${token}` : `&table=${n}`}`} className="mr-2 underline">{a}</Link>)}</p> : null}
         </section>
       </div>
     </div>

@@ -10,10 +10,8 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 
 type P = { params: Promise<{ slug: string }> };
 
-export async function generateStaticParams() {
-  const { items } = await getMenu();
-  return items.map((m) => ({ slug: m.slug }));
-}
+// read fresh on every visit, so a sold-out dish shows right away
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { item } = await getMenuItem((await params).slug);

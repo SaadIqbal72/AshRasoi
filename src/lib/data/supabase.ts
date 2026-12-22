@@ -103,7 +103,8 @@ type MenuRow = {
 };
 
 export async function fetchMenu(): Promise<{ categories: MenuCategory[]; items: MenuItem[] }> {
-  const supabase = await createClient();
+  // the menu is the same for everyone, so no sign-in cookies are needed (this also works during the build)
+  const supabase = (await import('@/lib/supabase/public')).createPublicClient();
   const { data, error } = await supabase.rpc('get_menu_web', { p_restaurant: RESTAURANT });
   if (error) throw error;
   const m = data as unknown as MenuRow;
