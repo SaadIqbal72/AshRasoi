@@ -1,7 +1,5 @@
 import Link from 'next/link';
-import { headers } from 'next/headers';
-import QRCode from 'qrcode';
-import { lanAddresses } from '@/qr-ordering/lib/lan';
+import { qrSite, qrSvg, tableUrl } from '@/global/lib/qr';
 import { sampleToken } from '@/global/lib/table-data';
 import { tables } from '@/global/lib/data/static';
 import { FlameMark } from '@/global/components/Logo';
@@ -16,19 +14,11 @@ export const dynamic = 'force-dynamic';
 export default async function TableQr({ searchParams }) {
   const sp = await searchParams;
   const supa = process.env.NEXT_PUBLIC_DATA_SOURCE === 'supabase';
-  const all = lanAddresses();
-  const host = sp.ip && all.includes(sp.ip) ? sp.ip : all[0];
-  // a phone cannot open "localhost" (that is the phone itself), so use this computer's Wi-Fi address instead
-  const fixed = process.env.NEXT_PUBLIC_SITE_URL && !/localhost|127\.0\.0\.1/.test(process.env.NEXT_PUBLIC_SITE_URL) ? process.env.NEXT_PUBLIC_SITE_URL : null;
-  // live (Vercel): use the address this page was opened on. On your computer: its Wi-Fi address.
-  const h = await headers();
-  const seen = h.get('x-forwarded-host') ?? h.get('host') ?? '';
-  const live = seen && !/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(seen) ? `${h.get('x-forwarded-proto') ?? 'https'}://${seen}` : null;
-  const site = (fixed ?? live ?? (host ? `http://${host}:${process.env.PORT ?? 3000}` : 'http://localhost:3000')).replace(/\/$/, '');
+  const { site, others } = await qrSite(sp.ip);
   const n = Math.max(1, Math.min(50, Number(sp.table) || 7));
   const token = supa ? (sp.token ?? '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 80) : sampleToken(n);
-  const url = token ? `${site}/t/${token}` : '';
-  const svg = url ? await QRCode.toString(url, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#24060a', light: '#fcf4ea' } }) : '';
+  const url = token ? tableUrl(site, token) : '';
+  const svg = url ? await qrSvg(url) : '';
 
   return (
     <div className="bg-fade-right min-h-dvh pt-header">
@@ -65,7 +55,12 @@ export default async function TableQr({ searchParams }) {
           )}
           {url ? <p className="mt-6 break-all text-xs text-mute">{url}</p> : null}
           {url ? <Link href={`/t/${token}`} className="link-caps mt-3">Open it on this computer</Link> : null}
-          {!fixed && !live && all.length > 1 ? <p className="mt-4 text-xs text-mute">Phone does not open it? Try another address: {all.filter((a) => a !== host).map((a) => <Link key={a} href={`/table-qr?ip=${a}${supa ? `&token=${token}` : `&table=${n}`}`} className="mr-2 underline">{a}</Link>)}</p> : null}
+          <div className="mt-8 border-t border-line pt-6">
+            <p className="text-sm font-semibold">Need every code at once?</p>
+            <p className="mt-1 text-sm text-blush">The dashboard has all tables, floor by floor, ready to scan or print. For owners and managers.</p>
+            <Link href="/dashboard/tables" className="link-caps mt-3">All QR codes by floor</Link>
+          </div>
+          {others.length ? <p className="mt-4 text-xs text-mute">Phone does not open it? Try another address: {others.map((a) => <Link key={a} href={`/table-qr?ip=${a}${supa ? `&token=${token}` : `&table=${n}`}`} className="mr-2 underline">{a}</Link>)}</p> : null}
         </section>
       </div>
     </div>

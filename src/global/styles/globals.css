@@ -150,3 +150,19 @@ button:disabled, [aria-disabled='true'] { cursor: not-allowed; }
 .leaflet-container { font-family: inherit; background: #1b0407; }
 .leaflet-control-attribution { background: rgb(11 2 3 / .7) !important; color: #b98e8b !important; }
 .leaflet-control-attribution a { color: #e9d18a !important; }
+
+/* Page scrollbar, the same on the website and the dashboard: the side menu's thin gold bar on maroon.
+   The website scrolls the page (html); the dashboard scrolls its own full-screen box (.dash).
+   Chrome and Edge drop ::-webkit-scrollbar once scrollbar-color is set, so that is only for Firefox. */
+html::-webkit-scrollbar, .dash::-webkit-scrollbar { width: 10px; height: 10px; }
+html::-webkit-scrollbar-button, .dash::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+html::-webkit-scrollbar-track, .dash::-webkit-scrollbar-track { background: var(--color-base); }
+html::-webkit-scrollbar-thumb, .dash::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-gold-light), var(--color-gold)); border-radius: 999px;
+  border: 2px solid var(--color-base); /* leaves a 6px bar, as in the side menu */
+}
+html::-webkit-scrollbar-thumb:hover, .dash::-webkit-scrollbar-thumb:hover { background: var(--color-gold-light); }
+html::-webkit-scrollbar-corner, .dash::-webkit-scrollbar-corner { background: var(--color-base); }
+@supports not selector(::-webkit-scrollbar) {
+  html, .dash { scrollbar-width: thin; scrollbar-color: var(--color-gold) var(--color-base); }
+}

@@ -65,6 +65,10 @@
   body * { visibility: hidden !important; }
   .print-receipt, .print-receipt * { visibility: visible !important; }
   .print-receipt { position: absolute; inset: 0 auto auto 0; width: 80mm; background: #fff !important; }
+  /* the QR sheet on Tables and QR: every code, one floor to a page */
+  .print-qr, .print-qr * { visibility: visible !important; }
+  .print-qr { position: absolute; inset: 0 0 auto 0; background: #fff !important; }
+  .dash:has(.print-qr) { position: static !important; overflow: visible !important; }
 }
 
 /* page switching: gold bar running along the top while the next screen loads */

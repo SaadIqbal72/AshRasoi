@@ -2,8 +2,8 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, useTransition } from 'react';
-import { CaretDown, ChartLineUp, Receipt, SquaresFour, Sparkle, Table, Desktop, CookingPot, QrCode, CalendarCheck, Confetti, BookOpen, ListChecks, Package, Truck, Users, Clock, CalendarBlank, Wallet, UserList, Money, ChartBar, Storefront, Lightning, Gear, AddressBook, Invoice, FileText, HandCoins, List, X, SignOut, Hash, SidebarSimple } from '@phosphor-icons/react';
-import { signOutAction, switchPersonAction } from '@/dashboard/auth/lib/actions';
+import { CaretDown, ChartLineUp, Receipt, SquaresFour, Sparkle, Table, Desktop, CookingPot, QrCode, CalendarCheck, Confetti, BookOpen, ListChecks, Package, Truck, Users, Clock, CalendarBlank, Wallet, UserList, Money, ChartBar, Storefront, Lightning, Gear, AddressBook, Invoice, FileText, HandCoins, List, X, SignOut, SidebarSimple } from '@phosphor-icons/react';
+import { signOutAction } from '@/dashboard/auth/lib/actions';
 import { NAV_SLIM, NAV_WIDE } from '@/dashboard/waiter-and-cashier/lib/nav-size';
 import { NavPending, ProgressBar } from '@/dashboard/components/NavPending';
 
@@ -11,7 +11,7 @@ import { NavPending, ProgressBar } from '@/dashboard/components/NavPending';
 // own row elsewhere (the Invoices section), so it never lights up and the page's own row does.
 const SECTIONS = [
   { items: [['Dashboard', '/dashboard', SquaresFour, null, { exact: true }], ['Analytics', '/dashboard/analytics', ChartLineUp], ['AI insights', '/dashboard/ai', Sparkle, [['Overview', '/dashboard/ai'], ['Conversations', '/dashboard/ai/conversations'], ['Workflow', '/dashboard/ai/workflow'], ['Meal ratings', '/dashboard/ai/ratings']]]] },
-  { title: 'Service', items: [['Orders', '/dashboard/orders', Receipt], ['Live tables', '/dashboard/live-tables', Table, [['Floor view', '/dashboard/live-tables'], ['Order cards', '/dashboard/live-tables/orders']]], ['Point of sale', '/dashboard/pos', Desktop], ['Tables and QR', null, QrCode], ['Reservations', '/dashboard/host', CalendarCheck, [['Today', '/dashboard/host'], ['Calendar', '/dashboard/host/calendar'], ['All bookings', '/dashboard/host/bookings']]], ['Events', '/dashboard/events', Confetti, [['Enquiries and events', '/dashboard/events'], ['Calendar', '/dashboard/events/calendar']]]] },
+  { title: 'Service', items: [['Orders', '/dashboard/orders', Receipt], ['Live tables', '/dashboard/live-tables', Table, [['Floor view', '/dashboard/live-tables'], ['Order cards', '/dashboard/live-tables/orders']]], ['Point of sale', '/dashboard/pos', Desktop], ['Tables and QR', '/dashboard/tables', QrCode], ['Reservations', '/dashboard/host', CalendarCheck, [['Today', '/dashboard/host'], ['Calendar', '/dashboard/host/calendar'], ['All bookings', '/dashboard/host/bookings']]], ['Events', '/dashboard/events', Confetti, [['Enquiries and events', '/dashboard/events'], ['Calendar', '/dashboard/events/calendar']]]] },
   { title: 'Menu and kitchen', items: [['Menu', '/dashboard/menu', BookOpen], ['Kitchen', '/dashboard/kitchen', CookingPot, [['Tickets', '/dashboard/kitchen'], ['Dishes and sold out', '/dashboard/kitchen/dishes']]], ['Recipes', '/dashboard/recipes', ListChecks]] },
   { title: 'Inventory', items: [['Stock', '/dashboard/inventory', Package], ['Purchasing', '/dashboard/purchasing', Truck], ['Suppliers', '/dashboard/suppliers', AddressBook]] },
   { title: 'Invoices', items: [['Sales receipts', '/dashboard/orders', Invoice, null, { alias: true }], ['Expenses', '/dashboard/expenses', Money], ['Purchase orders', '/dashboard/purchasing', FileText, null, { alias: true }], ['Payslips', '/dashboard/payroll', HandCoins, null, { alias: true }], ['Reports', '/dashboard/reports/sales', ChartBar, [['Sales', '/dashboard/reports/sales'], ['Profit and loss', '/dashboard/reports/profit-and-loss'], ['Inventory', '/dashboard/reports/inventory'], ['Employees', '/dashboard/reports/employees'], ['Products', '/dashboard/reports/products']]]] },
@@ -151,8 +151,6 @@ export function SideNav({ liveCount, collapsed = false }) {
       </div>
 
       <div className="shrink-0 space-y-2 border-t border-line/60 px-2.5 pb-4 pt-3">
-        <form action={switchPersonAction}><button {...hover(s, { label: 'Switch person' })} aria-label="Switch person"
-          className="flex h-9 w-full items-center gap-2 overflow-hidden whitespace-nowrap rounded-[6px] px-3.5 text-sm font-medium text-cream ring-1 ring-line transition-colors hover:ring-gold"><Hash className="size-4 shrink-0 text-gold" /><span className={fade(s)}>Switch person</span></button></form>
         <form action={signOutAction}><button {...hover(s, { label: 'Sign out' })} aria-label="Sign out"
           className="flex h-9 w-full items-center gap-2 overflow-hidden whitespace-nowrap rounded-[6px] bg-cream px-3.5 text-sm font-semibold text-[var(--color-base)] transition-colors hover:bg-gold"><SignOut className="size-4 shrink-0" /><span className={fade(s)}>Sign out</span></button></form>
       </div>
