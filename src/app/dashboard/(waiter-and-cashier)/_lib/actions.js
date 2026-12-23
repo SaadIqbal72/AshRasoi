@@ -2,7 +2,7 @@
 import { revalidatePath } from 'next/cache';
 import { db, staffContext } from './data';
 
-const PATHS = ['/dashboard/live-tables', '/dashboard/live-tables/orders', '/dashboard/orders', '/dashboard/pos'];
+const PATHS = ['/dashboard/live-tables', '/dashboard/live-tables/orders', '/dashboard/orders', '/dashboard/pos', '/dashboard/kitchen', '/dashboard/kitchen/dishes'];
 const fresh = () => PATHS.forEach((p) => revalidatePath(p));
 const run = async (f) => { try { const data = await f(); fresh(); return { ok: true, data }; } catch (e) { return { ok: false, error: e.message || 'Something went wrong. Please try again.' }; } };
 const STATUSES = ['accepted', 'cooking', 'ready', 'served', 'on_the_way', 'cancelled'];
@@ -52,4 +52,31 @@ export async function orderAction(orderId) {
   await staffContext();
   const { getOrder } = await import('./data');
   try { return { ok: true, data: await getOrder(orderId) }; } catch (e) { return { ok: false, error: e.message }; }
+}
+
+/* ---------- team: add, change or remove a person ---------- */
+const TEAM_ROLES = ['owner', 'manager', 'cashier', 'waiter', 'chef', 'rider'];
+const teamRun = async (f) => { try { const data = await f(); revalidatePath('/dashboard/team'); return { ok: true, data }; } catch (e) { return { ok: false, error: e.message || 'Something went wrong. Please try again.' }; } };
+
+/** Adds someone who already has an account, or changes their role, branch or station. The database checks who may do what. */
+export async function addMemberAction(input) {
+  const { branch } = await staffContext('/dashboard/team');
+  const email = String(input?.email ?? '').trim().toLowerCase().slice(0, 120);
+  const role = String(input?.role ?? '');
+  const branchId = input?.branchId ? String(input.branchId).slice(0, 60) : null;
+  const station = String(input?.station ?? '').trim().slice(0, 40);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: 'Write their email, like name@example.com' };
+  if (!TEAM_ROLES.includes(role)) return { ok: false, error: 'Pick a role' };
+  return teamRun(() => (db.isSupabase()
+    ? db.rpc('dash_add_member', { p_restaurant: branch.restaurantId, p_email: email, p_role: role, p_branch: branchId, p_station: station || null })
+    : db.sample.sampleAddMember({ email, role, branchId, station }, branch.role)));
+}
+
+export async function removeMemberAction(userId) {
+  const { branch } = await staffContext('/dashboard/team');
+  const id = String(userId ?? '').slice(0, 60);
+  if (!id) return { ok: false, error: 'Nobody picked' };
+  return teamRun(() => (db.isSupabase()
+    ? db.rpc('dash_remove_member', { p_restaurant: branch.restaurantId, p_user: id })
+    : db.sample.sampleRemoveMember(id, branch.role)));
 }

@@ -105,7 +105,7 @@ export function Pos({ menu, tables, startTable, q, restaurant }) {
         </ul>
       </div>
 
-      <aside className="flex flex-col rounded-[16px] bg-white p-4 ring-1 ring-[#e6e6e9] xl:sticky xl:top-[84px] xl:max-h-[calc(100dvh-104px)]">
+      <aside className="flex flex-col rounded-[16px] bg-white p-4 ring-1 ring-[#e6e6e9] xl:sticky xl:top-[102px] xl:max-h-[calc(100dvh-122px)]">
         <div role="radiogroup" aria-label="Order type" className="grid grid-cols-3 gap-1 rounded-full bg-[#f5f5f6] p-1">
           {[['dine_in', 'Dine in', ForkKnife], ['pickup', 'Takeaway', ShoppingBag], ['delivery', 'Delivery', Moped]].map(([k, l, I]) => <button key={k} role="radio" aria-checked={service === k} onClick={() => { setService(k); if (k === 'dine_in' && !table) setPick(true); }} className={`flex items-center justify-center gap-1.5 rounded-full py-1.5 text-sm font-semibold ${service === k ? 'bg-white text-[var(--color-base)] shadow ring-1 ring-[#e6e6e9]' : 'text-[#5f5f66]'}`}><I className="size-4" />{l}{k === 'dine_in' && table ? <span className="rounded-full bg-[var(--color-base)] px-1.5 text-[11px] text-cream">{table}</span> : null}</button>)}
         </div>

@@ -1,10 +1,11 @@
 'use client';
 import Link from 'next/link';
 import { useActionState, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Cake, Clock, Coffee, EnvelopeSimple, ForkKnife, Hamburger, Hash, LockKey, LockSimple, PaperPlaneTilt, Phone, Storefront } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowRight, Briefcase, Cake, Clock, Coffee, EnvelopeSimple, ForkKnife, Hamburger, Hash, LockKey, LockSimple, PaperPlaneTilt, Phone, Storefront } from '@phosphor-icons/react';
 import { forgotAction, newPasswordAction, resendCodeAction, resendResetAction, setupAction, signInAction, signUpAction, verifyCodeAction } from '../_lib/actions';
 import { formatPhone, passwordStrength } from '../../_lib/validate';
-import { Button, Checkbox, Field, Note, Steps } from '../../_components/Field';
+import { Button, Checkbox, Field, Note, SelectField, Steps } from '../../_components/Field';
+import { ROLES } from '../../_lib/roles';
 import { ReceiptFoot, ReceiptHead, ReceiptTitle } from './Receipt';
 
 /** "7:51 PM", ticking, so the receipt looks freshly printed. */
@@ -60,9 +61,7 @@ export function CreateAccountForm({ sample }) {
   const st = passwordStrength(pw);
   return (
     <form action={act} noValidate>
-      <Steps at={0} />
-      <div className="dash-cut mb-6" />
-      <ReceiptTitle title="Create your account" text="You are the owner. Invite your team later." size="md" />
+      <ReceiptTitle title="Create your account" text="Owners set up the restaurant. Team members join once the owner adds them." size="md" />
       {s?.error ? <Note>{s.error}{/already/.test(s.error) ? <> <Link href="/dashboard/sign-in" className="underline">Sign in</Link></> : null}</Note> : null}
       {sample ? <Note tone="grey">Sample mode: nothing is saved, any code works on the next step.</Note> : null}
       <div className="space-y-4">
@@ -70,6 +69,7 @@ export function CreateAccountForm({ sample }) {
           <Field label="First name" name="first" autoComplete="given-name" defaultValue={v.first} error={f.first} placeholder="Amna" autoFocus />
           <Field label="Last name" name="last" autoComplete="family-name" defaultValue={v.last} error={f.last} placeholder="Siddiqui" />
         </div>
+        <SelectField label="Your role" name="role" icon={Briefcase} defaultValue={v.role ?? 'owner'} error={f.role} options={ROLES.map(([id, name, what]) => [id, `${name}, ${what.toLowerCase()}`])} />
         <Field label="Email" name="email" type="email" icon={EnvelopeSimple} autoComplete="email" defaultValue={v.email} error={f.email} placeholder="you@restaurant.com" />
         <Field label="Phone" name="phone" type="tel" inputMode="numeric" icon={Phone} autoComplete="tel" value={phone} onChange={(e) => setPhone(formatPhone(e.target.value))} error={f.phone} placeholder="0300 555 0164" hint="Format: 03XX XXX XXXX" />
         <div>

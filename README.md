@@ -78,7 +78,7 @@ src/app/(auth)       sign in, sign up, passwords
 src/app/actions      form actions (checkout, booking, contact, sign in)
 src/app/api/bell     Bell chat. Sends to n8n when N8N_BELL_WEBHOOK_URL is set
 src/components       parts of the pages (floor map, cart, checkout, menu ...)
-src/lib/data         data: static.ts + catalog.ts (sample), supabase.ts (database), index.ts and orders.ts (switch)
+src/lib/data         data: static.js + catalog.js (sample), supabase.js (database), index.js and orders.js (switch)
 supabase/migrations  database tables, security rules and functions
 supabase/seed.sql    sample data
 ```

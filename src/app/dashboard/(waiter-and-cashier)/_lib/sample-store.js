@@ -17,7 +17,7 @@ export function sampleMenu() {
     categories: CATS.filter((c) => c.id !== 'loved').map((c) => ({ id: c.id, name: c.label })),
     items: ITEMS.map((m) => ({
       id: m.slug, categoryId: m.categoryIds.find((c) => c !== 'loved') ?? m.categoryIds[0], name: m.name, price: m.price, image: m.image ?? null,
-      available: m.isAvailable !== false, minutes: m.minutes, popular: m.categoryIds.includes('loved'), spicy: (m.tags ?? []).includes('spicy'),
+      available: m.isAvailable !== false && !store().soldOut?.[m.slug], minutes: m.minutes, popular: m.categoryIds.includes('loved'), spicy: (m.tags ?? []).includes('spicy'),
       rating: m.rating ?? 4.7, ratings: m.ratingCount ?? 120,
       groups: [
         ...(m.sizes?.length ? [{ id: `${m.slug}-size`, name: 'Portion', required: true, options: m.sizes.map((s) => ({ id: s.id, name: s.label, price: s.price - m.sizes[0].price })) }] : []),
@@ -184,5 +184,56 @@ export function sampleFreeTable(sessionId) {
   delete s.sessions[v.table];
 }
 
+/** Kitchen: sold out or back on. Kept in memory like everything else here. */
+export function sampleSetAvailable(id, available) {
+  if (!ITEMS.some((m) => m.slug === id)) throw new Error('Dish not found');
+  const s = store();
+  s.soldOut ??= {};
+  if (available) delete s.soldOut[id]; else s.soldOut[id] = true;
+  return { id, available };
+}
+
+/** Host stand: seat guests at a table (opens the visit, as a QR scan does). */
+export const sampleTableBusy = (n) => !!store().sessions[n];
+export function sampleOpenTable(n) {
+  const s = store();
+  if (!TABLES.some((t) => t.number === n)) throw new Error(`Table ${n} is not in this branch`);
+  if (s.sessions[n]) throw new Error(`Table ${n} is still in use`);
+  s.sessions[n] = { id: uid(), table: n, openedAt: new Date().toISOString(), status: 'open', paid: false };
+}
+export const sampleTables = () => TABLES.map((t) => ({ number: t.number, seats: t.seats, area: t.area, floor: FLOOR_NAME[t.floorId] ?? 'Ground floor' }));
+
 export function sampleAnswerCall(sessionId) { delete store().calls[sessionId]; }
 export function sampleReset() { globalThis.__dashSample = seed(); }
+
+/* ---------- team (sample mode): same shape as dash_team ---------- */
+function team() {
+  const s = store();
+  s.team ??= [
+    { userId: 's-owner', name: 'Amna Siddiqui', email: 'amna@ashrasoi.pk', phone: '0300 555 0164', role: 'owner', branchId: null, branch: null, station: null, hasPin: false },
+    ...[['s-ayesha', 'Ayesha Khan', 'cashier', 'Till 2', true], ['s-hamza', 'Hamza Ali', 'waiter', 'Tables 1 to 6', true], ['s-sana', 'Sana Malik', 'waiter', 'Tables 7 to 12', true], ['s-faisal', 'Faisal Butt', 'chef', 'Grill', false]]
+      .map(([userId, name, role, station, hasPin]) => ({ userId, name, email: `${name.split(' ')[0].toLowerCase()}@ashrasoi.pk`, phone: null, role, branchId: 'gulberg', branch: 'Gulberg', station, hasPin })),
+  ];
+  return s.team;
+}
+const SAMPLE_BRANCHES = [{ id: 'gulberg', name: 'Gulberg' }, { id: 'dha-phase-5', name: 'DHA Phase 5' }, { id: 'johar-town', name: 'Johar Town' }];
+export function sampleTeam(myRole) {
+  return { myRole, myBranch: null, branches: SAMPLE_BRANCHES, members: team().map((m) => ({ ...m, isMe: false })), sample: true };
+}
+export function sampleAddMember({ email, role, branchId, station }, myRole) {
+  if (myRole === 'manager' && ['owner', 'manager'].includes(role)) throw new Error('Only an owner can add owners and managers');
+  const list = team();
+  const branch = SAMPLE_BRANCHES.find((b) => b.id === branchId) ?? null;
+  const old = list.find((m) => m.email === email);
+  if (old) { if (myRole === 'manager' && ['owner', 'manager'].includes(old.role)) throw new Error('Only an owner can change an owner or a manager'); Object.assign(old, { role, branchId: role === 'owner' ? null : branch?.id ?? null, branch: role === 'owner' ? null : branch?.name ?? null, station: station || null }); return { ...old, isNew: false }; }
+  const name = email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+  const m = { userId: uid(), name, email, phone: null, role, branchId: branch?.id ?? null, branch: branch?.name ?? null, station: station || null, hasPin: false };
+  list.push(m);
+  return { ...m, isNew: true };
+}
+export function sampleRemoveMember(userId, myRole) {
+  const list = team(), i = list.findIndex((m) => m.userId === userId);
+  if (i < 0) return;
+  if (myRole === 'manager' && ['owner', 'manager'].includes(list[i].role)) throw new Error('Only an owner can remove an owner or a manager');
+  list.splice(i, 1);
+}

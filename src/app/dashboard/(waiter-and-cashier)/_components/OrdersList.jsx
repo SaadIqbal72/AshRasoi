@@ -65,7 +65,7 @@ export function OrdersList({ data, filter, q, restaurant }) {
       </div>
 
       {sel ? (
-        <aside className="rounded-[16px] bg-white p-5 ring-1 ring-[#e6e6e9] xl:sticky xl:top-[84px] xl:self-start">
+        <aside className="rounded-[16px] bg-white p-5 ring-1 ring-[#e6e6e9] xl:sticky xl:top-[102px] xl:self-start">
           <div className="flex items-center justify-between"><h2 className="font-display text-xl text-[var(--color-base)]">Receipt</h2><Pill s={statusOf(sel, now)} /></div>
           <dl className="mt-3 grid grid-cols-3 gap-2 rounded-[10px] bg-[#f5f5f6] p-3 text-center text-sm">
             <div><dt className="text-xs text-[#8e8e95]">{sel.table ? 'Table' : 'Type'}</dt><dd className="font-semibold">{sel.table ?? SERVICE[sel.service][0]}</dd></div>

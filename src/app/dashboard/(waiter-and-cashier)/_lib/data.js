@@ -48,4 +48,9 @@ export async function getTillMenu(branchId) {
   return { categories: d.categories, items: d.items.map((m) => ({ ...m, price: Number(m.price), image: img(m.image), groups: m.groups.map((g) => ({ ...g, options: g.options.map((o) => ({ ...o, price: Number(o.price) })) })) })) };
 }
 
+/** People on the team of this restaurant. Only owners and managers may see it. */
+export async function getTeam(branch) {
+  return isSupabase() ? await rpc('dash_team', { p_restaurant: branch.restaurantId }) : S.sampleTeam(branch.role);
+}
+
 export const db = { rpc, isSupabase, sample: S };

@@ -1,13 +1,9 @@
 /**
- * The sign-in card is a receipt coming out of a printer: dark slot on top, paper, torn edge.
- * `wide` is the printer width on desktop; on phones it fills the screen.
+ * The sign-in card: white paper with a torn bottom edge. On phones it fills the screen.
  */
 export function Receipt({ children, className = '', label }) {
   return (
-    <div className={`relative w-full max-w-[560px] pt-2.5 ${className}`}>
-      <div aria-hidden className="absolute inset-x-0 top-0 z-10 flex h-5 items-center justify-center rounded-[10px] border border-dash-coal bg-dash-char">
-        <span className="h-1 w-[calc(100%-36px)] rounded-full bg-dash-ink" />
-      </div>
+    <div className={`relative w-full max-w-[560px] ${className}`}>
       <section aria-label={label} className="dash-print relative mx-[12px] sm:mx-[20px]">
         <div className="bg-white px-6 pb-6 pt-8 sm:px-10 sm:pb-8 sm:pt-10">{children}</div>
         <div aria-hidden className="dash-teeth" />

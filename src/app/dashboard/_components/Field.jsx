@@ -1,6 +1,7 @@
 'use client';
 import { useId, useState } from 'react';
 import { Eye, EyeSlash, WarningCircle } from '@phosphor-icons/react';
+import { Select } from './Select';
 
 /**
  * One input on the receipt: label, icon, the box, and a plain error under it.
@@ -23,6 +24,25 @@ export function Field({ label, name, icon: Icon, error, password, className = ''
             {show ? <EyeSlash className="size-5" /> : <Eye className="size-5" />}
           </button>
         ) : null}
+      </div>
+      {error ? <p id={err} className="mt-2 flex items-center gap-1 text-xs font-medium text-dash-red-dark"><WarningCircle weight="fill" className="size-4 shrink-0" />{error}</p> : null}
+      {hint && !error ? <p id={help} className="mt-2 text-xs text-dash-sub">{hint}</p> : null}
+    </div>
+  );
+}
+
+/** A dropdown on the receipt, styled like Field. options: [[value, label], ...] */
+export function SelectField({ label, name, icon: Icon, error, hint, options, defaultValue, className = '', ...rest }) {
+  const id = useId();
+  const err = error ? `${id}-err` : undefined, help = hint ? `${id}-hint` : undefined;
+  return (
+    <div className={className}>
+      <label htmlFor={id} className="mb-2 block text-sm font-medium text-dash-ink">{label}</label>
+      <div className={`relative flex h-12 items-center gap-3 rounded-[10px] px-4 transition-colors focus-within:bg-white ${error ? 'bg-dash-tint ring-2 ring-dash-red' : 'bg-dash-canvas ring-1 ring-dash-line focus-within:ring-2 focus-within:ring-dash-ink'}`}>
+        {Icon ? <Icon className={`size-5 shrink-0 ${error ? 'text-dash-red-dark' : 'text-dash-sub'}`} aria-hidden /> : null}
+        <Select bare id={id} name={name} defaultValue={defaultValue} aria-invalid={error ? true : undefined} aria-describedby={[err, help].filter(Boolean).join(' ') || undefined} {...rest}>
+          {options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+        </Select>
       </div>
       {error ? <p id={err} className="mt-2 flex items-center gap-1 text-xs font-medium text-dash-red-dark"><WarningCircle weight="fill" className="size-4 shrink-0" />{error}</p> : null}
       {hint && !error ? <p id={help} className="mt-2 text-xs text-dash-sub">{hint}</p> : null}

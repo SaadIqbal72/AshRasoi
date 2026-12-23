@@ -73,9 +73,12 @@ export async function signInAction(_prev, fd) {
 
 // ---------- create account (step 1 of 3)
 export async function signUpAction(_prev, fd) {
+  const { ROLE_IDS } = await import('../../_lib/roles');
+  const role = String(fd.get('role') ?? '');
   const first = text(fd, 'first', 40), last = text(fd, 'last', 40), email = text(fd, 'email', 120).toLowerCase(), phone = formatPhone(fd.get('phone')), password = String(fd.get('password') ?? ''), agree = fd.get('agree') === 'on';
-  const values = { first, last, email, phone, agree };
+  const values = { first, last, email, phone, agree, role };
   const fields = {};
+  if (!ROLE_IDS.includes(role)) fields.role = 'Pick your role';
   if (first.length < 2) fields.first = 'Write your first name';
   if (!last) fields.last = 'Write your last name';
   if (!isEmail(email)) fields.email = 'Write an email like you@restaurant.com';
@@ -87,13 +90,14 @@ export async function signUpAction(_prev, fd) {
   const full = `${first} ${last}`;
 
   if (!isSupabase()) {
-    (await cookies()).set('dash-sample-user', JSON.stringify({ id: 'sample-' + email, email, phone, name: full, confirmed: false }), cookieOptions(0));
+    (await cookies()).set('dash-sample-user', JSON.stringify({ id: 'sample-' + email, email, phone, name: full, confirmed: false, requestedRole: role }), cookieOptions(0));
     redirect(`/dashboard/verify?email=${encodeURIComponent(email)}`);
   }
   const { supabase, plain } = await supa();
   const { data, error } = await supabase.auth.signUp({
     email, password,
-    options: { data: { full_name: full, phone }, emailRedirectTo: `${await origin()}/auth/callback?next=/dashboard/setup` },
+    // requested_role is only what they asked for. Access comes from the staff table, which only an owner can fill.
+    options: { data: { full_name: full, phone, requested_role: role }, emailRedirectTo: `${await origin()}/auth/callback?next=/dashboard/setup` },
   });
   if (error) return { values, error: plain(error) };
   // Supabase hides "already registered" from strangers: an account with no identities means it exists
@@ -137,6 +141,7 @@ export async function setupAction(_prev, fd) {
   if (Object.keys(fields).length) return { values, fields };
   const user = await getStaffUser();
   if (!user) redirect('/dashboard/sign-in?next=/dashboard/setup');
+  if (user.requestedRole !== 'owner') return { values, error: 'Only owners set up a restaurant. Ask your restaurant owner to add you to the team.' };
 
   const store = await cookies();
   if (!isSupabase()) {
