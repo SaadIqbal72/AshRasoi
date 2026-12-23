@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { Bell, CallBell, CheckCircle, ForkKnife, NotePencil, Plus, Receipt, X } from '@phosphor-icons/react';
 import { FloorMap3D } from '@/global/components/floor/FloorMap3D';
-import { answerCallAction } from '@/dashboard/waiter-and-cashier/lib/actions';
+import { answerCallAction, freeTableAction } from '@/dashboard/waiter-and-cashier/lib/actions';
 import { BTN, OrderActions, OrderCard } from './OrderBits';
 import { PaymentDone, PaymentModal } from './Payment';
 import { Dish, Modal, at, rs, statusOf, timing, useAct, useLiveRefresh, useNow } from './ui';
@@ -55,6 +55,9 @@ export function LiveFloor({ live, restaurant }) {
     return <button type="button" onClick={() => setSel(mt.number)} aria-pressed={selected} aria-label={`Table ${mt.number}`} className="block whitespace-nowrap">{body}</button>;
   };
 
+  // guests left (or the bill is paid): take them off the table so the next guests can scan
+  const clear = (table) => act('free', () => freeTableAction(table.sessionId), `Table ${table.number} is free`);
+
   const openBill = (table) => {
     const s = states[table.number];
     const orders = s.mine.filter((o) => o.status !== 'cancelled');
@@ -95,7 +98,9 @@ export function LiveFloor({ live, restaurant }) {
                   {st.top ? <div className="mt-3 [&_button]:w-full [&>div]:grid [&>div]:grid-cols-1"><OrderActions o={st.top.o} act={act} busy={busy} compact /></div> : null}
                   <div className="mt-2 grid grid-cols-2 gap-2">
                     <Link href={`/dashboard/pos?table=${t.number}`} className={BTN.line}><Plus className="size-4" />Add dish</Link>
-                    <button type="button" disabled={t.paid} onClick={() => openBill(t)} className={BTN.line}><Receipt className="size-4" />{t.paid ? 'Paid' : 'Take bill'}</button>
+                    {t.paid || !st.mine.some((o) => o.status !== 'cancelled')
+                      ? <button type="button" disabled={busy === 'free'} onClick={() => clear(t)} className={BTN.line}><CheckCircle className="size-4" />Clear table</button>
+                      : <button type="button" onClick={() => openBill(t)} className={BTN.line}><Receipt className="size-4" />Take bill</button>}
                   </div>
                 </>
               ) : (
@@ -103,6 +108,7 @@ export function LiveFloor({ live, restaurant }) {
                   <ForkKnife className="mx-auto size-10 text-[#d5d5da]" />
                   <p className="mt-2 text-sm text-[#5f5f66]">{t.sessionId ? 'Guests are seated, nothing ordered yet.' : t.reservedFor ? `Reserved for ${t.reservedFor}.` : 'Free right now.'}</p>
                   <Link href={`/dashboard/pos?table=${t.number}`} className={`${BTN.gold} mt-4 w-full`}><Plus weight="bold" className="size-4" />Start an order</Link>
+                  {t.sessionId ? <button type="button" disabled={busy === 'free'} onClick={() => clear(t)} className={`${BTN.line} mt-2 w-full`}><CheckCircle className="size-4" />Guests left, clear table</button> : null}
                 </div>
               )}
             </>

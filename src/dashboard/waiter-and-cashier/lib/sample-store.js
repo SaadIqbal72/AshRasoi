@@ -160,6 +160,9 @@ export function sampleTakePayment({ sessionId, orderId, method, received, discou
     if (method === 'cash' && !(received >= total)) throw new Error('Cash received is less than the bill');
     v.paid = true;
     list.forEach((o) => { o.paymentStatus = 'paid'; o.paid = true; });
+    // paying the bill frees the table, as in the database
+    delete s.calls[sessionId];
+    delete s.sessions[v.table];
   } else {
     const o = s.orders.find((x) => x.id === orderId);
     if (!o) throw new Error('Order not found');
@@ -168,7 +171,7 @@ export function sampleTakePayment({ sessionId, orderId, method, received, discou
     if (method === 'cash' && !(received >= total)) throw new Error('Cash received is less than the bill');
     o.paymentStatus = 'paid'; o.paid = true;
   }
-  const p = { paymentId: uid(), paid: total, received: method === 'cash' ? received : total, change: method === 'cash' ? received - total : 0, method, orderNo: no, at: new Date().toISOString() };
+  const p = { paymentId: uid(), paid: total, received: method === 'cash' ? received : total, change: method === 'cash' ? received - total : 0, method, orderNo: no, at: new Date().toISOString(), freed: !!sessionId };
   s.payments.push(p);
   return p;
 }
@@ -178,7 +181,6 @@ export function sampleFreeTable(sessionId) {
   const v = Object.values(s.sessions).find((x) => x.id === sessionId);
   if (!v) return;
   const list = s.orders.filter((o) => o.sessionId === sessionId);
-  if (list.some((o) => !['served', 'cancelled'].includes(o.status))) throw new Error('Some food is not served yet');
   if (!v.paid && list.some((o) => o.status !== 'cancelled')) throw new Error('Take the payment first');
   delete s.calls[sessionId];
   delete s.sessions[v.table];

@@ -76,7 +76,7 @@ export function PaymentModal({ bill, onClose, onPaid }) {
 export function PaymentDone({ payment, order, restaurant, branchLine, cashier, sessionId, onNew, onAgain, act }) {
   const [choice, setChoice] = useState('print');
   const [phone, setPhone] = useState(order.phone ?? '');
-  const [freed, setFreed] = useState(false);
+  const [freed, setFreed] = useState(!!payment.freed); // paying a table frees it by itself
   const [busy, setBusy] = useState(false);
   const text = `${restaurant}: order ${order.no}, ${rs(payment.paid)} paid by ${payment.method}. Thank you!`;
   const opts = [
@@ -112,7 +112,7 @@ export function PaymentDone({ payment, order, restaurant, branchLine, cashier, s
         {choice !== 'none' ? <button type="button" onClick={send} className={`${BTN.gold} mt-3`}>{choice === 'print' ? 'Print now' : 'Send now'}</button> : null}
         {sessionId && order.table ? (
           <div className="mt-6 flex items-center gap-3 rounded-[10px] bg-[#f5f5f6] p-4">
-            <Table className="size-6 text-[var(--color-base)]" /><div className="flex-1"><p className="text-sm font-semibold">{freed ? `Table ${order.table} is free` : `Table ${order.table} is ready to clear`}</p><p className="text-xs text-[#5f5f66]">{freed ? 'The live floor shows it free now.' : 'Mark it free once the guests leave.'}</p></div>
+            <Table className="size-6 text-[var(--color-base)]" /><div className="flex-1"><p className="text-sm font-semibold">{freed ? `Table ${order.table} is free` : `Table ${order.table} is ready to clear`}</p><p className="text-xs text-[#5f5f66]">{freed ? 'The guest is off the table and the live floor shows it free.' : 'Mark it free once the guests leave.'}</p></div>
             {!freed ? <button type="button" disabled={busy} onClick={free} className={BTN.line}>Mark free</button> : <CheckCircle weight="fill" className="size-6 text-[#1c7549]" />}
           </div>
         ) : null}
