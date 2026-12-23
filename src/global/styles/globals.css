@@ -1,0 +1,152 @@
+@import 'tailwindcss';
+/* Each app's colour tokens must live in this one Tailwind entry, so the dashboard's theme is imported here. */
+@import '../../dashboard/styles/dashboard.css';
+
+/* Ash Rasoi website tokens. They match the Figma variables "Ash site". */
+@theme {
+  --color-ink: #24060a;
+  --color-base: #4a0a10;
+  --color-deep: #2a0509;
+  --color-night: #0b0203;
+  --color-raise: #5e151c;
+  --color-rail: #380a0f;
+  --color-line: #7c3237;
+  --color-gold: #d4af37;
+  --color-gold-light: #e9d18a;
+  --color-paper: #f3e6d6;
+  --color-cream: #fcf4ea;
+  --color-blush: #e6cbc5;
+  --color-mute: #b98e8b;
+  --color-sub: #6e5450;
+  --color-edge: #dcc9b8;
+  --color-live: #d92b20;
+  --color-rose: #ffb9ac;
+  --color-green: #3e9a66;
+  --color-green-dark: #1e5e3c;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+
+  --radius-card: 4px;
+  --container-site: 75rem; /* 1200px */
+}
+
+@layer base {
+  html { background: var(--color-base); color: var(--color-cream); scroll-behavior: smooth; }
+  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--color-gold); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .site-container { width: 100%; max-width: var(--container-site); margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 1024px) { .site-container { padding-inline: 0; } }
+
+  /* Section backgrounds: maroon with a black side gradient that melts into maroon top and bottom. */
+  .bg-fade-right {
+    background:
+      linear-gradient(180deg, var(--color-base) 0%, transparent 24%, transparent 76%, var(--color-base) 100%),
+      linear-gradient(90deg, var(--color-night) 0%, var(--color-deep) 24%, var(--color-base) 60%);
+  }
+  .bg-fade-left {
+    background:
+      linear-gradient(180deg, var(--color-base) 0%, transparent 24%, transparent 76%, var(--color-base) 100%),
+      linear-gradient(270deg, var(--color-night) 0%, var(--color-deep) 24%, var(--color-base) 60%);
+  }
+  .bg-footer { background: linear-gradient(180deg, var(--color-base) 0%, var(--color-night) 75%); }
+
+  .eyebrow { font-size: 0.875rem; color: var(--color-gold); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; height: 3.25rem; padding-inline: 1.75rem; border-radius: 2px; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; transition: background-color .2s, color .2s, border-color .2s; }
+  .btn-sm { height: 2.5rem; padding-inline: 1.125rem; font-size: 0.75rem; }
+  .btn-gold { background: var(--color-gold); color: var(--color-ink); }
+  .btn-gold:hover { background: var(--color-gold-light); }
+  .btn-outline { border: 1px solid var(--color-mute); color: var(--color-cream); }
+  .btn-outline:hover { border-color: var(--color-gold); color: var(--color-gold-light); }
+  .link-caps { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-gold); }
+  .link-caps:hover { color: var(--color-gold-light); }
+}
+
+@keyframes fill { from { width: 0; } to { width: 100%; } }
+@keyframes heroIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* Cream paper receipt with a torn (teeth) bottom edge. Used for the cart, invoices and confirmations. */
+@layer components {
+  .receipt { position: relative; background: var(--color-cream); color: var(--color-ink); box-shadow: 0 24px 60px -24px rgb(0 0 0 / .55); }
+  .receipt::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 8px;
+    background: conic-gradient(from -45deg at 50% 100%, var(--color-cream) 90deg, transparent 0) 0 0 / 16px 100% repeat-x; }
+  .receipt-rule { border-top: 1px dashed var(--color-edge); }
+  .pt-header { padding-top: 4.5rem; }
+  @media (min-width: 1024px) { .pt-header { padding-top: 5.5rem; } }
+  .chip { display: inline-flex; align-items: center; justify-content: center; gap: .375rem; height: 2.5rem; padding-inline: 1rem; border-radius: 2px; border: 1px solid var(--color-line); font-size: .8125rem; font-weight: 600; color: var(--color-cream); white-space: nowrap; transition: background-color .2s, border-color .2s; }
+  .chip:hover { border-color: var(--color-gold); }
+  .chip[aria-pressed='true'], .chip[aria-checked='true'], .chip[aria-current='true'] { background: var(--color-gold); border-color: var(--color-gold); color: var(--color-ink); }
+  .chip-paper { border-color: var(--color-edge); color: var(--color-ink); background: transparent; }
+  .chip-paper[aria-checked='true'] { background: var(--color-gold); border-color: var(--color-gold); }
+  .btn-ink { background: var(--color-ink); color: var(--color-cream); }
+  .btn-ink:hover { background: var(--color-base); }
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+}
+
+/* Monogram loader: the flame draws itself, then fills with gold from the bottom. */
+@keyframes flame-draw { 0% { stroke-dashoffset: 120; } 55%, 100% { stroke-dashoffset: 0; } }
+@keyframes flame-fill { 0%, 35% { transform: translateY(100%); } 85%, 100% { transform: translateY(0); } }
+@keyframes flame-glow { 0%, 100% { opacity: .35; transform: scale(.9); } 50% { opacity: .7; transform: scale(1.05); } }
+@keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+@layer components {
+  .loader-draw { stroke-dasharray: 120; animation: flame-draw 1.6s cubic-bezier(.22,1,.36,1) infinite alternate; }
+  .loader-fill { animation: flame-fill 1.6s cubic-bezier(.22,1,.36,1) infinite alternate; transform-box: fill-box; }
+  .loader-glow { animation: flame-glow 1.6s ease-in-out infinite; }
+  /* if scripts never run, the splash still goes away */
+  .splash { animation: splash-out .4s ease 4s forwards; }
+  @media (prefers-reduced-motion: reduce) {
+    .loader-draw, .loader-fill, .loader-glow { animation: none; stroke-dashoffset: 0; transform: none; }
+  }
+}
+html.splash-seen .splash { display: none; }
+@layer components {
+  /* the maroon button from the receipts and the order sidebar */
+  .btn-maroon { background: var(--color-base); color: var(--color-cream); }
+  .btn-maroon:hover { background: var(--color-raise); }
+  .text-base-ink { color: var(--color-base); }
+}
+@layer components {
+  /* torn paper edge down the left side of the order sidebar */
+  .teeth-left { background: conic-gradient(from 45deg at 0 50%, var(--color-cream) 90deg, transparent 0) 0 0 / 100% 16px repeat-y; }
+  .rule-dash { height: 1px; background: repeating-linear-gradient(90deg, var(--color-edge) 0 8px, transparent 8px 14px); }
+}
+
+/* 5: a hand on everything you can click */
+a[href], button:not(:disabled), [role='button'], [role='radio'], [role='option'], [role='checkbox'], summary, select, label:has(input[type='checkbox']), label:has(input[type='radio']), input[type='date'] { cursor: pointer; }
+button:disabled, [aria-disabled='true'] { cursor: not-allowed; }
+
+/* 6: the Ask Bell button glows and pulses so guests notice it */
+@keyframes bell-ring { 0% { box-shadow: 0 0 0 0 rgb(212 175 55 / .55); } 70% { box-shadow: 0 0 0 12px rgb(212 175 55 / 0); } 100% { box-shadow: 0 0 0 0 rgb(212 175 55 / 0); } }
+@keyframes bell-shine { 0%, 60% { background-position: 200% 0; } 100% { background-position: -100% 0; } }
+@layer components {
+  .bell-cta { background: linear-gradient(110deg, var(--color-gold) 0%, var(--color-gold-light) 45%, #fff3c4 50%, var(--color-gold-light) 55%, var(--color-gold) 100%) 0 0 / 250% 100%;
+    animation: bell-ring 2.4s ease-out infinite, bell-shine 4s ease-in-out infinite; transition: transform .2s; }
+  .bell-cta:hover { transform: translateY(-1px); }
+  @media (prefers-reduced-motion: reduce) { .bell-cta { animation: none; } }
+}
+@keyframes dropdown-in { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
+@layer components {
+  .dropdown-panel { animation: dropdown-in .18s cubic-bezier(.22,1,.36,1); transform-origin: top; }
+  .dropdown-panel::-webkit-scrollbar { width: 6px; } .dropdown-panel::-webkit-scrollbar-thumb { background: var(--color-line); border-radius: 3px; }
+  @media (prefers-reduced-motion: reduce) { .dropdown-panel { animation: none; } }
+}
+/* pins on the live delivery map */
+.rider-pin { position: absolute; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; gap: 2px; width: max-content; }
+.rider-pin-dot { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9999px; box-shadow: 0 6px 16px rgb(0 0 0 / .5); border: 2px solid #fcf4ea; }
+.rider-pin-label { font: 600 11px/1.2 Inter, system-ui, sans-serif; color: #24060a; background: #e9d18a; padding: 2px 6px; border-radius: 9999px; white-space: nowrap; width: max-content; }
+.is-kitchen .rider-pin-dot { background: #4a0a10; color: #d4af37; }
+.is-home .rider-pin-dot { background: #fcf4ea; color: #4a0a10; border-color: #d4af37; }
+.is-rider .rider-pin-dot { width: 38px; height: 38px; background: #d4af37; color: #24060a; animation: bell-ring 2s ease-out infinite; }
+.is-rider.is-stale .rider-pin-dot { background: #b98e8b; animation: none; }
+.leaflet-container { font-family: inherit; background: #1b0407; }
+.leaflet-control-attribution { background: rgb(11 2 3 / .7) !important; color: #b98e8b !important; }
+.leaflet-control-attribution a { color: #e9d18a !important; }

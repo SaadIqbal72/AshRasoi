@@ -1,10 +1,10 @@
 import { CalendarCheck, Envelope, HandCoins, Receipt } from '@phosphor-icons/react/dist/ssr';
-import { Kpi } from '../../(waiter-and-cashier)/_components/Kpi';
-import { TopBar } from '../../(waiter-and-cashier)/_components/TopBar';
-import { staffContext } from '../../(waiter-and-cashier)/_lib/data';
-import { rs } from '../../(waiter-and-cashier)/_lib/format';
-import { EventBoard } from '../_components/EventBoard';
-import { getEvents } from '../_lib/data';
+import { Kpi } from '@/dashboard/waiter-and-cashier/components/Kpi';
+import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
+import { staffContext } from '@/dashboard/waiter-and-cashier/lib/data';
+import { rs } from '@/dashboard/waiter-and-cashier/lib/format';
+import { EventBoard } from '@/dashboard/events/components/EventBoard';
+import { getEvents } from '@/dashboard/events/lib/data';
 
 export const metadata = { title: 'Events' };
 

@@ -1,11 +1,11 @@
 import { redirect } from 'next/navigation';
 import { Desktop } from '@phosphor-icons/react/dist/ssr';
-import kitchen from '../_assets/scene-kitchen.jpg';
-import phoneKitchen from '../_assets/scene-pkitchen.jpg';
-import { AuthShell } from '../_components/AuthShell';
-import { StaffPin } from '../_components/StaffPin';
-import { isSupabase } from '../../_lib/mode';
-import { getBranch, getBranchStaff, getPlaces, getStaffUser } from '../../_lib/session';
+import kitchen from '@/dashboard/auth/assets/scene-kitchen.jpg';
+import phoneKitchen from '@/dashboard/auth/assets/scene-pkitchen.jpg';
+import { AuthShell } from '@/dashboard/auth/components/AuthShell';
+import { StaffPin } from '@/dashboard/auth/components/StaffPin';
+import { isSupabase } from '@/dashboard/lib/mode';
+import { getBranch, getBranchStaff, getPlaces, getStaffUser } from '@/dashboard/lib/session';
 
 export const metadata = { title: 'Staff PIN' };
 

@@ -1,11 +1,11 @@
 import { CalendarBlank, Clock, Envelope, Umbrella } from '@phosphor-icons/react/dist/ssr';
-import { Kpi } from '../../(waiter-and-cashier)/_components/Kpi';
-import { TopBar } from '../../(waiter-and-cashier)/_components/TopBar';
-import { staffContext } from '../../(waiter-and-cashier)/_lib/data';
-import { addDays, fromPk, isDate, pkDate, pkDay } from '../../_lib/when';
-import { Shifts } from '../_components/Shifts';
-import { getRota } from '../_lib/data';
-import { hm, weekStart } from '../_lib/team';
+import { Kpi } from '@/dashboard/waiter-and-cashier/components/Kpi';
+import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
+import { staffContext } from '@/dashboard/waiter-and-cashier/lib/data';
+import { addDays, fromPk, isDate, pkDate, pkDay } from '@/dashboard/lib/when';
+import { Shifts } from '@/dashboard/team/components/Shifts';
+import { getRota } from '@/dashboard/team/lib/data';
+import { hm, weekStart } from '@/dashboard/team/lib/team';
 
 export const metadata = { title: 'Shifts and leave' };
 

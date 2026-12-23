@@ -1,7 +1,7 @@
-import { staffContext } from '../../../(waiter-and-cashier)/_lib/data';
-import { NoAccess } from '../../_components/Gate';
-import { canSee } from '../../_lib/data';
-import { ProfitAndLossScreen } from '../../_screens/ProfitAndLoss';
+import { staffContext } from '@/dashboard/waiter-and-cashier/lib/data';
+import { NoAccess } from '@/dashboard/finance/components/Gate';
+import { canSee } from '@/dashboard/finance/lib/data';
+import { ProfitAndLossScreen } from '@/dashboard/finance/screens/ProfitAndLoss';
 
 export const metadata = { title: 'Profit and loss' };
 

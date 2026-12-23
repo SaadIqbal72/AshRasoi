@@ -1,4 +1,4 @@
-import { StaffShell } from '../(waiter-and-cashier)/_components/StaffShell';
+import { StaffShell } from '@/dashboard/waiter-and-cashier/components/StaffShell';
 
 /** Kitchen screens: the same menu and white working area as the waiter and cashier screens. */
 export default function KitchenLayout({ children }) {

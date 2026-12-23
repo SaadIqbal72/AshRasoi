@@ -1,10 +1,10 @@
 import { CalendarCheck, Clock, HourglassMedium, Table } from '@phosphor-icons/react/dist/ssr';
-import { Kpi } from '../../(waiter-and-cashier)/_components/Kpi';
-import { TopBar } from '../../(waiter-and-cashier)/_components/TopBar';
-import { getLive, staffContext } from '../../(waiter-and-cashier)/_lib/data';
-import { pkLongDay, pkTime } from '../../_lib/when';
-import { HostStand } from '../_components/HostStand';
-import { getHost } from '../_lib/data';
+import { Kpi } from '@/dashboard/waiter-and-cashier/components/Kpi';
+import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
+import { getLive, staffContext } from '@/dashboard/waiter-and-cashier/lib/data';
+import { pkLongDay, pkTime } from '@/dashboard/lib/when';
+import { HostStand } from '@/dashboard/host/components/HostStand';
+import { getHost } from '@/dashboard/host/lib/data';
 
 export const metadata = { title: 'Host stand' };
 

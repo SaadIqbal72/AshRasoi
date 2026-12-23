@@ -1,9 +1,9 @@
 import { CheckCircle, CookingPot, Timer, Warning } from '@phosphor-icons/react/dist/ssr';
-import { Kpi } from '../../(waiter-and-cashier)/_components/Kpi';
-import { TopBar } from '../../(waiter-and-cashier)/_components/TopBar';
-import { getLive, staffContext } from '../../(waiter-and-cashier)/_lib/data';
-import { KitchenBoard } from '../_components/KitchenBoard';
-import { matches, onLine } from '../_lib/kitchen';
+import { Kpi } from '@/dashboard/waiter-and-cashier/components/Kpi';
+import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
+import { getLive, staffContext } from '@/dashboard/waiter-and-cashier/lib/data';
+import { KitchenBoard } from '@/dashboard/kitchen/components/KitchenBoard';
+import { matches, onLine } from '@/dashboard/kitchen/lib/kitchen';
 
 export const metadata = { title: 'Kitchen' };
 

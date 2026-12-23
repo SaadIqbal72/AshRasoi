@@ -1,11 +1,11 @@
 import { ChatCircleDots, Star, TrendUp, Warning } from '@phosphor-icons/react/dist/ssr';
-import { Kpi } from '../../../(waiter-and-cashier)/_components/Kpi';
-import { TopBar } from '../../../(waiter-and-cashier)/_components/TopBar';
-import { staffContext } from '../../../(waiter-and-cashier)/_lib/data';
-import { DishTable, HowBellSays, LatestComments, RatingButtons } from '../../_components/Ratings';
-import { DAYS, TABS } from '../../_lib/options';
-import { NoAccess, SampleNote } from '../../_components/Gate';
-import { canEdit, canSee, getRatings } from '../../_lib/data';
+import { Kpi } from '@/dashboard/waiter-and-cashier/components/Kpi';
+import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
+import { staffContext } from '@/dashboard/waiter-and-cashier/lib/data';
+import { DishTable, HowBellSays, LatestComments, RatingButtons } from '@/dashboard/ai/components/Ratings';
+import { DAYS, TABS } from '@/dashboard/ai/lib/options';
+import { NoAccess, SampleNote } from '@/dashboard/ai/components/Gate';
+import { canEdit, canSee, getRatings } from '@/dashboard/ai/lib/data';
 
 export const metadata = { title: 'Meal ratings' };
 

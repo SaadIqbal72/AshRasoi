@@ -1,14 +1,14 @@
 import Image from 'next/image';
 import { redirect } from 'next/navigation';
 import { ArrowRight, CheckCircle, Clock, IdentificationCard } from '@phosphor-icons/react/dist/ssr';
-import hallm from '../_assets/scene-hallm.jpg';
-import phoneHall from '../_assets/scene-phall.jpg';
-import cHall from '../_assets/scene-c_hall.jpg';
-import cDesk from '../_assets/scene-c_desk.jpg';
-import cDeck from '../_assets/scene-c_deck.jpg';
-import { AuthShell } from '../_components/AuthShell';
-import { chooseBranchAction, signOutAction } from '../_lib/actions';
-import { getBranch, getPlaces, getStaffUser } from '../../_lib/session';
+import hallm from '@/dashboard/auth/assets/scene-hallm.jpg';
+import phoneHall from '@/dashboard/auth/assets/scene-phall.jpg';
+import cHall from '@/dashboard/auth/assets/scene-c_hall.jpg';
+import cDesk from '@/dashboard/auth/assets/scene-c_desk.jpg';
+import cDeck from '@/dashboard/auth/assets/scene-c_deck.jpg';
+import { AuthShell } from '@/dashboard/auth/components/AuthShell';
+import { chooseBranchAction, signOutAction } from '@/dashboard/auth/lib/actions';
+import { getBranch, getPlaces, getStaffUser } from '@/dashboard/lib/session';
 
 export const metadata = { title: 'Choose a branch' };
 const PICS = [cHall, cDesk, cDeck];

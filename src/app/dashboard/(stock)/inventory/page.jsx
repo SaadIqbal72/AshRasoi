@@ -1,7 +1,7 @@
-import { staffContext } from '../../(waiter-and-cashier)/_lib/data';
-import { NoAccess } from '../_components/Gate';
-import { canStock } from '../_lib/data';
-import { InventoryScreen } from '../_screens/Inventory';
+import { staffContext } from '@/dashboard/waiter-and-cashier/lib/data';
+import { NoAccess } from '@/dashboard/stock/components/Gate';
+import { canStock } from '@/dashboard/stock/lib/data';
+import { InventoryScreen } from '@/dashboard/stock/screens/Inventory';
 
 export const metadata = { title: 'Inventory' };
 

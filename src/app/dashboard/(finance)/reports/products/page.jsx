@@ -1,7 +1,7 @@
-import { staffContext } from '../../../(waiter-and-cashier)/_lib/data';
-import { NoAccess } from '../../_components/Gate';
-import { canSee } from '../../_lib/data';
-import { ProductsScreen } from '../../_screens/Products';
+import { staffContext } from '@/dashboard/waiter-and-cashier/lib/data';
+import { NoAccess } from '@/dashboard/finance/components/Gate';
+import { canSee } from '@/dashboard/finance/lib/data';
+import { ProductsScreen } from '@/dashboard/finance/screens/Products';
 
 export const metadata = { title: 'Product performance' };
 

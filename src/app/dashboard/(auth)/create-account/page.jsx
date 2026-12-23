@@ -1,9 +1,9 @@
-import booth from '../_assets/scene-booth.jpg';
-import phoneBooth from '../_assets/scene-pbooth.jpg';
-import { AuthShell } from '../_components/AuthShell';
-import { CreateAccountForm } from '../_components/AuthForms';
-import { Receipt } from '../_components/Receipt';
-import { isSupabase } from '../../_lib/mode';
+import booth from '@/dashboard/auth/assets/scene-booth.jpg';
+import phoneBooth from '@/dashboard/auth/assets/scene-pbooth.jpg';
+import { AuthShell } from '@/dashboard/auth/components/AuthShell';
+import { CreateAccountForm } from '@/dashboard/auth/components/AuthForms';
+import { Receipt } from '@/dashboard/auth/components/Receipt';
+import { isSupabase } from '@/dashboard/lib/mode';
 
 export const metadata = { title: 'Create account' };
 

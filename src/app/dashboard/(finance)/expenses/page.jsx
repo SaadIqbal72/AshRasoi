@@ -1,7 +1,7 @@
-import { staffContext } from '../../(waiter-and-cashier)/_lib/data';
-import { NoAccess } from '../_components/Gate';
-import { canSee } from '../_lib/data';
-import { ExpensesScreen } from '../_screens/Expenses';
+import { staffContext } from '@/dashboard/waiter-and-cashier/lib/data';
+import { NoAccess } from '@/dashboard/finance/components/Gate';
+import { canSee } from '@/dashboard/finance/lib/data';
+import { ExpensesScreen } from '@/dashboard/finance/screens/Expenses';
 
 export const metadata = { title: 'Expenses' };
 

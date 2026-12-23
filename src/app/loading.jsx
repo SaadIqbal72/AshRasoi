@@ -1,4 +1,4 @@
-import { MonogramLoader } from '@/components/ui/Loader';
+import { MonogramLoader } from '@/global/components/Loader';
 
 /** Shown while a page is being prepared. */
 export default function Loading() {

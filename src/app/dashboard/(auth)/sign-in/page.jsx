@@ -1,13 +1,13 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
-import hall from '../_assets/scene-hall.jpg';
-import phoneHall from '../_assets/scene-phall.jpg';
-import { AuthShell } from '../_components/AuthShell';
-import { SignInForm } from '../_components/AuthForms';
-import { Receipt } from '../_components/Receipt';
-import { isSupabase } from '../../_lib/mode';
-import { getStaffUser } from '../../_lib/session';
-import { safeNext } from '../../_lib/validate';
+import hall from '@/dashboard/auth/assets/scene-hall.jpg';
+import phoneHall from '@/dashboard/auth/assets/scene-phall.jpg';
+import { AuthShell } from '@/dashboard/auth/components/AuthShell';
+import { SignInForm } from '@/dashboard/auth/components/AuthForms';
+import { Receipt } from '@/dashboard/auth/components/Receipt';
+import { isSupabase } from '@/dashboard/lib/mode';
+import { getStaffUser } from '@/dashboard/lib/session';
+import { safeNext } from '@/dashboard/lib/validate';
 
 export const metadata = { title: 'Sign in' };
 

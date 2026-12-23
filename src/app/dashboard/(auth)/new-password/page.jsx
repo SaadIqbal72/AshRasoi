@@ -1,9 +1,9 @@
-import desk from '../_assets/scene-desk.jpg';
-import phoneDesk from '../_assets/scene-pdesk.jpg';
-import { AuthShell } from '../_components/AuthShell';
-import { NewPasswordForm } from '../_components/AuthForms';
-import { Receipt } from '../_components/Receipt';
-import { getStaffUser } from '../../_lib/session';
+import desk from '@/dashboard/auth/assets/scene-desk.jpg';
+import phoneDesk from '@/dashboard/auth/assets/scene-pdesk.jpg';
+import { AuthShell } from '@/dashboard/auth/components/AuthShell';
+import { NewPasswordForm } from '@/dashboard/auth/components/AuthForms';
+import { Receipt } from '@/dashboard/auth/components/Receipt';
+import { getStaffUser } from '@/dashboard/lib/session';
 
 export const metadata = { title: 'New password' };
 

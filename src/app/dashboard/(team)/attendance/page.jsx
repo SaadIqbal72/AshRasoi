@@ -1,11 +1,11 @@
 import { Clock, HourglassMedium, SignIn, Umbrella } from '@phosphor-icons/react/dist/ssr';
-import { Kpi } from '../../(waiter-and-cashier)/_components/Kpi';
-import { TopBar } from '../../(waiter-and-cashier)/_components/TopBar';
-import { staffContext } from '../../(waiter-and-cashier)/_lib/data';
-import { addDays, fromPk, isDate, pkDate, pkLongDay } from '../../_lib/when';
-import { Attendance } from '../_components/Attendance';
-import { getAttendance } from '../_lib/data';
-import { hm, weekStart, worked } from '../_lib/team';
+import { Kpi } from '@/dashboard/waiter-and-cashier/components/Kpi';
+import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
+import { staffContext } from '@/dashboard/waiter-and-cashier/lib/data';
+import { addDays, fromPk, isDate, pkDate, pkLongDay } from '@/dashboard/lib/when';
+import { Attendance } from '@/dashboard/team/components/Attendance';
+import { getAttendance } from '@/dashboard/team/lib/data';
+import { hm, weekStart, worked } from '@/dashboard/team/lib/team';
 
 export const metadata = { title: 'Attendance' };
 

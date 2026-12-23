@@ -1,8 +1,8 @@
-import { TopBar } from '../../../(waiter-and-cashier)/_components/TopBar';
-import { getLive, staffContext } from '../../../(waiter-and-cashier)/_lib/data';
-import { addDays, fromPk, isDate, pkDate, serviceDayStart } from '../../../_lib/when';
-import { BookingsList } from '../../_components/BookingsList';
-import { getBookings } from '../../_lib/data';
+import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
+import { getLive, staffContext } from '@/dashboard/waiter-and-cashier/lib/data';
+import { addDays, fromPk, isDate, pkDate, serviceDayStart } from '@/dashboard/lib/when';
+import { BookingsList } from '@/dashboard/host/components/BookingsList';
+import { getBookings } from '@/dashboard/host/lib/data';
 
 export const metadata = { title: 'All bookings' };
 

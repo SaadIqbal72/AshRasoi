@@ -1,9 +1,8 @@
 import '@fontsource/playfair-display/400.css';
 import '@fontsource/playfair-display/400-italic.css';
 import '@fontsource-variable/inter';
-import './globals.css';
-import { CartProvider } from '@/components/cart/CartProvider';
-import { Splash } from '@/components/ui/Splash';
+import '@/global/styles/globals.css';
+import { Splash } from '@/global/components/Splash';
 
 export const metadata = {
   title: { default: 'Ash Rasoi, Pakistani charcoal kitchen in Lahore', template: '%s | Ash Rasoi' },
@@ -22,7 +21,7 @@ export default function RootLayout({ children }) {
       <body className="min-h-dvh bg-base text-cream">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-gold focus:px-4 focus:py-2 focus:text-ink">Skip to content</a>
         <Splash />
-        <CartProvider>{children}</CartProvider>
+        {children}
       </body>
     </html>
   );

@@ -1,6 +1,6 @@
-import { LiveFloor } from '../_components/LiveFloor';
-import { TopBar } from '../_components/TopBar';
-import { getLive, staffContext } from '../_lib/data';
+import { LiveFloor } from '@/dashboard/waiter-and-cashier/components/LiveFloor';
+import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
+import { getLive, staffContext } from '@/dashboard/waiter-and-cashier/lib/data';
 
 export const metadata = { title: 'Live tables' };
 

@@ -71,17 +71,53 @@ New project from zero: run the files in `supabase/migrations` in order, then `su
 
 ## Folders
 
+The project holds three apps that share one Next.js server: the **website**, **QR ordering** at the table,
+and the staff **dashboard**. Code used by more than one of them lives in **global**.
+
+`src/app` only holds routes, because Next.js finds pages there. Each app's pages sit in their own route group
+(the name in brackets is not part of the address, so every URL and printed QR code stays the same).
+The code behind the pages lives in a folder with the app's name.
+
 ```
-src/app/(site)       pages with header and footer
-src/app/(bare)       full-screen pages (order placed, table booked, message sent)
-src/app/(auth)       sign in, sign up, passwords
-src/app/actions      form actions (checkout, booking, contact, sign in)
-src/app/api/bell     Bell chat. Sends to n8n when N8N_BELL_WEBHOOK_URL is set
-src/components       parts of the pages (floor map, cart, checkout, menu ...)
-src/lib/data         data: static.js + catalog.js (sample), supabase.js (database), index.js and orders.js (switch)
-supabase/migrations  database tables, security rules and functions
-supabase/seed.sql    sample data
+src/
+  app/                          routes only
+    layout.jsx  loading.jsx  not-found.jsx  icon.svg     shared shell for every app
+    auth/callback/              sign-in link from emails (website and dashboard)
+    (website)/                  ashrasoi website, wrapped in the cart
+      (main)/                   pages with header and footer: home, menu, checkout, events ...
+      (moments)/                full-screen moments: order placed, table booked, message sent, pay
+      (account)/                guest sign in, sign up, passwords, rider console
+      api/                      bell chat, live tables, order tracking, rider location
+    (qr-ordering)/
+      t/[token]/                the table: menu, cart, order, bill, bell, rating
+      table-qr/                 test QR codes for your own phone
+      api/table/bell/           bell at the table
+    dashboard/                  staff dashboard pages (layouts and page files only)
+
+  website/                      code behind the website
+    components/                 home, menu, cart, checkout, booking, floor, order, rider, ui ...
+    actions/                    form actions: checkout, booking, contact, sign in, pay, track
+    lib/                        data (sample or Supabase), auth, pricing, booking, times, checks
+  qr-ordering/                  code behind QR ordering
+    components/  actions/  lib/
+  dashboard/                    code behind the dashboard, one folder per area
+    components/  lib/  styles/  shared by every dashboard area
+    waiter-and-cashier/  kitchen/  host/  events/  team/  ai/  finance/  stock/  business/  auth/
+      components/  lib/  screens/  README.md
+  global/                       used by more than one app
+    components/                 logo, loaders, splash, bell chat, stepper, 3D floor map
+    lib/                        Supabase clients, menu and branch data, money format, table data
+    styles/globals.css          Tailwind and the colour tokens of every app
+    types/
+  proxy.js                      keeps the Supabase sign-in fresh on every request
+
+public/images                   photos (menu, places, hero)
+supabase/migrations             database tables, security rules and functions
+supabase/seed.sql               sample data
 ```
+
+Rule of thumb: an app imports from its own folder and from `global`, never from another app.
+Imports use the `@/` alias for `src/` (for example `@/global/lib/format`).
 
 ## Bell and n8n
 

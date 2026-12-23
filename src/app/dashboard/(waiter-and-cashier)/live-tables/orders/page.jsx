@@ -1,9 +1,9 @@
 import { Bell, CookingPot, Receipt, Table } from '@phosphor-icons/react/dist/ssr';
-import { Kpi } from '../../_components/Kpi';
-import { rs } from '../../_lib/format';
-import { OrderBoard } from '../../_components/OrderBoard';
-import { TopBar } from '../../_components/TopBar';
-import { getLive, staffContext } from '../../_lib/data';
+import { Kpi } from '@/dashboard/waiter-and-cashier/components/Kpi';
+import { rs } from '@/dashboard/waiter-and-cashier/lib/format';
+import { OrderBoard } from '@/dashboard/waiter-and-cashier/components/OrderBoard';
+import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
+import { getLive, staffContext } from '@/dashboard/waiter-and-cashier/lib/data';
 
 export const metadata = { title: 'Live table orders' };
 

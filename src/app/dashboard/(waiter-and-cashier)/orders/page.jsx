@@ -1,9 +1,9 @@
 import { Clock, Prohibit, Receipt, Bell } from '@phosphor-icons/react/dist/ssr';
-import { Kpi } from '../_components/Kpi';
-import { OrdersList } from '../_components/OrdersList';
-import { TopBar } from '../_components/TopBar';
-import { rs } from '../_lib/format';
-import { getOrders, staffContext } from '../_lib/data';
+import { Kpi } from '@/dashboard/waiter-and-cashier/components/Kpi';
+import { OrdersList } from '@/dashboard/waiter-and-cashier/components/OrdersList';
+import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
+import { rs } from '@/dashboard/waiter-and-cashier/lib/format';
+import { getOrders, staffContext } from '@/dashboard/waiter-and-cashier/lib/data';
 
 export const metadata = { title: 'Orders' };
 const FILTERS = ['all', 'open', 'dine_in', 'pickup', 'delivery'];

@@ -1,13 +1,13 @@
 import { redirect } from 'next/navigation';
 import { Hourglass } from '@phosphor-icons/react/dist/ssr';
-import empty from '../_assets/scene-empty.jpg';
-import phoneHall from '../_assets/scene-phall.jpg';
-import { AuthShell } from '../_components/AuthShell';
-import { SetupForm } from '../_components/AuthForms';
-import { Receipt, ReceiptFoot, ReceiptTitle } from '../_components/Receipt';
-import { signOutAction } from '../_lib/actions';
-import { getPlaces, getStaffUser } from '../../_lib/session';
-import { roleName } from '../../_lib/roles';
+import empty from '@/dashboard/auth/assets/scene-empty.jpg';
+import phoneHall from '@/dashboard/auth/assets/scene-phall.jpg';
+import { AuthShell } from '@/dashboard/auth/components/AuthShell';
+import { SetupForm } from '@/dashboard/auth/components/AuthForms';
+import { Receipt, ReceiptFoot, ReceiptTitle } from '@/dashboard/auth/components/Receipt';
+import { signOutAction } from '@/dashboard/auth/lib/actions';
+import { getPlaces, getStaffUser } from '@/dashboard/lib/session';
+import { roleName } from '@/dashboard/lib/roles';
 
 export const metadata = { title: 'Set up your restaurant' };
 

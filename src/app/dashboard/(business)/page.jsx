@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
-import { staffContext } from '../(waiter-and-cashier)/_lib/data';
-import { canSee } from './_lib/data';
-import { HomeScreen } from './_screens/Home';
+import { staffContext } from '@/dashboard/waiter-and-cashier/lib/data';
+import { canSee } from '@/dashboard/business/lib/data';
+import { HomeScreen } from '@/dashboard/business/screens/Home';
 
 export const metadata = { title: 'Dashboard' };
 

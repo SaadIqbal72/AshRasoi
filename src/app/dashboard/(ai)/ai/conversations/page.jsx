@@ -1,9 +1,9 @@
-import { TopBar } from '../../../(waiter-and-cashier)/_components/TopBar';
-import { staffContext } from '../../../(waiter-and-cashier)/_lib/data';
-import { AboutGuest, ChatList, ChatView, ExportButton, Tabs, WhatBellDid } from '../../_components/Conversations';
-import { FILTERS } from '../../_lib/options';
-import { NoAccess, SampleNote } from '../../_components/Gate';
-import { canSee, getChat, getChats } from '../../_lib/data';
+import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
+import { staffContext } from '@/dashboard/waiter-and-cashier/lib/data';
+import { AboutGuest, ChatList, ChatView, ExportButton, Tabs, WhatBellDid } from '@/dashboard/ai/components/Conversations';
+import { FILTERS } from '@/dashboard/ai/lib/options';
+import { NoAccess, SampleNote } from '@/dashboard/ai/components/Gate';
+import { canSee, getChat, getChats } from '@/dashboard/ai/lib/data';
 
 export const metadata = { title: 'Conversations' };
 

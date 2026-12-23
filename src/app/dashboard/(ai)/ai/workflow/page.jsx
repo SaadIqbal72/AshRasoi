@@ -1,8 +1,8 @@
-import { TopBar } from '../../../(waiter-and-cashier)/_components/TopBar';
-import { staffContext } from '../../../(waiter-and-cashier)/_lib/data';
-import { StatusStrip, WorkflowButtons, WorkflowScreen } from '../../_components/Workflow';
-import { NoAccess, SampleNote } from '../../_components/Gate';
-import { canEdit, canSee, getWorkflow } from '../../_lib/data';
+import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
+import { staffContext } from '@/dashboard/waiter-and-cashier/lib/data';
+import { StatusStrip, WorkflowButtons, WorkflowScreen } from '@/dashboard/ai/components/Workflow';
+import { NoAccess, SampleNote } from '@/dashboard/ai/components/Gate';
+import { canEdit, canSee, getWorkflow } from '@/dashboard/ai/lib/data';
 
 export const metadata = { title: 'Workflow' };
 

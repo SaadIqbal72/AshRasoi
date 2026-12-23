@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import { ArrowLeft, EnvelopeOpen } from '@phosphor-icons/react/dist/ssr';
-import booth from '../../_assets/scene-booth.jpg';
-import phoneBooth from '../../_assets/scene-pbooth.jpg';
-import { AuthShell } from '../../_components/AuthShell';
-import { ResendReset } from '../../_components/AuthForms';
-import { Receipt, ReceiptFoot, ReceiptHead } from '../../_components/Receipt';
-import { isEmail } from '../../../_lib/validate';
+import booth from '@/dashboard/auth/assets/scene-booth.jpg';
+import phoneBooth from '@/dashboard/auth/assets/scene-pbooth.jpg';
+import { AuthShell } from '@/dashboard/auth/components/AuthShell';
+import { ResendReset } from '@/dashboard/auth/components/AuthForms';
+import { Receipt, ReceiptFoot, ReceiptHead } from '@/dashboard/auth/components/Receipt';
+import { isEmail } from '@/dashboard/lib/validate';
 
 export const metadata = { title: 'Check your email' };
 

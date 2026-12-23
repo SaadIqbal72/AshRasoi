@@ -1,8 +1,8 @@
-import { TopBar } from '../../../(waiter-and-cashier)/_components/TopBar';
-import { getLive, getTillMenu, staffContext } from '../../../(waiter-and-cashier)/_lib/data';
-import { DishTotals } from '../../_components/DishTotals';
-import { SoldOut } from '../../_components/SoldOut';
-import { dishTotals } from '../../_lib/kitchen';
+import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
+import { getLive, getTillMenu, staffContext } from '@/dashboard/waiter-and-cashier/lib/data';
+import { DishTotals } from '@/dashboard/kitchen/components/DishTotals';
+import { SoldOut } from '@/dashboard/kitchen/components/SoldOut';
+import { dishTotals } from '@/dashboard/kitchen/lib/kitchen';
 
 export const metadata = { title: 'Dishes and sold out' };
 

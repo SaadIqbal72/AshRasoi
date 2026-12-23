@@ -1,6 +1,6 @@
-import { Pos } from '../_components/Pos';
-import { TopBar } from '../_components/TopBar';
-import { getLive, getTillMenu, staffContext } from '../_lib/data';
+import { Pos } from '@/dashboard/waiter-and-cashier/components/Pos';
+import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
+import { getLive, getTillMenu, staffContext } from '@/dashboard/waiter-and-cashier/lib/data';
 
 export const metadata = { title: 'Point of sale' };
 

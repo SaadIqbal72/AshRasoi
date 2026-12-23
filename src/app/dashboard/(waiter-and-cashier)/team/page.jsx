@@ -1,9 +1,9 @@
 import { headers } from 'next/headers';
 import { Crown, LockKey, UserPlus, Users } from '@phosphor-icons/react/dist/ssr';
-import { Kpi } from '../_components/Kpi';
-import { TeamScreen } from '../_components/TeamScreen';
-import { TopBar } from '../_components/TopBar';
-import { getTeam, staffContext } from '../_lib/data';
+import { Kpi } from '@/dashboard/waiter-and-cashier/components/Kpi';
+import { TeamScreen } from '@/dashboard/waiter-and-cashier/components/TeamScreen';
+import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
+import { getTeam, staffContext } from '@/dashboard/waiter-and-cashier/lib/data';
 
 export const metadata = { title: 'Team' };
 

@@ -1,12 +1,12 @@
 import { Clock, HandCoins, Users, Wallet } from '@phosphor-icons/react/dist/ssr';
-import { Kpi } from '../../(waiter-and-cashier)/_components/Kpi';
-import { TopBar } from '../../(waiter-and-cashier)/_components/TopBar';
-import { rs } from '../../(waiter-and-cashier)/_lib/format';
-import { staffContext } from '../../(waiter-and-cashier)/_lib/data';
-import { pkDate } from '../../_lib/when';
-import { Payroll } from '../_components/Payroll';
-import { getPayroll } from '../_lib/data';
-import { isMonth, monthName, monthOf } from '../_lib/team';
+import { Kpi } from '@/dashboard/waiter-and-cashier/components/Kpi';
+import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
+import { rs } from '@/dashboard/waiter-and-cashier/lib/format';
+import { staffContext } from '@/dashboard/waiter-and-cashier/lib/data';
+import { pkDate } from '@/dashboard/lib/when';
+import { Payroll } from '@/dashboard/team/components/Payroll';
+import { getPayroll } from '@/dashboard/team/lib/data';
+import { isMonth, monthName, monthOf } from '@/dashboard/team/lib/team';
 
 export const metadata = { title: 'Payroll' };
 

@@ -1,9 +1,9 @@
-import { TopBar } from '../../../(waiter-and-cashier)/_components/TopBar';
-import { getLive, staffContext } from '../../../(waiter-and-cashier)/_lib/data';
-import { fromPk, pkDate, serviceDayStart } from '../../../_lib/when';
-import { getEvents } from '../../../(events)/_lib/data';
-import { BookingCalendar, MonthNav } from '../../_components/BookingCalendar';
-import { getBookings } from '../../_lib/data';
+import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
+import { getLive, staffContext } from '@/dashboard/waiter-and-cashier/lib/data';
+import { fromPk, pkDate, serviceDayStart } from '@/dashboard/lib/when';
+import { getEvents } from '@/dashboard/events/lib/data';
+import { BookingCalendar, MonthNav } from '@/dashboard/host/components/BookingCalendar';
+import { getBookings } from '@/dashboard/host/lib/data';
 
 export const metadata = { title: 'Booking calendar' };
 

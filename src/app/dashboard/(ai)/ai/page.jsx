@@ -1,10 +1,10 @@
 import { CalendarCheck, ChatsCircle, Confetti, Headset } from '@phosphor-icons/react/dist/ssr';
-import { Kpi } from '../../(waiter-and-cashier)/_components/Kpi';
-import { TopBar } from '../../(waiter-and-cashier)/_components/TopBar';
-import { staffContext } from '../../(waiter-and-cashier)/_lib/data';
-import { Channels, Hero, LatestWork, OverviewButtons, Skills } from '../_components/Overview';
-import { NoAccess, SampleNote } from '../_components/Gate';
-import { canEdit, canSee, getOverview } from '../_lib/data';
+import { Kpi } from '@/dashboard/waiter-and-cashier/components/Kpi';
+import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
+import { staffContext } from '@/dashboard/waiter-and-cashier/lib/data';
+import { Channels, Hero, LatestWork, OverviewButtons, Skills } from '@/dashboard/ai/components/Overview';
+import { NoAccess, SampleNote } from '@/dashboard/ai/components/Gate';
+import { canEdit, canSee, getOverview } from '@/dashboard/ai/lib/data';
 
 export const metadata = { title: 'Bell, your AI agent' };
 

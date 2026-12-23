@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { FlameMark } from '@/components/ui/Logo';
+import { FlameMark } from '@/global/components/Logo';
 
 export default function NotFound() {
   return (

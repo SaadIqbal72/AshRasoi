@@ -1,11 +1,11 @@
 import { redirect } from 'next/navigation';
-import desk from '../_assets/scene-desk.jpg';
-import phoneDesk from '../_assets/scene-pdesk.jpg';
-import { AuthShell } from '../_components/AuthShell';
-import { CodeForm } from '../_components/AuthForms';
-import { Receipt } from '../_components/Receipt';
-import { isSupabase } from '../../_lib/mode';
-import { isEmail } from '../../_lib/validate';
+import desk from '@/dashboard/auth/assets/scene-desk.jpg';
+import phoneDesk from '@/dashboard/auth/assets/scene-pdesk.jpg';
+import { AuthShell } from '@/dashboard/auth/components/AuthShell';
+import { CodeForm } from '@/dashboard/auth/components/AuthForms';
+import { Receipt } from '@/dashboard/auth/components/Receipt';
+import { isSupabase } from '@/dashboard/lib/mode';
+import { isEmail } from '@/dashboard/lib/validate';
 
 export const metadata = { title: 'Enter the code' };
 

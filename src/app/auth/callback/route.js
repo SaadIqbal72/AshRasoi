@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { createClient } from '@/lib/supabase/server';
+import { createClient } from '@/global/lib/supabase/server';
 
 /** Supabase sends guests here from the email links and from Google. We swap the code for a session. */
 export async function GET(req) {
