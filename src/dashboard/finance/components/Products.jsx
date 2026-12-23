@@ -45,7 +45,7 @@ export function ProductTable({ dishes, canEdit }) {
                     </button>
                   ) : m == null ? '—' : `${m}%`}
                 </td>
-                <td className="px-3"><span className="flex items-center gap-3"><span className="h-2 flex-1 rounded-full bg-[#f0f0f2]"><span className="block h-full rounded-full bg-[#d92b20]" style={{ width: `${Math.max(2, (d.sales / top) * 100)}%` }} /></span><span className="w-9 text-right text-xs text-[#5f5f66]">{total ? `${Math.round((d.sales / total) * 100)}%` : ''}</span></span></td>
+                <td className="px-3"><span className="flex items-center gap-3"><span className="h-2 flex-1 rounded-full bg-[#f0f0f2]"><span className="chart-x block h-full rounded-full bg-[#d92b20]" style={{ width: `${Math.max(2, (d.sales / top) * 100)}%` }} /></span><span className="w-9 text-right text-xs text-[#5f5f66]">{total ? `${Math.round((d.sales / total) * 100)}%` : ''}</span></span></td>
               </tr>
             );
           }) : <tr><td colSpan={5} className="px-3 py-10 text-center text-[#5f5f66]">No dishes sold in this time yet.</td></tr>}

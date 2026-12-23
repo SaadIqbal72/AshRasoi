@@ -131,7 +131,7 @@ export async function HomeScreen({ ctx }) {
             <p className="mt-2 flex items-center gap-1.5 text-xs text-[#8e8e95]"><CookingPot className="size-3.5" aria-hidden />Orders in the kitchen</p>
             <div className="mt-5">
               <div className="flex items-baseline justify-between text-sm"><span className="inline-flex items-center gap-1.5 font-medium"><Armchair className="size-4 text-[#5f5f66]" aria-hidden />Tables in use</span><span className="font-semibold">{d.tables.busy} of {d.tables.total}</span></div>
-              <div className="mt-2 h-2 rounded-full bg-[#f0f0f2]" role="img" aria-label={`${busyPct}% of tables in use`}><div className="h-full rounded-full bg-[#d92b20]" style={{ width: `${busyPct}%` }} /></div>
+              <div className="mt-2 h-2 rounded-full bg-[#f0f0f2]" role="img" aria-label={`${busyPct}% of tables in use`}><div className="chart-x h-full rounded-full bg-[#d92b20]" style={{ width: `${busyPct}%` }} /></div>
               <p className="mt-2 text-xs text-[#8e8e95]">{d.waitlist ? `${plural(d.waitlist, 'party', 'parties')} on the waiting list` : 'Nobody waiting for a table'}</p>
             </div>
           </Section>
@@ -180,7 +180,7 @@ export async function HomeScreen({ ctx }) {
                     <Dish src={t.image} size={40} />
                     <span className="min-w-0 flex-1">
                       <span className="flex items-baseline justify-between gap-3 text-sm"><span className="truncate font-medium">{t.name}</span><span className="whitespace-nowrap font-semibold">{t.qty} sold</span></span>
-                      <span className="mt-1.5 block h-1.5 rounded-full bg-[#f0f0f2]"><span className="block h-full rounded-full bg-[#d92b20]" style={{ width: `${Math.max(3, (t.qty / topMax) * 100)}%` }} /></span>
+                      <span className="mt-1.5 block h-1.5 rounded-full bg-[#f0f0f2]"><span className="chart-x block h-full rounded-full bg-[#d92b20]" style={{ width: `${Math.max(3, (t.qty / topMax) * 100)}%` }} /></span>
                     </span>
                   </li>
                 ))}
@@ -221,7 +221,7 @@ export async function HomeScreen({ ctx }) {
                     <span className="inline-flex min-w-0 items-center gap-2"><span className="truncate font-medium">{b.name}</span>{b.id === ctx.branch.branchId ? <span className="rounded-full bg-[#fbf3e1] px-2 py-0.5 text-[11px] font-semibold text-[#8a6a12]">You are here</span> : null}{!b.open ? <span className="rounded-full bg-[#f0f0f2] px-2 py-0.5 text-[11px] font-semibold text-[#5f5f66]">Closed</span> : null}</span>
                     <span className="whitespace-nowrap font-semibold">{rs(b.sales)}</span>
                   </div>
-                  <div className="mt-2 h-2 rounded-full bg-[#f0f0f2]"><div className="h-full rounded-full bg-[#d92b20]" style={{ width: `${b.sales ? Math.max(2, (b.sales / brMax) * 100) : 0}%` }} /></div>
+                  <div className="mt-2 h-2 rounded-full bg-[#f0f0f2]"><div className="chart-x h-full rounded-full bg-[#d92b20]" style={{ width: `${b.sales ? Math.max(2, (b.sales / brMax) * 100) : 0}%` }} /></div>
                   <p className="mt-1 text-xs text-[#8e8e95]">{plural(b.orders, 'order')}</p>
                 </li>
               ))}

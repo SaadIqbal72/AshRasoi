@@ -107,7 +107,7 @@ export function BookingCalendar({ month, today, thisMonth, bookings, events, pac
                       <span className="block truncate rounded-[4px] bg-[var(--color-base)] px-1.5 py-1 text-[10px] font-medium text-cream sm:text-xs">{es[0].kind}{es.length > 1 ? ` +${es.length - 1}` : ''}</span>
                     ) : (
                       <span className="block h-1.5 w-full overflow-hidden rounded-full bg-[#f0f0f2]">
-                        {rs.length ? <span className={`block h-full rounded-full ${lvl.bar}`} style={{ width: `${Math.max(8, Math.min(100, ratio * 100))}%` }} /> : null}
+                        {rs.length ? <span className={`chart-x block h-full rounded-full ${lvl.bar}`} style={{ width: `${Math.max(8, Math.min(100, ratio * 100))}%` }} /> : null}
                       </span>
                     )}
                   </span>

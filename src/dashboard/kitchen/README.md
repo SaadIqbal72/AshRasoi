@@ -10,7 +10,7 @@ which they borrow from `../waiter-and-cashier/`.
 
 ## Kitchen display
 
-- Three lanes, oldest ticket at the top: **To start** (new and accepted), **Cooking**, **Ready to go out**.
+- Four lanes, oldest ticket at the top: **To start** (new and accepted), **Cooking**, **Ready to go out**, then **Served** (today's orders that went out: served, picked up, with the rider or delivered, newest first, from `dash_kitchen_served`).
 - The big clock on a ticket counts from when the guest ordered. On Ready it counts how long the food has been waiting.
 - Red ticket: past the promised time. The bar under the head fills up as the time runs out.
 - Buttons: Accept or Reject (new), Start cooking or straight to Ready (accepted), +5 min or Mark ready (cooking),

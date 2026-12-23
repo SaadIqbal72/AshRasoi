@@ -7,7 +7,14 @@ export const LANES = [
   { key: 'start', title: 'To start', hint: 'Accepted, not on the fire yet', dot: 'bg-[#f0a020]', has: (o) => o.status === 'new' || o.status === 'accepted' },
   { key: 'cooking', title: 'Cooking', hint: 'On the fire now', dot: 'bg-[#f0803c]', has: (o) => o.status === 'cooking' },
   { key: 'ready', title: 'Ready to go out', hint: 'Waiting for a waiter or rider', dot: 'bg-[#1c7549]', has: (o) => o.status === 'ready' },
+  { key: 'served', title: 'Served', hint: 'Gone out today, newest first', dot: 'bg-[#8e8e95]', has: (o) => isOut(o) },
 ];
+
+/** Left the pass: served at the table, picked up, with the rider or delivered. */
+export const isOut = (o) => ['served', 'on_the_way', 'delivered'].includes(o.status);
+
+/** When it left the kitchen, for the Served lane. */
+export const outAt = (o) => ['served', 'on_the_way', 'delivered'].map((k) => o.events?.[k]?.at).filter(Boolean).sort().pop() ?? o.placedAt;
 
 /** Table or order number typed in the search box. */
 export function matches(o, q) {

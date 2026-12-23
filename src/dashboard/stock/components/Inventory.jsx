@@ -101,7 +101,7 @@ export function StockBoard({ data, canBuy }) {
                       <td className="px-3 py-2.5"><button type="button" onClick={() => setForm(i)} className="text-left font-semibold hover:underline">{i.name}</button><span className="block text-xs text-[#8e8e95]">{groupName(i.category)}{i.dishes ? ` · in ${i.dishes} dish${i.dishes === 1 ? '' : 'es'}` : ''}</span></td>
                       <td className="px-3">
                         <span className="font-semibold">{qty(Math.max(0, i.onHand), i.unit)}</span>
-                        <span className="mt-1 block h-1.5 w-28 overflow-hidden rounded-full bg-[#f0f0f2]" aria-hidden><span className={`block h-full rounded-full ${i.st[0] === 'ok' ? 'bg-[#1c7549]' : i.st[0] === 'low' ? 'bg-[#e0a106]' : 'bg-[#d92b20]'}`} style={{ width: `${Math.max(4, fill * 100)}%` }} /></span>
+                        <span className="mt-1 block h-1.5 w-28 overflow-hidden rounded-full bg-[#f0f0f2]" aria-hidden><span className={`chart-x block h-full rounded-full ${i.st[0] === 'ok' ? 'bg-[#1c7549]' : i.st[0] === 'low' ? 'bg-[#e0a106]' : 'bg-[#d92b20]'}`} style={{ width: `${Math.max(4, fill * 100)}%` }} /></span>
                         {i.par ? <span className="mt-0.5 block text-[11px] text-[#8e8e95]">Low at {qty(i.par, i.unit)}</span> : null}
                       </td>
                       <td className="px-3"><span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${i.st[2]}`}>{i.st[1]}</span></td>

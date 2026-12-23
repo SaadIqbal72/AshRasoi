@@ -99,7 +99,10 @@ export function Channels({ channels }) {
       <div className="mt-4 flex items-center gap-6">
         <svg viewBox="0 0 100 100" className="size-36 shrink-0 -rotate-90" role="img" aria-label={`${total} chats today`}>
           <circle cx="50" cy="50" r="42" fill="none" stroke="#f0f0f2" strokeWidth="12" />
-          {total ? parts.map(([k, n]) => { const len = (n / total) * C; const el = <circle key={k} cx="50" cy="50" r="42" fill="none" stroke={RING[k]} strokeWidth="12" strokeDasharray={`${len} ${C - len}`} strokeDashoffset={-at} />; at += len; return el; }) : null}
+          <defs><mask id="ai-channels-sweep"><circle className="chart-sweep" cx="50" cy="50" r="42" fill="none" stroke="#fff" strokeWidth="16" pathLength={1} /></mask></defs>
+          <g mask="url(#ai-channels-sweep)">
+            {total ? parts.map(([k, n]) => { const len = (n / total) * C; const el = <circle key={k} cx="50" cy="50" r="42" fill="none" stroke={RING[k]} strokeWidth="12" strokeDasharray={`${len} ${C - len}`} strokeDashoffset={-at} />; at += len; return el; }) : null}
+          </g>
           <text x="50" y="50" transform="rotate(90 50 50)" textAnchor="middle" fontSize="18" fontWeight="600" fill="#1f1f1f">{total}</text>
           <text x="50" y="64" transform="rotate(90 50 50)" textAnchor="middle" fontSize="7" fill="#5f5f66">chats today</text>
         </svg>

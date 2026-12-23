@@ -60,7 +60,7 @@ export function DishTable({ dishes, tab, days, canEdit }) {
             {list.length ? list.map((d) => (
               <tr key={d.id}>
                 <td className="px-3 py-3"><span className="flex items-center gap-3"><Dish src={d.image} size={40} /><span><span className="block">{d.name}</span><span className="block text-xs text-[#5f5f66]">{rs(d.price)}</span></span></span></td>
-                <td className="px-3">{d.avg == null ? <span className="text-[#8e8e95]">No ratings</span> : <span className="flex items-center gap-3"><span className="w-7 font-semibold">{d.avg.toFixed(1)}</span><span className="h-1.5 w-28 overflow-hidden rounded-full bg-[#f0f0f2]"><span className={`block h-full rounded-full ${bar(d.avg)}`} style={{ width: `${(d.avg / 5) * 100}%` }} /></span></span>}</td>
+                <td className="px-3">{d.avg == null ? <span className="text-[#8e8e95]">No ratings</span> : <span className="flex items-center gap-3"><span className="w-7 font-semibold">{d.avg.toFixed(1)}</span><span className="h-1.5 w-28 overflow-hidden rounded-full bg-[#f0f0f2]"><span className={`chart-x block h-full rounded-full ${bar(d.avg)}`} style={{ width: `${(d.avg / 5) * 100}%` }} /></span></span>}</td>
                 <td className="px-3">{d.count}</td>
                 <td className="px-3 text-[#3a3a3e]">{d.say ?? '—'}</td>
                 <td className="px-3"><Switch on={on[d.id]} onChange={(v) => flip(d, v)} label={`Bell suggests ${d.name}`} disabled={!canEdit} /></td>

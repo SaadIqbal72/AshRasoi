@@ -33,6 +33,12 @@ export async function getLive(branchId) {
   return { ...d, orders: d.orders.map(fixOrder), top: (d.top ?? []).map((t) => ({ ...t, image: img(t.image), qty: Number(t.qty) })), kpi: { ...d.kpi, sales: Number(d.kpi?.sales ?? 0) } };
 }
 
+/** Today's orders that left the kitchen (served, picked up, with the rider, delivered), newest first. */
+export async function getServed(branchId) {
+  const d = isSupabase() ? await rpc('dash_kitchen_served', { p_branch: branchId }) : S.sampleServed();
+  return (d ?? []).map(fixOrder);
+}
+
 export async function getOrders(branchId, { filter = 'all', search = '', page = 1 } = {}) {
   const limit = 10, offset = (Math.max(1, page) - 1) * limit;
   const d = isSupabase() ? await rpc('dash_orders', { p_branch: branchId, p_filter: filter, p_search: search, p_limit: limit, p_offset: offset }) : S.sampleOrders(filter, search, limit, offset);

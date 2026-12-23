@@ -79,6 +79,13 @@ export function sampleLive() {
   };
 }
 
+/** Kitchen "Served" lane: orders that left the pass, newest first. Same shape as dash_kitchen_served. */
+const OUT = ['served', 'on_the_way', 'delivered'];
+const outAt = (o) => OUT.map((k) => o.events?.[k]?.at).filter(Boolean).sort().pop() ?? o.placedAt;
+export function sampleServed(limit = 30) {
+  return store().orders.filter((o) => OUT.includes(o.status)).sort((a, b) => outAt(b).localeCompare(outAt(a))).slice(0, limit).map(withPaid);
+}
+
 const isOpen = (o) => !['served', 'delivered', 'cancelled'].includes(o.status);
 export function sampleOrders(filter = 'all', search = '', limit = 10, offset = 0) {
   const s = store();
@@ -232,6 +239,14 @@ export function sampleAddMember({ email, role, branchId, station }, myRole) {
   const m = { userId: uid(), name, email, phone: null, role, branchId: branch?.id ?? null, branch: branch?.name ?? null, station: station || null, hasPin: false };
   list.push(m);
   return { ...m, isNew: true };
+}
+export function sampleEditMember({ userId, name, phone, role, branchId, station }, myRole) {
+  const m = team().find((x) => x.userId === userId);
+  if (!m) throw new Error('This person is not on the team any more');
+  if (myRole === 'manager' && (['owner', 'manager'].includes(m.role) || ['owner', 'manager'].includes(role))) throw new Error('Only an owner can change owners and managers');
+  const branch = role === 'owner' ? null : SAMPLE_BRANCHES.find((b) => b.id === branchId) ?? null;
+  Object.assign(m, { name, phone: phone || null, role, branchId: branch?.id ?? null, branch: branch?.name ?? null, station: station || null });
+  return { userId, name, role };
 }
 export function sampleRemoveMember(userId, myRole) {
   const list = team(), i = list.findIndex((m) => m.userId === userId);

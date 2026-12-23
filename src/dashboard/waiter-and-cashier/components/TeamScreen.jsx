@@ -1,8 +1,8 @@
 'use client';
 import { useState } from 'react';
 import { Select } from '@/dashboard/components/Select';
-import { CheckCircle, Copy, EnvelopeSimple, LockKey, PencilSimple, Trash, UserPlus, WarningCircle } from '@phosphor-icons/react';
-import { addMemberAction, removeMemberAction } from '@/dashboard/waiter-and-cashier/lib/actions';
+import { CheckCircle, Copy, EnvelopeSimple, LockKey, PencilSimple, Phone, Trash, User, UserPlus, WarningCircle } from '@phosphor-icons/react';
+import { addMemberAction, editMemberAction, removeMemberAction } from '@/dashboard/waiter-and-cashier/lib/actions';
 import { Modal, useAct } from './ui';
 import { ROLES } from '@/dashboard/lib/roles';
 
@@ -15,11 +15,23 @@ const box = 'h-11 w-full rounded-[8px] border border-[#d5d5da] bg-white px-3 tex
 const allowedRoles = (myRole) => ROLES.filter(([id]) => myRole === 'owner' || !['owner', 'manager'].includes(id));
 const canTouch = (myRole, m) => !m.isMe && (myRole === 'owner' || !['owner', 'manager'].includes(m.role));
 
-function MemberFields({ myRole, branches, value, onChange, lockEmail }) {
+function MemberFields({ myRole, branches, value, onChange, lockEmail, person }) {
   const set = (k) => (e) => onChange({ ...value, [k]: e.target.value });
   const ownerPicked = value.role === 'owner';
   return (
     <div className="grid gap-3 sm:grid-cols-2">
+      {person ? (
+        <>
+          <label><span className="mb-1.5 block text-xs font-semibold text-[#3a3a3e]">Name</span>
+            <span className="relative block"><User className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#8e8e95]" aria-hidden />
+              <input required minLength={2} maxLength={80} value={value.name} onChange={set('name')} autoComplete="off" className={`${box} pl-9`} /></span>
+          </label>
+          <label><span className="mb-1.5 block text-xs font-semibold text-[#3a3a3e]">Phone <span className="font-normal text-[#8e8e95]">(optional)</span></span>
+            <span className="relative block"><Phone className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#8e8e95]" aria-hidden />
+              <input type="tel" inputMode="tel" maxLength={20} value={value.phone} onChange={set('phone')} placeholder="0300 1234567" autoComplete="off" className={`${box} pl-9`} /></span>
+          </label>
+        </>
+      ) : null}
       <label className="sm:col-span-2"><span className="mb-1.5 block text-xs font-semibold text-[#3a3a3e]">Email</span>
         <span className="relative block"><EnvelopeSimple className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#8e8e95]" aria-hidden />
           <input type="email" required value={value.email} onChange={set('email')} readOnly={lockEmail} placeholder="name@example.com" autoComplete="off" className={`${box} pl-9 ${lockEmail ? 'bg-[#f5f5f6] text-[#5f5f66]' : ''}`} /></span>
@@ -57,9 +69,14 @@ export function TeamScreen({ team, signUpLink, error }) {
     if (r?.ok) { setForm(blank); setFormError({ ok: `${r.data.name} is ${r.data.isNew ? 'on the team' : 'updated'}, as ${ROLE_NAME[r.data.role]?.toLowerCase()}. The dashboard opens for them now.` }); }
     else if (r) setFormError({ error: r.error });
   };
-  const save = async () => {
-    const r = await act('edit', () => addMemberAction(edit), 'Saved');
+  const [editError, setEditError] = useState(null);
+  const open = (m) => { setEditError(null); setEdit({ userId: m.userId, email: m.email, name: m.name ?? '', phone: m.phone ?? '', role: m.role, branchId: m.branchId ?? '', station: m.station ?? '', was: m.name }); };
+  const save = async (e) => {
+    e.preventDefault();
+    setEditError(null);
+    const r = await act('edit', () => editMemberAction(edit), `${edit.name.trim()} is saved`);
     if (r?.ok) setEdit(null);
+    else if (r) setEditError(r.error);
   };
   const remove = async (m) => { await act(`rm-${m.userId}`, () => removeMemberAction(m.userId), `${m.name} is off the team`); setSure(null); };
   const copy = async () => { try { await navigator.clipboard.writeText(signUpLink); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard blocked */ } };
@@ -92,7 +109,7 @@ export function TeamScreen({ team, signUpLink, error }) {
                   </>
                 ) : (
                   <>
-                    <button type="button" onClick={() => setEdit({ email: m.email, role: m.role, branchId: m.branchId ?? '', station: m.station ?? '', name: m.name })} aria-label={`Change ${m.name}`} className="grid size-8 place-items-center rounded-[8px] text-[#3a3a3e] hover:bg-[#f0f0f2]"><PencilSimple className="size-4" /></button>
+                    <button type="button" onClick={() => open(m)} aria-label={`Edit ${m.name}`} title="Edit" className="grid size-8 place-items-center rounded-[8px] text-[#3a3a3e] hover:bg-[#f0f0f2]"><PencilSimple className="size-4" /></button>
                     <button type="button" onClick={() => setSure(m.userId)} aria-label={`Remove ${m.name}`} className="grid size-8 place-items-center rounded-[8px] text-[#b82118] hover:bg-[#fdecea]"><Trash className="size-4" /></button>
                   </>
                 )) : null}
@@ -123,16 +140,17 @@ export function TeamScreen({ team, signUpLink, error }) {
       </div>
 
       {edit ? (
-        <Modal onClose={() => setEdit(null)} label={`Change ${edit.name}`}>
-          <div className="rounded-[12px] bg-white p-6">
-            <h2 className="font-display text-2xl text-[var(--color-base)]">Change {edit.name}</h2>
-            <p className="mb-4 mt-1 text-sm text-[#5f5f66]">A new role works the next time they open a page.</p>
-            <MemberFields myRole={myRole} branches={branches} value={edit} onChange={setEdit} lockEmail />
+        <Modal onClose={() => setEdit(null)} label={`Edit ${edit.was}`}>
+          <form onSubmit={save} className="rounded-[12px] bg-white p-6">
+            <h2 className="font-display text-2xl text-[var(--color-base)]">Edit {edit.was}</h2>
+            <p className="mb-4 mt-1 text-sm text-[#5f5f66]">The email is their sign-in, so it stays. A new role works the next time they open a page.</p>
+            <MemberFields myRole={myRole} branches={branches} value={edit} onChange={setEdit} lockEmail person />
+            {editError ? <p role="alert" className="mt-3 flex items-start gap-2 rounded-[8px] bg-[#fdecea] px-3 py-2.5 text-sm text-[#b82118]"><WarningCircle weight="fill" className="mt-0.5 size-4 shrink-0" />{editError}</p> : null}
             <div className="mt-5 flex justify-end gap-2">
               <button type="button" onClick={() => setEdit(null)} className="h-11 rounded-[8px] px-4 text-sm font-semibold text-[#3a3a3e] hover:bg-[#f0f0f2]">Cancel</button>
-              <button type="button" onClick={save} disabled={busy === 'edit'} className="h-11 rounded-[8px] bg-[var(--color-base)] px-5 text-sm font-semibold text-cream hover:bg-raise disabled:opacity-60">{busy === 'edit' ? 'Saving…' : 'Save'}</button>
+              <button disabled={busy === 'edit'} className="h-11 rounded-[8px] bg-[var(--color-base)] px-5 text-sm font-semibold text-cream hover:bg-raise disabled:opacity-60">{busy === 'edit' ? 'Saving…' : 'Save changes'}</button>
             </div>
-          </div>
+          </form>
         </Modal>
       ) : null}
       {toast}

@@ -72,6 +72,24 @@ export async function addMemberAction(input) {
     : db.sample.sampleAddMember({ email, role, branchId, station }, branch.role)));
 }
 
+/** Changes a person's name, phone, role, branch or station. The database checks who may do what. */
+export async function editMemberAction(input) {
+  const { branch } = await staffContext('/dashboard/team');
+  const userId = String(input?.userId ?? '').slice(0, 60);
+  const name = String(input?.name ?? '').trim().replace(/\s+/g, ' ').slice(0, 80);
+  const phone = String(input?.phone ?? '').trim().slice(0, 20);
+  const role = String(input?.role ?? '');
+  const branchId = input?.branchId ? String(input.branchId).slice(0, 60) : null;
+  const station = String(input?.station ?? '').trim().slice(0, 40);
+  if (!userId) return { ok: false, error: 'Nobody picked' };
+  if (name.length < 2) return { ok: false, error: 'Write their name' };
+  if (phone && !/^[0-9+() -]{7,20}$/.test(phone)) return { ok: false, error: 'Write the phone number with digits only, like 0300 1234567' };
+  if (!TEAM_ROLES.includes(role)) return { ok: false, error: 'Pick a role' };
+  return teamRun(() => (db.isSupabase()
+    ? db.rpc('dash_edit_member', { p_restaurant: branch.restaurantId, p_user: userId, p_name: name, p_phone: phone || null, p_role: role, p_branch: branchId, p_station: station || null })
+    : db.sample.sampleEditMember({ userId, name, phone, role, branchId, station }, branch.role)));
+}
+
 export async function removeMemberAction(userId) {
   const { branch } = await staffContext('/dashboard/team');
   const id = String(userId ?? '').slice(0, 60);

@@ -28,7 +28,7 @@ export function EventCard({ e, onOpen, now }) {
       {e.quote != null ? (
         <span className="mt-3 block">
           <span className="flex justify-between text-xs"><span className="text-[#5f5f66]">Quote <strong className="text-[#1f1f1f]">{rs(e.quote)}</strong></span><span className="text-[#5f5f66]">{left ? `${rs(left)} to pay` : 'Paid in full'}</span></span>
-          <span aria-hidden className="mt-1 block h-1.5 rounded-full bg-[#f0f0f2]"><span className="block h-full rounded-full bg-[#1c7549]" style={{ width: `${e.quote ? Math.min(100, (e.deposit / e.quote) * 100) : 0}%` }} /></span>
+          <span aria-hidden className="mt-1 block h-1.5 rounded-full bg-[#f0f0f2]"><span className="chart-x block h-full rounded-full bg-[#1c7549]" style={{ width: `${e.quote ? Math.min(100, (e.deposit / e.quote) * 100) : 0}%` }} /></span>
         </span>
       ) : null}
     </button>

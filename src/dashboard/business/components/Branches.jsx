@@ -51,7 +51,7 @@ export function BranchBoard({ data }) {
                   <div className="rounded-[10px] bg-[#f8f8f9] px-3 py-2.5"><dt className="text-xs text-[#5f5f66]">Today</dt><dd className="font-semibold">{rs(b.today)}</dd><dd className="text-xs text-[#8e8e95]">{b.ordersToday} {b.ordersToday === 1 ? 'order' : 'orders'}</dd></div>
                   <div className="rounded-[10px] bg-[#f8f8f9] px-3 py-2.5"><dt className="text-xs text-[#5f5f66]">Last 30 days</dt><dd className="font-semibold">{rs(b.month)}</dd><dd className="text-xs text-[#8e8e95]">{b.ordersMonth.toLocaleString('en-PK')} orders</dd></div>
                 </dl>
-                <div className="mt-3 h-1.5 rounded-full bg-[#f0f0f2]" role="img" aria-label={`${b.name} made ${Math.round((b.month / max) * 100)}% of the best branch's sales in 30 days`}><div className="h-full rounded-full bg-[#d92b20]" style={{ width: `${b.month ? Math.max(2, (b.month / max) * 100) : 0}%` }} /></div>
+                <div className="mt-3 h-1.5 rounded-full bg-[#f0f0f2]" role="img" aria-label={`${b.name} made ${Math.round((b.month / max) * 100)}% of the best branch's sales in 30 days`}><div className="chart-x h-full rounded-full bg-[#d92b20]" style={{ width: `${b.month ? Math.max(2, (b.month / max) * 100) : 0}%` }} /></div>
 
                 <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-[#3a3a3e]">
                   <li className="inline-flex items-center gap-1.5"><Armchair className="size-4 text-[#8e8e95]" aria-hidden />{b.tables ? `${b.busy} of ${b.tables} tables in use` : 'No tables yet'}</li>

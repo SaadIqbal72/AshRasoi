@@ -50,7 +50,7 @@ export async function ProfitAndLossScreen({ ctx, sp }) {
                 return (
                   <li key={k} className="grid grid-cols-[minmax(0,150px)_minmax(0,1fr)_120px_44px] items-center gap-4 py-3.5 text-sm">
                     <span>{l}</span>
-                    <span className="h-2 rounded-full bg-[#f0f0f2]"><span className="block h-full rounded-full bg-[#d92b20]" style={{ width: `${v > 0 ? Math.max(2, (v / top) * 100) : 0}%` }} /></span>
+                    <span className="h-2 rounded-full bg-[#f0f0f2]"><span className="chart-x block h-full rounded-full bg-[#d92b20]" style={{ width: `${v > 0 ? Math.max(2, (v / top) * 100) : 0}%` }} /></span>
                     <span className="text-right font-semibold">{rs(v)}</span>
                     <span className="text-right text-[#5f5f66]">{d.now.sales ? `${Math.round((v / d.now.sales) * 100)}%` : '—'}</span>
                   </li>

@@ -166,3 +166,9 @@ html::-webkit-scrollbar-corner, .dash::-webkit-scrollbar-corner { background: va
 @supports not selector(::-webkit-scrollbar) {
   html, .dash { scrollbar-width: thin; scrollbar-color: var(--color-gold) var(--color-base); }
 }
+
+/* Website: sections and cards rise softly into view as you scroll (set up by ScrollReveal). */
+@keyframes reveal-up { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+.reveal { opacity: 0; }
+.reveal.is-in { animation: reveal-up .8s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms) both; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; } .reveal.is-in { animation: none; } }

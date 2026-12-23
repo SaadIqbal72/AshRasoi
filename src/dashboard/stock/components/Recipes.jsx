@@ -152,7 +152,7 @@ function RecipeEditor({ dish, stock, canCost }) {
                   <div className="flex justify-between"><dt className="text-[#5f5f66]">Food cost</dt><dd className={`font-semibold ${costTone(p)}`}>{p != null && lines.length ? `${Math.round(p)}%` : '—'}</dd></div>
                 </dl>
                 <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#f0f0f2]" role="img" aria-label={p != null ? `Food cost ${Math.round(p)} percent of the price` : 'No cost yet'}>
-                  <div className={`h-full rounded-full ${p == null ? '' : p <= 30 ? 'bg-[#1c7549]' : p <= 40 ? 'bg-[#e0a106]' : 'bg-[#d92b20]'}`} style={{ width: `${Math.min(100, p ?? 0)}%` }} />
+                  <div className={`chart-x h-full rounded-full ${p == null ? '' : p <= 30 ? 'bg-[#1c7549]' : p <= 40 ? 'bg-[#e0a106]' : 'bg-[#d92b20]'}`} style={{ width: `${Math.min(100, p ?? 0)}%` }} />
                 </div>
                 <p className="mt-3 text-xs text-[#5f5f66]">Most restaurants aim for 30% or less. Over 40% means the price or the portion needs a look.</p>
               </div>
@@ -163,7 +163,7 @@ function RecipeEditor({ dish, stock, canCost }) {
                     {[...lines].filter((l) => byId[l.item]).sort((a, b) => lineCost(b) - lineCost(a)).slice(0, 5).map((l) => (
                       <li key={l.key} className="text-xs">
                         <span className="flex justify-between"><span className="truncate">{byId[l.item].name}</span><span className="font-semibold">{total ? Math.round((lineCost(l) / total) * 100) : 0}%</span></span>
-                        <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-[#f0f0f2]"><span className="block h-full rounded-full bg-[#f0803c]" style={{ width: `${total ? (lineCost(l) / total) * 100 : 0}%` }} /></span>
+                        <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-[#f0f0f2]"><span className="chart-x block h-full rounded-full bg-[#f0803c]" style={{ width: `${total ? (lineCost(l) / total) * 100 : 0}%` }} /></span>
                       </li>
                     ))}
                   </ul>

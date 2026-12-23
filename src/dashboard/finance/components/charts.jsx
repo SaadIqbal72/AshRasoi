@@ -3,9 +3,11 @@
  * Charts for the finance screens, drawn as plain SVG and HTML (no chart library).
  * Every chart shows exact numbers on hover or keyboard focus, and has a text label for screen readers.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
 const sub = '#5f5f66', grid = '#e6e6e9';
+/** An id that is safe inside url(#...), for clip paths and masks. */
+const useSvgId = () => 'c' + useId().replace(/[^a-zA-Z0-9_-]/g, '');
 
 function useWidth() {
   const ref = useRef(null);
@@ -47,6 +49,9 @@ function curve(pts) {
 export function LineChart({ series, labels, tipLabels, format, height = 300, tick = () => true, label }) {
   const [ref, w] = useWidth();
   const [hover, setHover] = useState(null);
+  const clip = useSvgId();
+  // a new set of numbers draws the lines in again
+  const run = series.map((s) => s.values.join(',')).join('|');
   const n = labels.length;
   const max = Math.max(1, ...series.flatMap((s) => s.values)) * 1.15;
   const pad = 8, top = 16, bottom = 28, H = height - bottom;
@@ -60,19 +65,22 @@ export function LineChart({ series, labels, tipLabels, format, height = 300, tic
     <div ref={ref} className="relative" style={{ height }} role="img" aria-label={label}>
       {w ? (
         <svg width={w} height={height} className="block overflow-visible" onMouseMove={pick} onMouseLeave={() => setHover(null)}>
+          <defs><clipPath id={clip}><rect key={run} className="chart-reveal" x={-12} y={0} width={w + 24} height={height} /></clipPath></defs>
           {[0.25, 0.5, 0.75, 1].map((f) => <line key={f} x1={0} x2={w} y1={top + f * (H - top)} y2={top + f * (H - top)} stroke={grid} strokeWidth={1} />)}
+          <g clipPath={`url(#${clip})`}>
           {series.map((s) => {
             const pts = (s.upTo != null ? s.values.slice(0, s.upTo + 1) : s.values).map((v, i) => [x(i), y(v)]);
             const line = curve(pts), last = pts.length - 1;
             if (last < 0) return null;
             return (
               <g key={s.key}>
-                {s.area ? <path d={`${line} L${x(last)},${H} L${x(0)},${H} Z`} fill={s.color} opacity={0.1} /> : null}
+                {s.area ? <path key={`area-${run}`} className="chart-fade" d={`${line} L${x(last)},${H} L${x(0)},${H} Z`} fill={s.color} opacity={0.1} /> : null}
                 <path d={line} fill="none" stroke={s.color} strokeWidth={2.5} strokeLinecap="round" strokeDasharray={s.dashed ? '6 5' : undefined} />
-                {s.dashed ? null : <circle cx={x(last)} cy={pts[last][1]} r={7} fill={s.color} stroke="#fff" strokeWidth={2} />}
+                {s.dashed ? null : <circle key={`dot-${run}`} className="chart-pop" cx={x(last)} cy={pts[last][1]} r={7} fill={s.color} stroke="#fff" strokeWidth={2} />}
               </g>
             );
           })}
+          </g>
           {hover != null ? (
             <g>
               <line x1={x(hover)} x2={x(hover)} y1={top} y2={H} stroke={sub} strokeWidth={1} strokeDasharray="3 3" />
@@ -115,7 +123,7 @@ export function Columns({ items, height = 200, label }) {
           className="relative flex flex-col items-center gap-2 rounded-[8px] outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-base)]">
           <span className={`text-xs ${it.strong ? 'font-bold text-[#d92b20]' : 'font-semibold text-[#3a3a3e]'}`}>{it.top}</span>
           <span className="relative flex w-full max-w-14 items-end overflow-hidden rounded-[10px] bg-[#f3f3f4]" style={{ height }}>
-            <span className={`block w-full rounded-[10px] transition-[height] ${it.strong ? 'bg-[#d92b20]' : hover === i ? 'bg-[#f0a8a2]' : 'bg-[#f6cfcb]'}`} style={{ height: `${it.value > 0 ? Math.max(4, (it.value / max) * 100) : 0}%` }} />
+            <span className={`chart-y block w-full rounded-[10px] ${it.strong ? 'bg-[#d92b20]' : hover === i ? 'bg-[#f0a8a2]' : 'bg-[#f6cfcb]'}`} style={{ height: `${it.value > 0 ? Math.max(4, (it.value / max) * 100) : 0}%`, '--chart-delay': `${i * 45}ms` }} />
           </span>
           <span className={`text-xs ${it.strong ? 'font-bold text-[#1f1f1f]' : 'text-[#5f5f66]'}`}>{it.label}</span>
           {hover === i && it.tip ? <span className="pointer-events-none absolute -top-9 z-20 whitespace-nowrap rounded-[6px] bg-[#1f1f1f] px-2.5 py-1.5 text-xs text-white shadow-lg">{it.tip}</span> : null}
@@ -132,6 +140,7 @@ export function Columns({ items, height = 200, label }) {
 export function Donut({ parts, center, caption, size = 150, label, empty = 'Nothing yet' }) {
   const [hover, setHover] = useState(null);
   const total = parts.reduce((s, p) => s + p.value, 0);
+  const mask = useSvgId();
   const r = size / 2 - 14, c = 2 * Math.PI * r, gap = total && parts.filter((p) => p.value > 0).length > 1 ? 3 : 0;
   let acc = 0;
   return (
@@ -139,16 +148,20 @@ export function Donut({ parts, center, caption, size = 150, label, empty = 'Noth
       <div className="relative shrink-0" style={{ width: size, height: size }} role="img" aria-label={`${label}: ${parts.map((p) => `${p.label} ${total ? Math.round((p.value / total) * 100) : 0}%`).join(', ')}`}>
         <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90">
           <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#f3f3f4" strokeWidth={24} />
+          {/* the slices sweep round once, like a clock hand */}
+          <defs><mask id={mask}><circle key={parts.map((p) => p.value).join(',')} className="chart-sweep" cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#fff" strokeWidth={32} pathLength={1} /></mask></defs>
+          <g mask={`url(#${mask})`}>
           {total ? parts.map((p, i) => {
             const len = (p.value / total) * c;
             const el = p.value > 0 ? (
               <circle key={p.key} cx={size / 2} cy={size / 2} r={r} fill="none" stroke={p.color} strokeWidth={hover === i ? 28 : 24}
                 strokeDasharray={`${Math.max(0, len - gap)} ${c}`} strokeDashoffset={-acc} opacity={hover == null || hover === i ? 1 : 0.35}
-                onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} className="transition-opacity" />
+                onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} className="chart-ring" />
             ) : null;
             acc += len;
             return el;
           }) : null}
+          </g>
         </svg>
         <div className="pointer-events-none absolute inset-0 grid place-content-center text-center">
           <span className="text-2xl font-bold leading-none">{total ? center : '0'}</span>
@@ -189,7 +202,7 @@ export function HeatGrid({ cols, rows, value, format, label }) {
             const v = value(ri, ci), on = hover?.[0] === ri && hover?.[1] === ci;
             return (
               <span key={c} role="cell" tabIndex={0} aria-label={`${c}, ${r}: ${format(v)}`} onMouseEnter={() => setHover([ri, ci])} onMouseLeave={() => setHover(null)} onFocus={() => setHover([ri, ci])} onBlur={() => setHover(null)}
-                className={`relative h-8 rounded-[6px] outline-none ${on ? 'ring-2 ring-[#1f1f1f]' : ''}`} style={{ background: HEAT[step(v)] }}>
+                className={`chart-cell relative h-8 rounded-[6px] outline-none transition-[background-color] ${on ? 'ring-2 ring-[#1f1f1f]' : ''}`} style={{ background: HEAT[step(v)], '--chart-delay': `${(ri + ci) * 35}ms` }}>
                 {on ? <span className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-1.5 -translate-x-1/2 whitespace-nowrap rounded-[6px] bg-[#1f1f1f] px-2.5 py-1.5 text-xs text-white shadow-lg">{c} {r}: {format(v)}</span> : null}
               </span>
             );
@@ -206,12 +219,12 @@ export function BarList({ rows, max, inline, track = true }) {
   const top = max ?? Math.max(1, ...rows.map((r) => r.value));
   return (
     <ul className="space-y-4">
-      {rows.map((r) => (
+      {rows.map((r, i) => (
         <li key={r.key} className={inline ? 'grid grid-cols-[minmax(0,140px)_minmax(0,1fr)_auto] items-center gap-4 text-sm' : 'flex items-start gap-3'}>
           {inline ? (
             <>
               <span className="truncate">{r.label}</span>
-              <span className={`h-2 rounded-full ${track ? 'bg-[#f0f0f2]' : ''}`}><span className="block h-full rounded-full bg-[#d92b20]" style={{ width: `${r.value > 0 ? Math.max(2, (r.value / top) * 100) : 0}%` }} /></span>
+              <span className={`h-2 rounded-full ${track ? 'bg-[#f0f0f2]' : ''}`}><span className="chart-x block h-full rounded-full bg-[#d92b20]" style={{ width: `${r.value > 0 ? Math.max(2, (r.value / top) * 100) : 0}%`, '--chart-delay': `${i * 60}ms` }} /></span>
               <span className="text-right">{r.right}</span>
             </>
           ) : (
@@ -219,7 +232,7 @@ export function BarList({ rows, max, inline, track = true }) {
               {r.lead ?? null}
               <span className="min-w-0 flex-1">
                 <span className="flex items-baseline justify-between gap-3 text-sm"><span className="truncate">{r.label}</span><span className={r.lead ? 'font-semibold' : 'text-[#5f5f66]'}>{r.right}</span></span>
-                <span className="mt-2 block h-1.5 rounded-full bg-[#f0f0f2]"><span className="block h-full rounded-full bg-[#d92b20]" style={{ width: `${r.value > 0 ? Math.max(2, (r.value / top) * 100) : 0}%` }} /></span>
+                <span className="mt-2 block h-1.5 rounded-full bg-[#f0f0f2]"><span className="chart-x block h-full rounded-full bg-[#d92b20]" style={{ width: `${r.value > 0 ? Math.max(2, (r.value / top) * 100) : 0}%`, '--chart-delay': `${i * 60}ms` }} /></span>
               </span>
             </>
           )}

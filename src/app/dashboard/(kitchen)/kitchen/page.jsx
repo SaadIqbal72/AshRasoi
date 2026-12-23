@@ -1,19 +1,20 @@
 import { CheckCircle, CookingPot, Timer, Warning } from '@phosphor-icons/react/dist/ssr';
 import { Kpi } from '@/dashboard/waiter-and-cashier/components/Kpi';
 import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
-import { getLive, staffContext } from '@/dashboard/waiter-and-cashier/lib/data';
+import { getLive, getServed, staffContext } from '@/dashboard/waiter-and-cashier/lib/data';
 import { KitchenBoard } from '@/dashboard/kitchen/components/KitchenBoard';
 import { matches, onLine } from '@/dashboard/kitchen/lib/kitchen';
 
 export const metadata = { title: 'Kitchen' };
 
-/** Kitchen display: every ticket in three lanes, oldest first. Refreshes by itself. */
+/** Kitchen display: every ticket in four lanes (to start, cooking, ready, served). Refreshes by itself. */
 export default async function KitchenPage({ searchParams }) {
   const sp = await searchParams;
   const ctx = await staffContext('/dashboard/kitchen');
-  const live = await getLive(ctx.branch.branchId);
+  const [live, served] = await Promise.all([getLive(ctx.branch.branchId), getServed(ctx.branch.branchId).catch(() => [])]);
   const q = String(sp.q ?? '').slice(0, 40);
-  const orders = live.orders.filter((o) => onLine(o) && matches(o, q));
+  // tickets on the line, then the ones that already went out (for the Served lane)
+  const orders = [...live.orders.filter(onLine), ...served].filter((o) => matches(o, q));
   const all = live.orders.filter(onLine);
   // Late is worked out on the server too, so the number on top matches the red tickets.
   const now = Date.now();

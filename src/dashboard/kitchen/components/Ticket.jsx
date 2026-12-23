@@ -3,10 +3,14 @@ import { Check, CookingPot, NoteBlank, Plus } from '@phosphor-icons/react';
 import { setStatusAction } from '@/dashboard/waiter-and-cashier/lib/actions';
 import { BTN } from '@/dashboard/waiter-and-cashier/components/OrderBits';
 import { SERVICE, at, timing } from '@/dashboard/waiter-and-cashier/components/ui';
-import { clock } from '@/dashboard/kitchen/lib/kitchen';
+import { clock, isOut, outAt } from '@/dashboard/kitchen/lib/kitchen';
+
+/** What happened to a ticket that went out. */
+const GONE = { served: 'Served', on_the_way: 'With the rider', delivered: 'Delivered' };
 
 /** Colour of the ticket head: new, late, waiting to start, cooking, ready. */
 function headTone(o, late) {
+  if (isOut(o)) return 'bg-[#f0f0f2] text-[#3a3a3e]';
   if (o.status === 'new') return 'bg-[#fdecea] text-[#b82118]';
   if (late) return 'bg-[#d92b20] text-white';
   if (o.status === 'ready') return 'bg-[#1c7549] text-white';
@@ -23,7 +27,8 @@ export function Ticket({ o, now, ticked = [], onTick, act, busy, fresh }) {
   const [label, Icon] = SERVICE[o.service] ?? SERVICE.dine_in;
   const readyAt = o.events?.ready?.at;
   const since = new Date(o.status === 'ready' && readyAt ? readyAt : o.placedAt).getTime();
-  const late = t.late;
+  const out = isOut(o);
+  const late = !out && t.late;
   const soon = !late && ['accepted', 'cooking'].includes(o.status) && t.left <= 3;
   const name = o.table ? `Table ${o.table}` : `Order ${o.no}`;
   const canTick = ['accepted', 'cooking'].includes(o.status);
@@ -31,10 +36,11 @@ export function Ticket({ o, now, ticked = [], onTick, act, busy, fresh }) {
   const allDone = o.items.length > 0 && done === o.items.length;
   const go = (status, msg, m) => act(`${o.id}:${status ?? 'time'}`, () => setStatusAction(o.id, status, m), msg);
   const b = (k) => busy === `${o.id}:${k}`;
-  const left = o.status === 'new' ? 'Not accepted yet' : o.status === 'ready' ? 'Waiting to go' : late ? `${-t.left} min over` : t.left <= 1 ? 'Any minute' : `${t.left} min left`;
+  const gone = o.status === 'served' && o.service === 'pickup' ? 'Picked up' : GONE[o.status];
+  const left = out ? gone : o.status === 'new' ? 'Not accepted yet' : o.status === 'ready' ? 'Waiting to go' : late ? `${-t.left} min over` : t.left <= 1 ? 'Any minute' : `${t.left} min left`;
 
   return (
-    <article aria-label={`${name}, ${left}`} className={`overflow-hidden rounded-[12px] bg-white ${late ? 'ring-2 ring-[#d92b20]' : fresh ? 'ring-2 ring-gold shadow-[0_0_0_4px_rgb(212_175_55/.25)]' : 'ring-1 ring-[#e6e6e9]'}`}>
+    <article aria-label={`${name}, ${left}`} className={`overflow-hidden rounded-[12px] bg-white ${out ? 'opacity-80 ring-1 ring-[#e6e6e9]' : late ? 'ring-2 ring-[#d92b20]' : fresh ? 'ring-2 ring-gold shadow-[0_0_0_4px_rgb(212_175_55/.25)]' : 'ring-1 ring-[#e6e6e9]'}`}>
       <header className={`flex items-center gap-3 px-4 py-3 ${headTone(o, late)}`}>
         <span className="font-display text-[1.75rem] leading-none">{o.table ? `T${o.table}` : `#${o.no}`}</span>
         <span className="min-w-0 flex-1 text-xs leading-snug">
@@ -42,7 +48,7 @@ export function Ticket({ o, now, ticked = [], onTick, act, busy, fresh }) {
           <span className="block truncate opacity-80">{o.table ? `Order ${o.no}` : o.customer ?? `Order ${o.no}`}, {at(o.placedAt)}{o.channel === 'qr_table' ? ', by QR' : o.channel === 'website' ? ', website' : ''}</span>
         </span>
         <span className="text-right">
-          <span className="block font-mono text-xl font-bold leading-none tabular-nums">{clock(now - since)}</span>
+          <span suppressHydrationWarning className="block font-mono text-xl font-bold leading-none tabular-nums">{out ? at(outAt(o)) : clock(now - since)}</span>
           <span className="text-[11px] font-medium opacity-85">{left}</span>
         </span>
       </header>
@@ -72,7 +78,7 @@ export function Ticket({ o, now, ticked = [], onTick, act, busy, fresh }) {
       </ul>
       {o.note ? <p className="mx-4 mb-1 flex gap-1.5 rounded-[6px] bg-[#fbf3e1] px-2.5 py-1.5 text-xs font-medium text-[#6b520e]"><NoteBlank weight="fill" className="mt-px size-3.5 shrink-0" aria-hidden />{o.note}</p> : null}
 
-      <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-[#f0f0f2] px-4 py-3">
+      {out ? null : <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-[#f0f0f2] px-4 py-3">
         <span className="text-xs text-[#5f5f66]">{canTick ? <><strong className={allDone ? 'text-[#1c7549]' : 'text-[#1f1f1f]'}>{done} of {o.items.length}</strong> done</> : `${o.items.reduce((x, i) => x + i.quantity, 0)} items`}</span>
         <span className="flex gap-2">
           {o.status === 'new' ? <>
@@ -91,7 +97,7 @@ export function Ticket({ o, now, ticked = [], onTick, act, busy, fresh }) {
             ? <button disabled={b('on_the_way')} onClick={() => go('on_the_way', `${name} sent with the rider`)} className={BTN.line}>Rider took it</button>
             : <button disabled={b('served')} onClick={() => go('served', o.service === 'dine_in' ? `${name} served` : `${name} picked up`)} className={BTN.line}>{o.service === 'dine_in' ? 'Served' : 'Picked up'}</button>) : null}
         </span>
-      </footer>
+      </footer>}
     </article>
   );
 }

@@ -3,11 +3,11 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowsIn, ArrowsOut, SpeakerHigh, SpeakerSlash, SquaresFour } from '@phosphor-icons/react';
 import { SERVICE, useAct, useLiveRefresh, useNow } from '@/dashboard/waiter-and-cashier/components/ui';
-import { LANES } from '@/dashboard/kitchen/lib/kitchen';
+import { LANES, isOut, outAt } from '@/dashboard/kitchen/lib/kitchen';
 import { Ticket } from './Ticket';
 
 const FILTERS = [['all', 'All'], ['dine_in', SERVICE.dine_in[0]], ['pickup', SERVICE.pickup[0]], ['delivery', SERVICE.delivery[0]]];
-const EMPTY = { start: 'No tickets waiting.', cooking: 'Nothing on the fire.', ready: 'Nothing waiting to go out.' };
+const EMPTY = { start: 'No tickets waiting.', cooking: 'Nothing on the fire.', ready: 'Nothing waiting to go out.', served: 'Nothing served yet today.' };
 const FRESH_MS = 30_000;
 
 /** Two short notes, made in the browser, for a new ticket. */
@@ -62,7 +62,7 @@ function useFresh(orders, sound) {
   return fresh;
 }
 
-/** Kitchen display: tickets in three lanes, oldest at the top. */
+/** Kitchen display: tickets in four lanes, oldest at the top; Served shows the newest first. */
 export function KitchenBoard({ orders, q }) {
   useLiveRefresh(8000);
   const now = useNow(1000);
@@ -70,8 +70,9 @@ export function KitchenBoard({ orders, q }) {
   const [service, setService] = useState('all');
   const [sound, setSound] = useState(false);
   const [full, setFull] = useState(false);
-  const [ticks, toggleTick] = useTicks(orders, !q);
-  const fresh = useFresh(orders, sound);
+  const active = orders.filter((o) => !isOut(o));
+  const [ticks, toggleTick] = useTicks(active, !q);
+  const fresh = useFresh(active, sound);
 
   useEffect(() => { setSound(localStorage.getItem('kds-sound') === 'on'); }, []);
   useEffect(() => {
@@ -88,8 +89,8 @@ export function KitchenBoard({ orders, q }) {
   const flipFull = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.())?.catch?.(() => {});
 
   const shown = orders.filter((o) => service === 'all' || o.service === service);
-  const count = (k) => orders.filter((o) => k === 'all' || o.service === k).length;
-  const sortFor = (lane) => (a, b) => (lane === 'ready'
+  const count = (k) => active.filter((o) => k === 'all' || o.service === k).length;
+  const sortFor = (lane) => (a, b) => (lane === 'served' ? outAt(b).localeCompare(outAt(a)) : lane === 'ready'
     ? (a.events?.ready?.at ?? a.placedAt).localeCompare(b.events?.ready?.at ?? b.placedAt)
     : a.placedAt.localeCompare(b.placedAt));
 
@@ -115,16 +116,16 @@ export function KitchenBoard({ orders, q }) {
         </div>
       </div>
 
-      <div className="mt-4 grid items-start gap-4 xl:grid-cols-3">
+      <div className="mt-4 grid items-start gap-4 md:grid-cols-2 xl:grid-cols-4">
         {LANES.map((lane) => {
           const list = shown.filter(lane.has).sort(sortFor(lane.key));
           return (
             <section key={lane.key} aria-labelledby={`lane-${lane.key}`} className="min-w-0 rounded-[16px] bg-[#ebebee] p-3">
               <header className="flex items-center gap-2 px-1 pb-3">
                 <span aria-hidden className={`size-2.5 rounded-full ${lane.dot}`} />
-                <h2 id={`lane-${lane.key}`} className="font-display text-xl text-[var(--color-base)]">{lane.title}</h2>
+                <h2 id={`lane-${lane.key}`} className="whitespace-nowrap font-display text-xl text-[var(--color-base)]">{lane.title}</h2>
                 <span className="rounded-full bg-white px-2 text-xs font-bold ring-1 ring-[#e6e6e9]">{list.length}</span>
-                <span className="ml-auto hidden truncate text-xs text-[#8e8e95] sm:inline">{lane.hint}</span>
+                <span className="ml-auto hidden min-w-0 truncate text-xs text-[#8e8e95] sm:inline" title={lane.hint}>{lane.hint}</span>
               </header>
               {list.length ? (
                 <ul className="space-y-3">

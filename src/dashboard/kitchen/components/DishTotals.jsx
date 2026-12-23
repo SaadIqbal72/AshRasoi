@@ -28,7 +28,7 @@ export function DishTotals({ totals }) {
               <Dish src={d.image} size={52} />
               <div className="min-w-0 flex-1">
                 <p className="flex items-baseline justify-between gap-2"><span className="truncate font-semibold">{d.name}</span><span className="shrink-0 text-xs text-[#5f5f66]">{d.cooking} cooking, {d.waiting} to start</span></p>
-                <span aria-hidden className="mt-1.5 block h-1.5 rounded-full bg-[#f0f0f2]"><span className="block h-full rounded-full bg-gold" style={{ width: `${(d.qty / max) * 100}%` }} /></span>
+                <span aria-hidden className="mt-1.5 block h-1.5 rounded-full bg-[#f0f0f2]"><span className="chart-x block h-full rounded-full bg-gold" style={{ width: `${(d.qty / max) * 100}%` }} /></span>
                 <ul className="mt-2 flex flex-wrap gap-1.5">
                   {d.tickets.map((t, k) => (
                     <li key={`${t.orderId}-${k}`} className={`rounded-full px-2.5 py-1 text-xs font-medium ${CHIP[t.status] ?? CHIP.accepted}`}>
