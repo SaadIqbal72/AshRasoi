@@ -1,7 +1,7 @@
 'use client';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
-import { MagnifyingGlass } from '@phosphor-icons/react';
+import { MagnifyingGlass } from '@/global/components/icons';
 
 /** Search box that puts ?q= in the address, so the server filters. */
 export function Search({ placeholder }) {

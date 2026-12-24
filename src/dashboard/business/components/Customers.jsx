@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { CalendarCheck, CaretLeft, CaretRight, EnvelopeSimple, ForkKnife, MapPin, Moped, Phone, Receipt, ShoppingBag, Star, UserCircle, WhatsappLogo, X } from '@phosphor-icons/react';
+import { CalendarCheck, CaretLeft, CaretRight, EnvelopeSimple, ForkKnife, MapPin, Moped, Phone, Receipt, ShoppingBag, Star, UserCircle, WhatsappLogo, X } from '@/global/components/icons';
 import { Select } from '@/dashboard/components/Select';
 import { Dish, rs } from '@/dashboard/waiter-and-cashier/components/ui';
 import { SearchBox } from '@/dashboard/stock/components/kit';

@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { ArrowRight, ForkKnife, Sparkle } from '@phosphor-icons/react';
+import { ArrowRight, ForkKnife, Sparkle } from '@/global/components/icons';
 import { FlameMark } from '@/global/components/Logo';
 import { WaiterButton, TableNav } from '@/qr-ordering/components/TableShell';
 import { useTable } from '@/qr-ordering/components/TableProvider';
@@ -12,7 +12,7 @@ export default function Welcome() {
   const { visit, base, menu } = useTable();
   const now = currentOrder(visit);
   const loved = menu.items.filter((i) => i.popular && i.available).slice(0, 3);
-  const hour = new Date().getHours();
+  const hour = Number(new Date().toLocaleString('en-US', { hour: 'numeric', hour12: false, timeZone: 'Asia/Karachi' })) % 24;
   const hello = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
   if (visit.status === 'closed') {
     return (

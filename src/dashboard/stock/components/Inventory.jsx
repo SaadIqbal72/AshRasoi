@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowDown, ClipboardText, Package, PencilSimple, Plus, Scales, ShoppingCart, Trash, Truck, Warning } from '@phosphor-icons/react';
+import { ArrowDown, ClipboardText, Package, PencilSimple, Plus, Scales, ShoppingCart, Trash, Truck, Warning } from '@/global/components/icons';
 import { Select } from '@/dashboard/components/Select';
 import { rs, useAct } from '@/dashboard/waiter-and-cashier/components/ui';
 import { barGhost, barRed } from '@/dashboard/ai/components/bits';
@@ -98,7 +98,7 @@ export function StockBoard({ data, canBuy }) {
                   const fill = i.par > 0 ? Math.min(1, Math.max(0, i.onHand) / (i.par * 2)) : 1;
                   return (
                     <tr key={i.id} className="hover:bg-[#fafafa]">
-                      <td className="px-3 py-2.5"><button type="button" onClick={() => setForm(i)} className="text-left font-semibold hover:underline">{i.name}</button><span className="block text-xs text-[#8e8e95]">{groupName(i.category)}{i.dishes ? ` · in ${i.dishes} dish${i.dishes === 1 ? '' : 'es'}` : ''}</span></td>
+                      <td className="px-3 py-2.5"><button type="button" onClick={() => setForm(i)} className="text-left font-semibold">{i.name}</button><span className="block text-xs text-[#8e8e95]">{groupName(i.category)}{i.dishes ? ` · in ${i.dishes} dish${i.dishes === 1 ? '' : 'es'}` : ''}</span></td>
                       <td className="px-3">
                         <span className="font-semibold">{qty(Math.max(0, i.onHand), i.unit)}</span>
                         <span className="mt-1 block h-1.5 w-28 overflow-hidden rounded-full bg-[#f0f0f2]" aria-hidden><span className={`chart-x block h-full rounded-full ${i.st[0] === 'ok' ? 'bg-[#1c7549]' : i.st[0] === 'low' ? 'bg-[#e0a106]' : 'bg-[#d92b20]'}`} style={{ width: `${Math.max(4, fill * 100)}%` }} /></span>
@@ -187,7 +187,7 @@ function ItemForm({ item, data, canBuy, onClose }) {
           {!item ? <label className="block"><span className={lbl}>On the shelf now</span><NumberBox unit={unitShort(v.unit)} value={v.start} onChange={set('start')} label="Amount on the shelf now" placeholder="0" /></label> : null}
           <label className="block"><span className={lbl}>Usual supplier</span>
             <Select value={v.supplierId} onChange={set('supplierId')} className={field}><option value="">None</option>{data.suppliers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</Select>
-            {!data.suppliers.length && canBuy ? <span className={hint}>Add suppliers on the <Link href="/dashboard/purchasing" className="font-semibold text-[#b82118] hover:underline">Purchasing</Link> screen</span> : null}
+            {!data.suppliers.length && canBuy ? <span className={hint}>Add suppliers on the <Link href="/dashboard/purchasing" className="font-semibold text-[#b82118]">Purchasing</Link> screen</span> : null}
           </label>
         </div>
         <ErrorNote>{err}</ErrorNote>

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Envelope, FacebookLogo, InstagramLogo, MapPin, Phone, TiktokLogo, WhatsappLogo, ForkKnife } from '@phosphor-icons/react/ssr';
+import { ArrowRight, Envelope, FacebookLogo, InstagramLogo, MapPin, Phone, TiktokLogo, WhatsappLogo, ForkKnife } from '@/global/components/icons';
 import { getChrome } from '@/website/lib/data';
 import { ContactForm } from '@/website/components/content/ContactForm';
 import { Monogram } from '@/website/components/ui/Monogram';

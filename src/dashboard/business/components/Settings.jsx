@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import { BookOpen, CaretRight, Info, Percent, Plus, Storefront, Tag, Trash, UsersThree } from '@phosphor-icons/react';
+import { BookOpen, CaretRight, Info, Percent, Plus, Storefront, Tag, Trash, UsersThree } from '@/global/components/icons';
 import { Select } from '@/dashboard/components/Select';
 import { rs, useAct } from '@/dashboard/waiter-and-cashier/components/ui';
 import { Switch } from '@/dashboard/ai/components/bits';

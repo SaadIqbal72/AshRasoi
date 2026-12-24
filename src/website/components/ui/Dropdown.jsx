@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';
-import { CaretDown, Check } from '@phosphor-icons/react';
+import { CaretDown, Check } from '@/global/components/icons';
 
 /** A styled dropdown that works with mouse, touch and keyboard (arrows, Enter, Escape, type to jump). */
 export function Dropdown({ label, icon, options, value, defaultValue, onChange, name, id, tone = 'dark', className = '', disabled, error, variant = 'field' }) {
@@ -60,7 +60,7 @@ export function Dropdown({ label, icon, options, value, defaultValue, onChange, 
             const on = o.value === v, active = i === hi;
             return (
               <li key={o.value} role="option" aria-selected={on} aria-disabled={o.disabled || undefined} onMouseEnter={() => setHi(i)} onClick={() => pick(o)}
-                className={`relative flex items-center gap-3 rounded-[4px] py-2.5 pl-4 pr-3 transition-colors ${o.disabled ? 'opacity-40' : ''}
+                className={`relative flex items-center gap-3 rounded-l-[4px] py-2.5 pl-4 pr-3 transition-colors ${o.disabled ? 'opacity-40' : ''}
                   ${active ? (paper ? 'bg-paper' : 'bg-raise') : ''}`}>
                 <span aria-hidden className={`absolute inset-y-2 left-1 w-[3px] rounded-full ${on ? 'bg-gold' : 'bg-transparent'}`} />
                 {o.icon ? <span className={`grid size-8 shrink-0 place-items-center rounded-full ${on ? 'bg-gold text-ink' : paper ? 'bg-paper text-ink' : 'bg-raise text-gold'}`}>{o.icon}</span> : null}

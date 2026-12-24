@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Select } from '@/dashboard/components/Select';
 import { createPortal } from 'react-dom';
-import { ArrowCounterClockwise, CaretLeft, CaretRight, CheckCircle, Printer, Trash, Warning } from '@phosphor-icons/react';
+import { ArrowCounterClockwise, CaretLeft, CaretRight, CheckCircle, Printer, Trash, Warning } from '@/global/components/icons';
 import { BTN } from '@/dashboard/waiter-and-cashier/components/OrderBits';
 import { Modal, rs, useAct } from '@/dashboard/waiter-and-cashier/components/ui';
 import { roleName } from '@/dashboard/lib/roles';
@@ -35,7 +35,7 @@ export function Payroll({ d, month, thisMonth, restaurant }) {
           <Link href={href(addMonths(month, -1))} aria-label="Month before" className="grid size-8 place-items-center rounded-[8px] hover:bg-[#f5f5f6]"><CaretLeft className="size-4" /></Link>
           <span className="min-w-[130px] px-2 text-center text-sm font-semibold">{monthName(month)}</span>
           <Link href={href(addMonths(month, 1))} aria-label="Month after" className="grid size-8 place-items-center rounded-[8px] hover:bg-[#f5f5f6]"><CaretRight className="size-4" /></Link>
-          {month !== thisMonth ? <Link href={href(thisMonth)} className="px-2 text-sm font-semibold text-[var(--color-base)] hover:underline">This month</Link> : null}
+          {month !== thisMonth ? <Link href={href(thisMonth)} className="px-2 text-sm font-semibold text-[var(--color-base)]">This month</Link> : null}
         </div>
         <p className="text-sm text-[#5f5f66]">{month === thisMonth ? 'This month is not over yet. Figures grow as people clock out.' : month > thisMonth ? 'This month has not started.' : 'Pay is worked out from finished clock times.'}</p>
       </div>
@@ -51,8 +51,8 @@ export function Payroll({ d, month, thisMonth, restaurant }) {
               const off = c.leaveCut + c.deduction + c.advance;
               return (
                 <tr key={p.userId} className="border-b border-[#f5f5f6] last:border-0 hover:bg-[#fafafa]">
-                  <td className="px-4 py-3"><button type="button" onClick={() => setOpen(p.userId)} className="text-left"><span className="block font-semibold hover:underline">{p.name}</span><span className="text-xs text-[#8e8e95]">{roleName(p.role)}{p.branch ? `, ${p.branch}` : ''}</span></button></td>
-                  <td className="px-3">{p.pay ? `${rs(p.pay.amount)} ${PAY[p.pay.kind]}` : <button type="button" onClick={() => setOpen(p.userId)} className="inline-flex items-center gap-1 font-semibold text-[#b82118] hover:underline"><Warning weight="fill" className="size-4" />Set pay</button>}</td>
+                  <td className="px-4 py-3"><button type="button" onClick={() => setOpen(p.userId)} className="text-left"><span className="block font-semibold">{p.name}</span><span className="text-xs text-[#8e8e95]">{roleName(p.role)}{p.branch ? `, ${p.branch}` : ''}</span></button></td>
+                  <td className="px-3">{p.pay ? `${rs(p.pay.amount)} ${PAY[p.pay.kind]}` : <button type="button" onClick={() => setOpen(p.userId)} className="inline-flex items-center gap-1 font-semibold text-[#b82118]"><Warning weight="fill" className="size-4" />Set pay</button>}</td>
                   <td className="px-3 text-[#5f5f66]">{c.days} {c.days === 1 ? 'day' : 'days'}, {c.hours} h{c.unpaidDays ? <span className="block text-xs text-[#855300]">{c.unpaidDays} unpaid leave</span> : null}</td>
                   <td className="px-3 text-right">{rs(c.base)}</td>
                   <td className="px-3 text-right text-[#1c7549]">{c.bonus ? `+ ${rs(c.bonus)}` : '—'}</td>

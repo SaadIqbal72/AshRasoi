@@ -1,7 +1,7 @@
 export const FLOW = ['new', 'accepted', 'cooking', 'ready', 'served'];
 export const STEP_NAMES = { new: 'Order sent', accepted: 'Accepted', cooking: 'Cooking', ready: 'On its way', served: 'Served', cancelled: 'Cancelled' };
 
-export const clock = (t) => new Date(t).toLocaleTimeString('en-PK', { hour: 'numeric', minute: '2-digit' });
+export const clock = (t) => new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Karachi' });
 
 /** The order the guest cares about now: the newest one still on its way, else the last one. */
 export const currentOrder = (v) => v.orders.find((o) => !['served', 'cancelled'].includes(o.status)) ?? v.orders[0];

@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { Select as DashSelect } from '@/dashboard/components/Select';
-import { ArrowSquareOut, Brain, CalendarBlank, CalendarCheck, ChatCircleDots, CheckCircle, Confetti, Database, FloppyDisk, Globe, Headset, Lifebuoy, Minus, PaperPlaneTilt, Play, Plus, QrCode, Receipt, Star, BookOpen, Timer, WhatsappLogo, XCircle, PlugsConnected } from '@phosphor-icons/react';
+import { ArrowSquareOut, Brain, CalendarBlank, CalendarCheck, ChatCircleDots, CheckCircle, Confetti, Database, FloppyDisk, Globe, Headset, Lifebuoy, Minus, PaperPlaneTilt, Play, Plus, QrCode, Receipt, Star, BookOpen, Timer, WhatsappLogo, XCircle, PlugsConnected } from '@/global/components/icons';
 import { saveSettingsAction, switchAction, testMessageAction } from '@/dashboard/ai/lib/actions';
 import { Modal, useAct } from '@/dashboard/waiter-and-cashier/components/ui';
 import { BellFace, Switch, barGhost, barRed, card, secs, time } from './bits';

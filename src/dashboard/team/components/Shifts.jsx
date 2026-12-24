@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { Select } from '@/dashboard/components/Select';
-import { CaretLeft, CaretRight, Check, Copy, Plus, Trash, Umbrella, X } from '@phosphor-icons/react';
+import { CaretLeft, CaretRight, Check, Copy, Plus, Trash, Umbrella, X } from '@/global/components/icons';
 import { BTN } from '@/dashboard/waiter-and-cashier/components/OrderBits';
 import { Modal, useAct, useLiveRefresh } from '@/dashboard/waiter-and-cashier/components/ui';
 import { roleName } from '@/dashboard/lib/roles';
@@ -40,7 +40,7 @@ export function Shifts({ d, week, thisWeek, today }) {
           <Link href={href(addDays(week, -7))} aria-label="Week before" className="grid size-8 place-items-center rounded-[8px] hover:bg-[#f5f5f6]"><CaretLeft className="size-4" /></Link>
           <span className="px-2 text-sm font-semibold">{pkDay(noon(days[0]))} to {pkDay(noon(days[6]))}</span>
           <Link href={href(addDays(week, 7))} aria-label="Week after" className="grid size-8 place-items-center rounded-[8px] hover:bg-[#f5f5f6]"><CaretRight className="size-4" /></Link>
-          {week !== thisWeek ? <Link href={href(thisWeek)} className="px-2 text-sm font-semibold text-[var(--color-base)] hover:underline">This week</Link> : null}
+          {week !== thisWeek ? <Link href={href(thisWeek)} className="px-2 text-sm font-semibold text-[var(--color-base)]">This week</Link> : null}
         </div>
         {d.boss ? <div className="ml-auto flex flex-wrap gap-2">
           <button type="button" onClick={copy} disabled={busy === 'copy'} className={BTN.line}><Copy className="size-4" />{busy === 'copy' ? 'Copying …' : 'Copy last week'}</button>

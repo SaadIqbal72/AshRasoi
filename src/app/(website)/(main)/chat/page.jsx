@@ -1,4 +1,4 @@
-import { Armchair, ForkKnife, Info, Moped, Confetti } from '@phosphor-icons/react/ssr';
+import { Armchair, ForkKnife, Info, Moped, Confetti } from '@/global/components/icons';
 import { BellChat, BellIcon } from '@/global/components/BellChat';
 import { Monogram } from '@/website/components/ui/Monogram';
 import { getChrome } from '@/website/lib/data';

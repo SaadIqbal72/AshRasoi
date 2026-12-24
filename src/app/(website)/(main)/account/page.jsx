@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { ArrowRight, Armchair, Globe, MapPin, Money, Receipt as ReceiptIcon, SignOut, User, CreditCard, DeviceMobile, QrCode } from '@phosphor-icons/react/ssr';
+import { ArrowRight, Armchair, Envelope, ForkKnife, Globe, MapPin, Moped, Money, Phone, Receipt as ReceiptIcon, SignOut, User, CreditCard, DeviceMobile, QrCode } from '@/global/components/icons';
+import { ProfilePhoto } from '@/website/components/account/ProfilePhoto';
 import { getGuest } from '@/website/lib/auth/session';
 import { listAccount } from '@/website/lib/data/orders';
 import { getSavedAddresses } from '@/website/lib/data';
@@ -30,19 +31,52 @@ export default async function AccountPage() {
   const live = orders.filter((o) => o.stage !== 'delivered');
   const next = bookings[0];
   const nav = [['orders', 'Orders', ReceiptIcon], ['tables', 'Tables', Armchair], ['addresses', 'Addresses', MapPin], ['profile', 'Profile', User]];
+  const stats = [['Orders', orders.length, ReceiptIcon, '#orders'], ['On the way', live.length, Moped, '#orders'], ['Table bookings', bookings.length, Armchair, '#tables'], ['Saved addresses', addresses.length, MapPin, '#addresses']];
+  const since = guest.since ? new Date(guest.since).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'Asia/Karachi' }) : null;
   return (
     <section className="pt-header">
       <div className="site-container pb-20 pt-10 lg:pb-28 lg:pt-14">
-        <h1 className="font-display text-[2.75rem] leading-[1.05] text-cream lg:text-[3.5rem]">Welcome back,<span className="block italic text-gold-light">{first}</span></h1>
-        <div className="mt-10 grid gap-10 lg:grid-cols-[180px_1fr] lg:gap-20">
-          <nav aria-label="Account" className="scrollbar-none -mx-5 flex gap-2 overflow-x-auto px-5 lg:sticky lg:top-28 lg:mx-0 lg:flex-col lg:self-start lg:px-0">
-            {nav.map(([id, label, I], i) => <a key={id} href={`#${id}`} className={`flex shrink-0 items-center gap-3 rounded-[2px] px-3 py-2.5 text-sm font-semibold ${i === 0 ? 'bg-gold text-ink' : 'text-cream hover:bg-raise'}`}><I className="size-4" />{label}</a>)}
-            <form action={signOutAction} className="lg:mt-4 lg:border-t lg:border-line lg:pt-4"><button className="flex shrink-0 items-center gap-3 px-3 py-2.5 text-sm text-blush hover:text-cream"><SignOut className="size-4" />Sign out</button></form>
+        {/* who is signed in, with their photo, numbers and the next things they may want to do */}
+        <div className="relative overflow-hidden rounded-[8px] border border-line bg-[linear-gradient(135deg,var(--color-deep),rgb(94_21_28/.6))] p-6 lg:p-8">
+          <span aria-hidden className="absolute -right-20 -top-24 size-72 rounded-full bg-[radial-gradient(circle,rgb(212_175_55/.18),transparent_65%)]" />
+          <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-center sm:text-left">
+              <ProfilePhoto name={guest.name} photo={guest.avatar} />
+              <div className="min-w-0">
+                <p className="eyebrow">My account</p>
+                <h1 className="mt-1 font-display text-[2.25rem] leading-[1.05] text-cream lg:text-[3rem]">Welcome back,<span className="block italic text-gold-light">{first}</span></h1>
+                <div className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-sm text-blush sm:justify-start">
+                  {guest.email ? <span className="inline-flex items-center gap-1.5"><Envelope className="size-4 text-gold" />{guest.email}</span> : null}
+                  {guest.phone ? <span className="inline-flex items-center gap-1.5"><Phone className="size-4 text-gold" />{guest.phone}</span> : null}
+                  {since ? <span className="inline-flex items-center gap-1.5"><User className="size-4 text-gold" />Guest since {since}</span> : null}
+                </div>
+              </div>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+              <Link href="/menu" className="btn btn-gold btn-sm"><ForkKnife className="size-4" />Order food</Link>
+              <Link href="/live-tables" className="btn btn-outline btn-sm"><Armchair className="size-4" />Book a table</Link>
+            </div>
+          </div>
+          <ul className="relative mt-8 grid grid-cols-2 gap-3 border-t border-line pt-6 lg:grid-cols-4">
+            {stats.map(([label, value, I, href]) => (
+              <li key={label}>
+                <a href={href} className="group flex items-center gap-3 rounded-[6px] border border-line/70 bg-base/40 p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/70 hover:bg-raise/60">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gold/10 text-gold transition-colors duration-300 group-hover:bg-gold group-hover:text-ink"><I className="size-5" /></span>
+                  <span><span className="block font-display text-2xl leading-none text-cream">{value}</span><span className="mt-1 block text-xs text-blush">{label}</span></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="mt-10 grid gap-10 lg:grid-cols-[200px_1fr] lg:gap-16">
+          <nav aria-label="Account" className="scrollbar-none -mx-5 flex gap-2 overflow-x-auto px-5 lg:sticky lg:top-28 lg:mx-0 lg:flex-col lg:self-start lg:rounded-[8px] lg:border lg:border-line lg:bg-deep/60 lg:p-2">
+            {nav.map(([id, label, I], i) => <a key={id} href={`#${id}`} className={`group flex shrink-0 items-center gap-3 rounded-full px-4 py-2.5 text-sm font-semibold transition-colors duration-300 lg:rounded-[6px] ${i === 0 ? 'bg-gold text-ink' : 'border border-line text-cream hover:border-gold hover:bg-raise lg:border-transparent'}`}><I className="size-4" />{label}</a>)}
+            <form action={signOutAction} className="lg:mt-2 lg:border-t lg:border-line lg:pt-2"><button className="flex shrink-0 items-center gap-3 rounded-[6px] px-4 py-2.5 text-sm text-blush transition-colors hover:bg-raise hover:text-cream"><SignOut className="size-4" />Sign out</button></form>
           </nav>
           <div className="min-w-0 space-y-16">
             <section id="orders" aria-labelledby="orders-title" className="scroll-mt-28">
-              <h2 id="orders-title" className="font-display text-[2rem] text-cream">Your orders</h2>
-              <ul className="mt-5 divide-y divide-line border-y border-line">
+              <h2 id="orders-title" className="flex items-center gap-3 font-display text-[1.75rem] text-cream"><span className="grid size-10 place-items-center rounded-full bg-gold/10 text-gold"><ReceiptIcon className="size-5" /></span>Your orders</h2>
+              <ul className="mt-5 divide-y divide-line overflow-hidden rounded-[8px] border border-line bg-deep/40 px-4 sm:px-5">
                 {orders.map((o) => {
                   const [pt, PI] = PAY[o.payment], [ct, CI] = CH[o.channel]; const on = o.stage !== 'delivered';
                   return (
@@ -64,11 +98,11 @@ export default async function AccountPage() {
                   );
                 })}
               </ul>
-              {!live.length ? <p className="mt-3 text-sm text-blush">Nothing on the way right now.</p> : null}
+              {!orders.length ? <p className="mt-3 text-sm text-blush">No orders yet. <Link href="/menu" className="text-gold underline">Start with the menu</Link>.</p> : !live.length ? <p className="mt-3 text-sm text-blush">Nothing on the way right now.</p> : null}
             </section>
 
             <section id="tables" aria-labelledby="tables-title" className="scroll-mt-28">
-              <h2 id="tables-title" className="font-display text-[2rem] text-cream">Your tables</h2>
+              <h2 id="tables-title" className="flex items-center gap-3 font-display text-[1.75rem] text-cream"><span className="grid size-10 place-items-center rounded-full bg-gold/10 text-gold"><Armchair className="size-5" /></span>Your tables</h2>
               {next ? (
                 <div className="mt-5 grid overflow-hidden rounded-[4px] border border-line bg-raise/60 sm:grid-cols-[260px_1fr]">
                   <div className="relative h-44 sm:h-auto"><Image src="/images/pages/table-view.jpg" alt="" fill sizes="260px" className="object-cover" /></div>
@@ -91,12 +125,12 @@ export default async function AccountPage() {
             </section>
 
             <section id="addresses" aria-labelledby="addr-title" className="scroll-mt-28">
-              <h2 id="addr-title" className="mb-5 font-display text-[2rem] text-cream">Saved addresses</h2>
+              <h2 id="addr-title" className="mb-5 flex items-center gap-3 font-display text-[1.75rem] text-cream"><span className="grid size-10 place-items-center rounded-full bg-gold/10 text-gold"><MapPin className="size-5" /></span>Saved addresses</h2>
               <Addresses initial={addresses} />
             </section>
 
             <section id="profile" aria-labelledby="profile-title" className="scroll-mt-28">
-              <h2 id="profile-title" className="mb-5 font-display text-[2rem] text-cream">Your profile</h2>
+              <h2 id="profile-title" className="mb-5 flex items-center gap-3 font-display text-[1.75rem] text-cream"><span className="grid size-10 place-items-center rounded-full bg-gold/10 text-gold"><User className="size-5" /></span>Your profile</h2>
               <ProfileForm guest={guest} />
             </section>
           </div>

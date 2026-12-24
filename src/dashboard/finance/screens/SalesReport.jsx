@@ -1,4 +1,4 @@
-import { ChartLineUp, Money, Receipt, Star } from '@phosphor-icons/react/dist/ssr';
+import { ChartLineUp, Money, Receipt, Star } from '@/global/components/icons';
 import { Kpi } from '@/dashboard/waiter-and-cashier/components/Kpi';
 import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
 import { Dish } from '@/dashboard/waiter-and-cashier/components/ui';

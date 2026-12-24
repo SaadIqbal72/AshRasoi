@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Clock, MapPin } from '@phosphor-icons/react/ssr';
+import { ArrowRight, Clock, MapPin } from '@/global/components/icons';
 import { SectionHeading } from '@/website/components/ui/SectionHeading';
 
 export function Branches({ branches }) {
@@ -11,7 +11,7 @@ export function Branches({ branches }) {
         <ul className="mt-10 grid gap-4 lg:mt-14 lg:grid-cols-3 lg:gap-6">
           {branches.map((b) => (
             <li key={b.id}>
-              <Link href={`/contact?branch=${b.slug}`} className="group block overflow-hidden rounded-[4px] border border-line bg-raise/60 hover:border-gold">
+              <Link href={`/contact?branch=${b.slug}`} className="lift group block overflow-hidden rounded-[4px] border border-line bg-raise/60 hover:border-gold">
                 <div className="relative h-[200px]"><Image src={b.image} alt={`Ash Rasoi ${b.name}`} fill sizes="(min-width: 1024px) 384px, 100vw" className="object-cover" /></div>
                 <div className="space-y-3 p-6">
                   <h3 className="font-display text-[1.75rem] text-cream">{b.name}</h3>

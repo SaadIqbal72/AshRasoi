@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Select } from '@/dashboard/components/Select';
-import { Backspace, CaretLeft, CaretRight, CheckCircle, PencilSimple, Plus, SignIn, SignOut, Trash, Umbrella, Warning } from '@phosphor-icons/react';
+import { Backspace, CaretLeft, CaretRight, CheckCircle, PencilSimple, Plus, SignIn, SignOut, Trash, Umbrella, Warning } from '@/global/components/icons';
 import { BTN } from '@/dashboard/waiter-and-cashier/components/OrderBits';
 import { Modal, useAct, useLiveRefresh, useNow } from '@/dashboard/waiter-and-cashier/components/ui';
 import { roleName } from '@/dashboard/lib/roles';
@@ -140,7 +140,7 @@ function TimeSheet({ d, week, thisWeek, now, act, busy, onEdit }) {
           <Link href={href(addDays(week, -7))} aria-label="Week before" className="grid size-8 place-items-center rounded-[8px] hover:bg-white"><CaretLeft className="size-4" /></Link>
           <span className="px-2 text-sm font-semibold">{pkDay(`${week}T12:00:00+05:00`)} to {pkDay(`${addDays(week, 6)}T12:00:00+05:00`)}</span>
           <Link href={href(addDays(week, 7))} aria-label="Week after" className="grid size-8 place-items-center rounded-[8px] hover:bg-white"><CaretRight className="size-4" /></Link>
-          {week !== thisWeek ? <Link href={href(thisWeek)} className="px-2 text-sm font-semibold text-[var(--color-base)] hover:underline">This week</Link> : null}
+          {week !== thisWeek ? <Link href={href(thisWeek)} className="px-2 text-sm font-semibold text-[var(--color-base)]">This week</Link> : null}
         </div>
         <button type="button" onClick={() => onEdit({ e: null })} className={`${BTN.gold} ml-auto`}><Plus className="size-4" />Add time</button>
       </div>

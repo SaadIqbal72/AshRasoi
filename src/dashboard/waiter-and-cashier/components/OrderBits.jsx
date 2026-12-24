@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Clock } from '@phosphor-icons/react';
+import { Clock } from '@/global/components/icons';
 import { setStatusAction } from '@/dashboard/waiter-and-cashier/lib/actions';
 import { Dish, Pill, SERVICE, at, rs, statusOf, timing, toneBadge, toneBar, useNow } from './ui';
 

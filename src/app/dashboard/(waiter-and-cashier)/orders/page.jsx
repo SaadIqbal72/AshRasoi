@@ -1,4 +1,4 @@
-import { Clock, Prohibit, Receipt, Bell } from '@phosphor-icons/react/dist/ssr';
+import { Clock, Prohibit, Receipt, Bell } from '@/global/components/icons';
 import { Kpi } from '@/dashboard/waiter-and-cashier/components/Kpi';
 import { OrdersList } from '@/dashboard/waiter-and-cashier/components/OrdersList';
 import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';

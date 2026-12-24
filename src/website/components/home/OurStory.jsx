@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight } from '@phosphor-icons/react/ssr';
+import { ArrowRight } from '@/global/components/icons';
 import { SectionHeading } from '@/website/components/ui/SectionHeading';
 
 export function OurStory() {

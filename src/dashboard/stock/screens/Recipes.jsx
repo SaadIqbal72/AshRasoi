@@ -1,4 +1,4 @@
-import { ChartPieSlice, ListChecks, Package, Warning } from '@phosphor-icons/react/dist/ssr';
+import { ChartPieSlice, ListChecks, Package, Warning } from '@/global/components/icons';
 import { Kpi } from '@/dashboard/waiter-and-cashier/components/Kpi';
 import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
 import { SampleNote } from '@/dashboard/stock/components/Gate';

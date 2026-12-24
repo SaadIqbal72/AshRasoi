@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { CallBell, Check, CheckCircle, Fire, ForkKnife, HourglassMedium, Plus, X } from '@phosphor-icons/react';
+import { CallBell, Check, CheckCircle, Fire, ForkKnife, HourglassMedium, Plus, X } from '@/global/components/icons';
 import { TablePage } from '@/qr-ordering/components/TableShell';
 import { useTable } from '@/qr-ordering/components/TableProvider';
 import { useNow } from '@/qr-ordering/components/LiveOrderCard';

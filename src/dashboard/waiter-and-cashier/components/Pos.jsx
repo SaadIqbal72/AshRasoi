@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
-import { CreditCard, ForkKnife, Minus, Moped, Pause, PaperPlaneTilt, Pepper, Plus, ShoppingBag, SquaresFour, Star, Trash, X } from '@phosphor-icons/react';
+import { CreditCard, ForkKnife, Minus, Moped, Pause, PaperPlaneTilt, Pepper, Plus, ShoppingBag, SquaresFour, Star, Trash, X } from '@/global/components/icons';
 import { posOrderAction } from '@/dashboard/waiter-and-cashier/lib/actions';
 import { BTN } from './OrderBits';
 import { PaymentDone, PaymentModal } from './Payment';
@@ -147,7 +147,7 @@ export function Pos({ menu, tables, startTable, q, restaurant }) {
       {showHeld ? (
         <Modal onClose={() => setShowHeld(false)} label="Held orders">
           <div className="rounded-[16px] bg-white p-5"><h2 className="font-display text-2xl text-[var(--color-base)]">Held orders</h2>
-            {held.length ? <ul className="mt-4 divide-y divide-[#f0f0f2]">{held.map((h) => <li key={h.id} className="flex items-center gap-3 py-3"><span className="flex-1 text-sm"><span className="block font-semibold">{h.table ? `Table ${h.table}` : h.who?.customer || (h.service === 'pickup' ? 'Takeaway' : 'Delivery')}</span><span className="text-xs text-[#5f5f66]">{h.lines.reduce((s, l) => s + l.quantity, 0)} items, held at {new Date(h.at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}</span></span><button type="button" onClick={() => restore(h)} className={BTN.dark}>Open</button></li>)}</ul> : <p className="mt-3 text-sm text-[#5f5f66]">Nothing on hold. Press Hold to keep an order for later.</p>}
+            {held.length ? <ul className="mt-4 divide-y divide-[#f0f0f2]">{held.map((h) => <li key={h.id} className="flex items-center gap-3 py-3"><span className="flex-1 text-sm"><span className="block font-semibold">{h.table ? `Table ${h.table}` : h.who?.customer || (h.service === 'pickup' ? 'Takeaway' : 'Delivery')}</span><span className="text-xs text-[#5f5f66]">{h.lines.reduce((s, l) => s + l.quantity, 0)} items, held at {new Date(h.at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Karachi' })}</span></span><button type="button" onClick={() => restore(h)} className={BTN.dark}>Open</button></li>)}</ul> : <p className="mt-3 text-sm text-[#5f5f66]">Nothing on hold. Press Hold to keep an order for later.</p>}
           </div>
         </Modal>
       ) : null}

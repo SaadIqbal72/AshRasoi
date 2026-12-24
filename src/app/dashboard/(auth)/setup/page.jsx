@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { Hourglass } from '@phosphor-icons/react/dist/ssr';
+import { Hourglass } from '@/global/components/icons';
 import empty from '@/dashboard/auth/assets/scene-empty.jpg';
 import phoneHall from '@/dashboard/auth/assets/scene-phall.jpg';
 import { AuthShell } from '@/dashboard/auth/components/AuthShell';
@@ -27,7 +27,7 @@ export default async function Setup() {
           <p className="rounded-[10px] bg-dash-canvas px-4 py-3 text-center font-semibold text-dash-ink">{user.email}</p>
           <p className="mt-4 text-sm text-dash-sub">Already added? Refresh this page. It opens the dashboard as soon as you are on the team.</p>
           <ReceiptFoot>
-            <form action={signOutAction}><button className="font-semibold text-dash-red-dark hover:underline">Sign out</button></form>
+            <form action={signOutAction}><button className="font-semibold text-dash-red-dark">Sign out</button></form>
           </ReceiptFoot>
         </Receipt>
       </AuthShell>

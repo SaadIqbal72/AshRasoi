@@ -1,4 +1,4 @@
-import { Fire, Moped } from '@phosphor-icons/react/ssr';
+import { Fire, Moped } from '@/global/components/icons';
 
 export function InfoStrip({ tablesFree }) {
   const items = [

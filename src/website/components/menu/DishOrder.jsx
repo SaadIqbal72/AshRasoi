@@ -1,7 +1,7 @@
 'use client';
 import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Check, ChefHat } from '@phosphor-icons/react';
+import { Check, ChefHat } from '@/global/components/icons';
 import { rupees } from '@/global/lib/format';
 import { useCart } from '@/website/components/cart/CartProvider';
 import { Stepper } from '@/global/components/Stepper';

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Check } from '@phosphor-icons/react/dist/ssr';
+import { ArrowRight, Check } from '@/global/components/icons';
 import deck from '@/dashboard/auth/assets/scene-deck.jpg';
 import phoneBooth from '@/dashboard/auth/assets/scene-pbooth.jpg';
 import { AuthShell } from '@/dashboard/auth/components/AuthShell';

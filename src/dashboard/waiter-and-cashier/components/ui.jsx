@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Bell, CheckCircle, Clock, CookingPot, Moped, ForkKnife, HandCoins, Prohibit, ShoppingBag, Warning, X } from '@phosphor-icons/react';
+import { Bell, CheckCircle, Clock, CookingPot, Moped, ForkKnife, HandCoins, Prohibit, ShoppingBag, Warning, X } from '@/global/components/icons';
 
 import { at, rs } from '@/dashboard/waiter-and-cashier/lib/format';
 export { at, rs };
@@ -19,8 +19,10 @@ export function useLiveRefresh(ms = 8000) {
 }
 
 export function useNow(ms = 15000) {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => { const t = setInterval(() => setNow(Date.now()), ms); return () => clearInterval(t); }, [ms]);
+  // Start on the whole minute, so the server and the browser draw the same "5 min left" while the page loads
+  // (otherwise React throws the page away and draws it again). The exact time comes in right after.
+  const [now, setNow] = useState(() => Math.floor(Date.now() / 60_000) * 60_000);
+  useEffect(() => { setNow(Date.now()); const t = setInterval(() => setNow(Date.now()), ms); return () => clearInterval(t); }, [ms]);
   return now;
 }
 
@@ -99,7 +101,7 @@ export function ReceiptPaper({ restaurant, branchLine, order, payment, staffLabe
           <p className="text-[11px] text-[#5f5f66]">{branchLine}</p>
         </div>
         <div className="mt-4 flex items-baseline justify-between border-t border-dashed border-[#d5d5da] pt-3"><span className="font-semibold">{order.table ? `Table ${order.table}` : order.customer ?? S}</span><span className="text-xs text-[#5f5f66]">Order {order.no}</span></div>
-        <div className="mt-2 flex justify-between text-[11px]"><span><span className="block text-[#8e8e95]">{staffLabel}</span><span className="font-semibold">{staff || '—'}</span></span><span className="text-right"><span className="block text-[#8e8e95]">Date</span><span className="font-semibold">{new Date(order.placedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</span></span></div>
+        <div className="mt-2 flex justify-between text-[11px]"><span><span className="block text-[#8e8e95]">{staffLabel}</span><span className="font-semibold">{staff || '—'}</span></span><span className="text-right"><span className="block text-[#8e8e95]">Date</span><span className="font-semibold">{new Date(order.placedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Karachi' })}</span></span></div>
         <p className="mt-3 flex items-center justify-between rounded-[6px] bg-[#f5f5f6] px-2.5 py-1.5 text-[11px] font-medium"><span className="inline-flex items-center gap-1.5"><Icon className="size-3.5" />{S}</span><span>{at(order.placedAt)}</span></p>
         <ul className="mt-3 space-y-2 border-b border-dashed border-[#d5d5da] pb-3 text-xs">
           {items.map((i) => <li key={i.id} className="flex gap-2"><span className="w-6 font-semibold text-[#b82118]">{i.quantity}×</span><span className="flex-1">{i.name}{i.options ? <span className="block text-[10px] text-[#8e8e95]">{i.options}</span> : null}</span><span>{rs(i.lineTotal)}</span></li>)}
@@ -112,7 +114,7 @@ export function ReceiptPaper({ restaurant, branchLine, order, payment, staffLabe
           {payment?.method === 'cash' ? <><div className="flex justify-between border-t border-dashed border-[#d5d5da] pt-2"><dt className="text-[#5f5f66]">Cash received</dt><dd>{rs(payment.received)}</dd></div><div className="flex justify-between"><dt className="text-[#5f5f66]">Change</dt><dd>{rs(payment.change)}</dd></div></> : payment ? <div className="flex justify-between border-t border-dashed border-[#d5d5da] pt-2"><dt className="text-[#5f5f66]">Paid by</dt><dd className="capitalize">{payment.method}</dd></div> : null}
         </dl>
         <div aria-hidden className="mt-4 flex h-10 items-stretch justify-center gap-px">{bars.map((w, i) => <span key={i} className={i % 2 ? 'bg-transparent' : 'bg-[#1f1f1f]'} style={{ width: w }} />)}</div>
-        <p className="mt-1 text-center text-[10px] tracking-[0.2em] text-[#5f5f66]">RS {order.no} {new Date(order.placedAt).toLocaleDateString('en-GB').replace(/\//g, '')}</p>
+        <p className="mt-1 text-center text-[10px] tracking-[0.2em] text-[#5f5f66]">RS {order.no} {new Date(order.placedAt).toLocaleDateString('en-GB', { timeZone: 'Asia/Karachi' }).replace(/\//g, '')}</p>
         {payment ? <p className="mt-2 text-center text-[11px] text-[#5f5f66]">Thank you. Come again.</p> : null}
       </div>
       <div aria-hidden className="mx-2 h-2.5 bg-[linear-gradient(135deg,#fff_50%,transparent_50%),linear-gradient(225deg,#fff_50%,transparent_50%)] bg-[length:12px_10px] bg-repeat-x" />

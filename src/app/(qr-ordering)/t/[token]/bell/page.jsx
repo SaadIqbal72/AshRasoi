@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Check, PaperPlaneRight, Plus } from '@phosphor-icons/react';
+import { ArrowRight, Check, PaperPlaneRight, Plus } from '@/global/components/icons';
 import { BellIcon } from '@/global/components/BellChat';
 import { DishSheet } from '@/qr-ordering/components/DishSheet';
 import { TableHeader, TableNav } from '@/qr-ordering/components/TableShell';
@@ -50,6 +50,7 @@ export default function TableBell() {
   return (
     <div className="flex h-dvh flex-col bg-base">
       <TableHeader title="Ask Bell" />
+      <h1 className="sr-only">Ask Bell</h1>
       <div ref={list} role="log" aria-live="polite" aria-label="Chat with Bell" className="mx-auto w-full max-w-xl flex-1 space-y-4 overflow-y-auto px-4 pb-44 pt-5">
         {msgs.map((m, i) => (
           <div key={i}>

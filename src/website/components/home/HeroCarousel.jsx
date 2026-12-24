@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from '@/global/components/icons';
 
 const DURATION = 6000;
 
@@ -57,12 +57,15 @@ export function HeroCarousel({ slides }) {
 
           <div className="mt-6 flex flex-col gap-3 lg:mt-9 lg:flex-row lg:items-center lg:gap-8">
             <Link href={s.primary.href} className="btn btn-gold">{s.primary.label}</Link>
-            <Link href={s.secondary.href} className="link-caps justify-center py-3 text-cream lg:py-0">
-              {s.secondary.label}
-              {s.secondary.live
-                ? <span className="grid size-8 place-items-center rounded-full border border-cream/70"><span className="size-2.5 rounded-full bg-live" /></span>
-                : <ArrowUpRight className="size-4" />}
-            </Link>
+            {/* the second link can be switched off on Dashboard > Website by clearing its words */}
+            {s.secondary?.label ? (
+              <Link href={s.secondary.href} className="link-caps justify-center py-3 text-cream lg:py-0">
+                {s.secondary.label}
+                {s.secondary.live
+                  ? <span className="grid size-8 place-items-center rounded-full border border-cream/70"><span className="size-2.5 rounded-full bg-live" /></span>
+                  : <ArrowUpRight className="size-4" />}
+              </Link>
+            ) : null}
           </div>
         </div>
 
@@ -71,7 +74,7 @@ export function HeroCarousel({ slides }) {
             {slides.map((x, i) => (
               <li key={x.id} className="flex-1">
                 <button type="button" onClick={() => go(i)} aria-label={`Show slide ${i + 1}: ${x.tab}`} aria-current={i === index}
-                  className="group block w-full text-left">
+                  className="group block w-full text-left max-lg:-my-3 max-lg:py-3">{/* a 27 px touch area on phones around the 3 px bar */}
                   <span className="block h-[3px] w-full overflow-hidden bg-line">
                     <span key={i === index ? `${index}-${paused}` : 'off'}
                       className={`block h-full bg-gold ${i === index ? (paused || reduced ? 'w-full' : 'w-0 animate-[fill_linear_forwards]') : 'w-0'}`}

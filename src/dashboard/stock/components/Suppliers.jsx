@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { AddressBook, Phone, PencilSimple, Plus, ShoppingCart, WhatsappLogo } from '@phosphor-icons/react';
+import { AddressBook, Phone, PencilSimple, Plus, ShoppingCart, WhatsappLogo } from '@/global/components/icons';
 import { rs } from '@/dashboard/waiter-and-cashier/components/ui';
 import { barRed } from '@/dashboard/ai/components/bits';
 import { btnSoft, card, th } from '@/dashboard/stock/lib/styles';

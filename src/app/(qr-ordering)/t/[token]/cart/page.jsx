@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { ArrowLeft, PaperPlaneTilt } from '@phosphor-icons/react';
+import { ArrowLeft, PaperPlaneTilt } from '@/global/components/icons';
 import { Stepper } from '@/global/components/Stepper';
 import { TablePage } from '@/qr-ordering/components/TableShell';
 import { useTable } from '@/qr-ordering/components/TableProvider';

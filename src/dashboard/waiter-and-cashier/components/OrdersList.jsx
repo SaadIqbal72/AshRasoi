@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
-import { CallBell, Check, CookingPot, ForkKnife, NotePencil, Printer, Receipt, SquaresFour, Bell, CheckCircle, Prohibit, Moped } from '@phosphor-icons/react';
+import { CallBell, Check, CookingPot, ForkKnife, NotePencil, Printer, Receipt, SquaresFour, Bell, CheckCircle, Prohibit, Moped } from '@/global/components/icons';
 import { setStatusAction } from '@/dashboard/waiter-and-cashier/lib/actions';
 import { BTN, OrderActions } from './OrderBits';
 import { PaymentDone, PaymentModal } from './Payment';

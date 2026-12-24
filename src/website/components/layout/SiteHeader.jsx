@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { Handbag, List, Sparkle, User, X } from '@phosphor-icons/react';
+import { Handbag, List, Sparkle, User, X, Armchair } from '@/global/components/icons';
 import { Logo } from '@/global/components/Logo';
 import { LiveDot } from '@/website/components/ui/LiveDot';
 import { NAV } from './nav';
@@ -10,6 +10,27 @@ import { useCart } from '@/website/components/cart/CartProvider';
 
 const OVERLAY = ['/', '/about', '/events'];
 const isOn = (path, href) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
+
+const initials = (n) => String(n ?? '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || 'G';
+
+/** My account: the guest's photo; with no photo their initials (as in the dashboard); signed out, a person icon. */
+function Me({ guest, small }) {
+  const box = small ? 'size-8' : 'size-9';
+  return (
+    <Link href="/account" aria-label={guest ? `My account, ${guest.name}` : 'Sign in or create an account'} title={guest ? guest.name : 'Sign in'}
+      className="group grid size-11 place-items-center">
+      {guest ? (
+        <span className={`grid ${box} place-items-center overflow-hidden rounded-full ring-2 ring-gold/70 ring-offset-2 ring-offset-transparent transition-all duration-300 group-hover:ring-gold-light`}>
+          {guest.avatar
+            ? <img src={guest.avatar} alt="" className="size-full object-cover" />
+            : <span className="grid size-full place-items-center bg-[#fde3e0] text-[0.75rem] font-bold text-[var(--color-base)]">{initials(guest.name)}</span>}
+        </span>
+      ) : (
+        <span className={`grid ${box} place-items-center rounded-full border border-line transition-colors duration-300 group-hover:border-gold group-hover:text-gold-light`}><User className="size-5" /></span>
+      )}
+    </Link>
+  );
+}
 
 function Bag({ size = 22 }) {
   const c = useCart();
@@ -21,7 +42,7 @@ function Bag({ size = 22 }) {
   );
 }
 
-export function SiteHeader({ name, tablesFree, overlay }) {
+export function SiteHeader({ name, tablesFree, overlay, guest }) {
   const path = usePathname();
   overlay = overlay ?? OVERLAY.includes(path);
   const [open, setOpen] = useState(false);
@@ -56,12 +77,13 @@ export function SiteHeader({ name, tablesFree, overlay }) {
             <span className="grid size-7 place-items-center rounded-full bg-ink text-gold"><Sparkle weight="fill" className="size-4" /></span>Ask Bell
             <span className="absolute -right-1.5 -top-2 rounded-full bg-live px-1.5 py-px text-[0.5625rem] font-bold tracking-normal text-cream">AI</span>
           </Link>
-          <Link href="/account" aria-label="My account" className="grid size-11 place-items-center hover:text-gold-light"><User className="size-[22px]" /></Link>
+          <Me guest={guest} />
           <Bag />
-          <Link href="/live-tables" className="btn btn-gold btn-sm ml-2">Reserve a table</Link>
+          <Link href="/live-tables" className="btn btn-gold btn-sm ml-2"><Armchair className="size-4" />Reserve a table</Link>
         </div>
         <div className="flex items-center xl:hidden">
           <Link href="/chat" aria-label="Ask Bell, our AI agent" className="bell-cta mr-1 grid size-10 place-items-center rounded-full text-ink"><Sparkle weight="fill" className="size-5" /></Link>
+          <Me guest={guest} small />
           <Bag />
           <button type="button" aria-label="Open the menu" aria-expanded={open} onClick={() => setOpen(true)} className="grid size-11 place-items-center"><List className="size-[26px]" /></button>
         </div>
@@ -88,7 +110,7 @@ export function SiteHeader({ name, tablesFree, overlay }) {
               <Link href="/chat" className="link-caps !text-gold">Ask Bell, AI</Link>
               <Link href="/track" className="link-caps">Track order</Link>
             </div>
-            <Link href="/live-tables" className="btn btn-gold w-full">Reserve a table</Link>
+            <Link href="/live-tables" className="btn btn-gold w-full"><Armchair className="size-4" />Reserve a table</Link>
           </div>
         </div>
       ) : null}

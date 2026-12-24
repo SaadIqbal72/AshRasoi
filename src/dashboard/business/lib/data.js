@@ -2,6 +2,8 @@ import 'server-only';
 import { db, img } from '@/dashboard/waiter-and-cashier/lib/data';
 import { BOSS_ROLES } from './options';
 import * as S from './sample-business';
+import { slides as sampleSlides } from '@/global/lib/data/static';
+import { mergeSiteContent } from '@/global/lib/data/site-content';
 
 /** Reading Dashboard, Customers, Branches and Settings: from the database, or made-up numbers in sample mode. */
 
@@ -68,4 +70,14 @@ export async function getSettings(branchId) {
     codes: d.codes.map((c) => ({ ...c, percent: Number(c.percent), uses: Number(c.uses), given: Number(c.given) })),
     counts: Object.fromEntries(Object.entries(d.counts ?? {}).map(([k, v]) => [k, Number(v)])),
   };
+}
+
+/** Website wording for Dashboard > Website: the home slides and the About, Events and Gallery text as the site shows it now. */
+export async function getWebsite(restaurantId) {
+  const d = sb() ? await db.rpc('dash_site_content', { p_restaurant: restaurantId })
+    : { content: {}, updatedAt: null, slides: sampleSlides.map((s) => ({ id: s.id, tab: s.tab, eyebrow: s.eyebrow, title: s.title, titleItalic: s.titleItalic, text: s.text, primaryLabel: s.primary.label, secondaryLabel: s.secondary?.label ?? '', image: s.image, published: true })) };
+  const content = mergeSiteContent(d.content);
+  // the first number counts itself from the opening year unless someone typed one; the editor shows what was typed
+  content.about.facts[0].value = String(d.content?.about?.facts?.[0]?.value ?? '').trim();
+  return { sample: !sb(), updatedAt: d.updatedAt, content, slides: (d.slides ?? []).map((s) => ({ ...s, secondaryLabel: s.secondaryLabel ?? '' })) };
 }

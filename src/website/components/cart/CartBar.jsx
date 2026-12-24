@@ -1,5 +1,5 @@
 'use client';
-import { Handbag } from '@phosphor-icons/react';
+import { Handbag } from '@/global/components/icons';
 import { useCart } from './CartProvider';
 import { rupees } from '@/global/lib/format';
 
@@ -16,7 +16,7 @@ export function CartBar() {
         <span className="text-sm font-semibold">{c.count} {c.count === 1 ? 'dish' : 'dishes'}</span>
         <span className="ml-auto hidden text-sm sm:block">{ETA[c.mode]}</span>
         <span className="text-sm font-bold">{rupees(c.totals.dishes)}</span>
-        <button type="button" onClick={() => c.setOpen(true)} className="btn btn-ink btn-sm">View order</button>
+        <button type="button" onClick={() => c.setOpen(true)} className="btn btn-ink btn-sm"><Handbag className="size-4" />View order</button>
       </div>
     </div>
   );

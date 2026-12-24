@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { AddressBook, CheckCircle, Lightning, Phone, Plus, ShoppingCart, Trash, Truck, WhatsappLogo, X } from '@phosphor-icons/react';
+import { AddressBook, CheckCircle, Lightning, Phone, Plus, ShoppingCart, Trash, Truck, WhatsappLogo, X } from '@/global/components/icons';
 import { Select } from '@/dashboard/components/Select';
 import { rs, useAct } from '@/dashboard/waiter-and-cashier/components/ui';
 import { barGhost, barRed, Switch } from '@/dashboard/ai/components/bits';
@@ -104,7 +104,7 @@ export function PurchasingBoard({ data, restaurant }) {
                   const late = o.status === 'ordered' && o.expected && o.expected < pkToday();
                   return (
                     <tr key={o.id} className="hover:bg-[#fafafa]">
-                      <td className="px-3 py-3"><button type="button" onClick={() => setPo(o)} className="font-semibold hover:underline">PO-{o.no}</button><span className="block text-xs text-[#8e8e95]">{dayOf(o.createdAt)}</span></td>
+                      <td className="px-3 py-3"><button type="button" onClick={() => setPo(o)} className="font-semibold">PO-{o.no}</button><span className="block text-xs text-[#8e8e95]">{dayOf(o.createdAt)}</span></td>
                       <td className="px-3">{o.supplier}</td>
                       <td className="px-3 text-[#5f5f66]">{o.lines.length} {o.lines.length === 1 ? 'item' : 'items'}</td>
                       <td className={`px-3 ${late ? 'font-semibold text-[#b82118]' : 'text-[#5f5f66]'}`}>{o.status === 'received' ? `Came ${dayOf(o.receivedAt)}` : o.expected ? `${late ? 'Late, was ' : ''}${day(o.expected)}` : '—'}</td>
@@ -131,7 +131,7 @@ export function PurchasingBoard({ data, restaurant }) {
                 <div className="flex items-start gap-3">
                   <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#fbf3e1] text-sm font-bold text-[#8a6a12]">{s.name.split(' ').slice(0, 2).map((x) => x[0]).join('').toUpperCase()}</span>
                   <span className="min-w-0 flex-1">
-                    <button type="button" onClick={() => setSup(s)} className="block truncate text-left font-semibold hover:underline">{s.name}</button>
+                    <button type="button" onClick={() => setSup(s)} className="block truncate text-left font-semibold">{s.name}</button>
                     <span className="block text-xs text-[#5f5f66]">{[s.contact, `${s.items} item${s.items === 1 ? '' : 's'}`, s.open ? `${s.open} open` : null].filter(Boolean).join(' · ')}</span>
                     {s.spent ? <span className="block text-xs text-[#5f5f66]">{rs(s.spent)} this month</span> : null}
                   </span>

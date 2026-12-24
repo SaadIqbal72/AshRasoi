@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
-import { CalendarBlank, CaretLeft, CaretRight, Plus, Warning } from '@phosphor-icons/react';
+import { CalendarBlank, CaretLeft, CaretRight, Plus, Warning } from '@/global/components/icons';
 import { useAct, useLiveRefresh } from '@/dashboard/waiter-and-cashier/components/ui';
 import { pkDate, pkLongDay, pkTime } from '@/dashboard/lib/when';
 import { EventEditor } from '@/dashboard/events/components/EventEditor';
@@ -78,7 +78,7 @@ export function BookingCalendar({ month, today, thisMonth, bookings, events, pac
           <Link href={`/dashboard/host/bookings?date=${day}&range=week`} className={`${tabBase} text-[#3a3a3e] hover:text-[#1f1f1f]`}>Week</Link>
           <Link href={`/dashboard/host/bookings?date=${day}`} className={`${tabBase} text-[#3a3a3e] hover:text-[#1f1f1f]`}>Day</Link>
         </nav>
-        {month !== thisMonth ? <Link href={base} className="text-sm font-semibold text-[#c62a1f] hover:underline">This month</Link> : null}
+        {month !== thisMonth ? <Link href={base} className="text-sm font-semibold text-[#c62a1f]">This month</Link> : null}
         <ul className="ml-auto flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-[#5f5f66]">
           {LEVELS.map((l) => <li key={l.key} className="flex items-center gap-1.5"><span className={`size-2.5 rounded-full ${l.bar}`} />{l.label}</li>)}
           <li className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-[var(--color-base)]" />Event</li>

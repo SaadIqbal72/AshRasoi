@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowsIn, ArrowsOut, SpeakerHigh, SpeakerSlash, SquaresFour } from '@phosphor-icons/react';
+import { ArrowsIn, ArrowsOut, SpeakerHigh, SpeakerSlash, SquaresFour } from '@/global/components/icons';
 import { SERVICE, useAct, useLiveRefresh, useNow } from '@/dashboard/waiter-and-cashier/components/ui';
 import { LANES, isOut, outAt } from '@/dashboard/kitchen/lib/kitchen';
 import { Ticket } from './Ticket';

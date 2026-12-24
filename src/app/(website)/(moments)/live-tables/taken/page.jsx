@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { WarningCircle } from '@phosphor-icons/react/ssr';
+import { WarningCircle, ArrowLeft } from '@/global/components/icons';
 import { getLiveSnapshot, getChrome } from '@/website/lib/data';
 import { MomentHero } from '@/website/components/ui/MomentHero';
 import { Receipt } from '@/website/components/ui/Receipt';
@@ -34,7 +34,7 @@ export default async function Taken({ searchParams }) {
             </li>
           ))}
         </ul>
-        <Link href="/live-tables" className="btn btn-ink mt-4 w-full">Back to the map</Link>
+        <Link href="/live-tables" className="btn btn-ink mt-4 w-full"><ArrowLeft className="size-4" />Back to the map</Link>
       </Receipt>
     }>
       <h1 className="font-display text-[2.75rem] leading-[1.05] text-cream lg:text-[4rem]">Someone was<span className="block italic text-gold-light">one second faster</span></h1>

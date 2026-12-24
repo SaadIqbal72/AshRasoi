@@ -1,4 +1,4 @@
-import { Armchair, Money, Storefront, UsersThree } from '@phosphor-icons/react/dist/ssr';
+import { Armchair, Money, Storefront, UsersThree } from '@/global/components/icons';
 import { Kpi } from '@/dashboard/waiter-and-cashier/components/Kpi';
 import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
 import { rs } from '@/dashboard/waiter-and-cashier/lib/format';

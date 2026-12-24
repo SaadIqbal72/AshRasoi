@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight } from '@phosphor-icons/react/ssr';
+import { ArrowRight } from '@/global/components/icons';
 import { getChrome } from '@/website/lib/data';
 import { MomentHero } from '@/website/components/ui/MomentHero';
 import { Receipt } from '@/website/components/ui/Receipt';

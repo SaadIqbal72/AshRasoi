@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { Desktop } from '@phosphor-icons/react/dist/ssr';
+import { Desktop } from '@/global/components/icons';
 import kitchen from '@/dashboard/auth/assets/scene-kitchen.jpg';
 import phoneKitchen from '@/dashboard/auth/assets/scene-pkitchen.jpg';
 import { AuthShell } from '@/dashboard/auth/components/AuthShell';

@@ -1,11 +1,11 @@
 import Image from 'next/image';
+import { ArtPhoto } from '@/global/components/ArtPhoto';
 
 /** Photo hero for content pages. The text sits on the left, the photo fades into maroon at the bottom. */
 export function PageHero({ image, imageMobile, title, italic, children, height = 'h-[640px] lg:h-[720px]' }) {
   return (
     <section className={`relative isolate flex items-end overflow-hidden ${height}`}>
-      <Image src={image} alt="" fill priority sizes="100vw" className={`-z-10 object-cover ${imageMobile ? 'hidden md:block' : ''}`} />
-      {imageMobile ? <Image src={imageMobile} alt="" fill priority sizes="100vw" className="-z-10 object-cover md:hidden" /> : null}
+      {imageMobile ? <ArtPhoto image={image} imageMobile={imageMobile} from={768} priority className="-z-10 object-cover" /> : <Image src={image} alt="" fill priority sizes="100vw" className="-z-10 object-cover" />}
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(74_10_16/.55)_0%,rgb(74_10_16/.25)_30%,rgb(74_10_16/.75)_70%,var(--color-base)_100%)]" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(42_5_9/.7)_0%,transparent_60%)]" />
       <div className="site-container pb-14 lg:pb-20">

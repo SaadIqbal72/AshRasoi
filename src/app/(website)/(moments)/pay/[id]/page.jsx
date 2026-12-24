@@ -1,5 +1,5 @@
 import { notFound, redirect } from 'next/navigation';
-import { CreditCard, DeviceMobile, Flask, LockSimple, WarningCircle } from '@phosphor-icons/react/ssr';
+import { CreditCard, DeviceMobile, Flask, LockSimple, WarningCircle } from '@/global/components/icons';
 import { getOrder } from '@/website/lib/data/orders';
 import { orderFromSlug } from '@/website/lib/ids';
 import { MomentHero } from '@/website/components/ui/MomentHero';

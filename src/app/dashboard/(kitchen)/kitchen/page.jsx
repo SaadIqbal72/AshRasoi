@@ -1,4 +1,4 @@
-import { CheckCircle, CookingPot, Timer, Warning } from '@phosphor-icons/react/dist/ssr';
+import { CheckCircle, CookingPot, Timer, Warning } from '@/global/components/icons';
 import { Kpi } from '@/dashboard/waiter-and-cashier/components/Kpi';
 import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
 import { getLive, getServed, staffContext } from '@/dashboard/waiter-and-cashier/lib/data';

@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { ArtPhoto } from '@/global/components/ArtPhoto';
 import { Brand } from '@/dashboard/components/Brand';
 
 /**
@@ -9,8 +9,7 @@ export function AuthShell({ scene, phoneScene, title, text, children, top, wide 
   const lines = String(title ?? '').split('\n');
   return (
     <div className="relative min-h-dvh overflow-hidden bg-dash-maroon">
-      <Image src={scene} alt="" fill priority placeholder="blur" sizes="100vw" className="hidden object-cover lg:block" />
-      <Image src={phoneScene ?? scene} alt="" fill priority placeholder="blur" sizes="100vw" className="object-cover lg:hidden" />
+      <ArtPhoto image={scene} imageMobile={phoneScene} priority placeholder="blur" className="object-cover" />
       {/* keeps white text readable on any part of the picture */}
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-dash-maroon/85 via-dash-maroon/10 to-dash-maroon/40 lg:bg-gradient-to-r lg:from-dash-maroon/70 lg:via-transparent lg:to-transparent" />
       <div className={`relative mx-auto grid min-h-dvh max-w-[1440px] grid-cols-1 ${wide ? '' : 'lg:grid-cols-[minmax(0,1fr)_640px]'}`}>

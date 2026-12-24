@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { PencilSimple } from '@phosphor-icons/react';
+import { PencilSimple } from '@/global/components/icons';
 import { Dish, rs, useAct } from '@/dashboard/waiter-and-cashier/components/ui';
 import { setCostAction } from '@/dashboard/finance/lib/actions';
 import { card } from '@/dashboard/finance/lib/styles';

@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { ArrowRight, CalendarBlank, Clock, Users } from '@phosphor-icons/react/ssr';
+import { ArrowRight, CalendarBlank, Clock, Users } from '@/global/components/icons';
 import { getLiveSnapshot, getChrome } from '@/website/lib/data';
 import { BookingForm, HoldTimer } from '@/website/components/booking/BookingForm';
 import { TIMES, tonightText } from '@/website/lib/booking';
@@ -34,7 +34,7 @@ export default async function BookPage({ searchParams }) {
           <BookingForm table={t.number} guests={guests} time={time} guest={guest} />
         </div>
         <aside className="self-start overflow-hidden rounded-[4px] border border-line bg-deep/70 lg:sticky lg:top-28">
-          <div className="relative h-48"><Image src="/images/pages/table-view.jpg" alt={`The view from table ${t.number}`} fill sizes="380px" className="object-cover" /></div>
+          <div className="relative h-48"><Image src="/images/pages/table-view.jpg" alt={`The view from table ${t.number}`} fill priority sizes="380px" className="object-cover" /></div>
           <div className="p-5">
             <h2 className="font-display text-[1.75rem] text-cream">Table {t.number}</h2>
             <p className="text-xs text-blush">{floor?.name}, {t.area.toLowerCase()}, {branches[0].name}</p>

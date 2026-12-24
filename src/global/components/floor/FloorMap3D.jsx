@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { ArrowClockwise, ArrowCounterClockwise, CornersOut, HandGrabbing, Minus, Plus, SquaresFour } from '@phosphor-icons/react';
+import { ArrowClockwise, ArrowCounterClockwise, CornersOut, HandGrabbing, Minus, Plus, SquaresFour } from '@/global/components/icons';
 import { buildFloor } from './buildFloor';
 import { disposeTree, mergeByMaterial } from './mergeByMaterial';
 import { TableTag } from './TableTag';

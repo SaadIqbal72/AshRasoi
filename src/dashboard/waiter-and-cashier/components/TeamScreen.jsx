@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { Select } from '@/dashboard/components/Select';
-import { CheckCircle, Copy, EnvelopeSimple, LockKey, PencilSimple, Phone, Trash, User, UserPlus, WarningCircle } from '@phosphor-icons/react';
+import { CheckCircle, Copy, EnvelopeSimple, LockKey, PencilSimple, Phone, Trash, User, UserPlus, WarningCircle } from '@/global/components/icons';
 import { addMemberAction, editMemberAction, removeMemberAction } from '@/dashboard/waiter-and-cashier/lib/actions';
 import { Modal, useAct } from './ui';
 import { ROLES } from '@/dashboard/lib/roles';

@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { createContext, useContext } from 'react';
-import { CaretDown, Storefront } from '@phosphor-icons/react';
+import { CaretDown, Storefront } from '@/global/components/icons';
 
 const Branch = createContext(null);
 

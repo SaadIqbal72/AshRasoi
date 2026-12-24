@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowLeft, EnvelopeOpen } from '@phosphor-icons/react/dist/ssr';
+import { ArrowLeft, EnvelopeOpen } from '@/global/components/icons';
 import booth from '@/dashboard/auth/assets/scene-booth.jpg';
 import phoneBooth from '@/dashboard/auth/assets/scene-pbooth.jpg';
 import { AuthShell } from '@/dashboard/auth/components/AuthShell';
@@ -25,7 +25,7 @@ export default async function Sent({ searchParams }) {
           <a href={inbox} target={inbox.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="inline-flex h-12 w-full items-center justify-center rounded-[10px] bg-dash-red font-semibold text-white hover:bg-dash-red-dark">Open email app</a>
           {ok ? <ResendReset email={email} /> : null}
         </div>
-        <ReceiptFoot><Link href="/dashboard/sign-in" className="inline-flex items-center gap-2 font-semibold text-dash-red-dark hover:underline"><ArrowLeft className="size-[18px]" />Back to sign in</Link></ReceiptFoot>
+        <ReceiptFoot><Link href="/dashboard/sign-in" className="inline-flex items-center gap-2 font-semibold text-dash-red-dark"><ArrowLeft className="size-[18px]" />Back to sign in</Link></ReceiptFoot>
       </Receipt>
     </AuthShell>
   );

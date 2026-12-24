@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { BellSimple, CallBell, CheckCircle, ForkKnife, Receipt, Sparkle } from '@phosphor-icons/react';
+import { BellSimple, CallBell, CheckCircle, ForkKnife, Receipt, Sparkle } from '@/global/components/icons';
 import { FlameMark } from '@/global/components/Logo';
 import { rupees } from '@/global/lib/format';
 import { useTable } from './TableProvider';

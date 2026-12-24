@@ -1,6 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
-import { ArrowCounterClockwise, Backspace, CaretRight, Check, CheckCircle, CreditCard, Envelope, Leaf, Money, Plus, Printer, Table, Wallet, WhatsappLogo } from '@phosphor-icons/react';
+import { ArrowCounterClockwise, Backspace, CaretRight, Check, CheckCircle, CreditCard, Envelope, Leaf, Money, Plus, Printer, Table, Wallet, WhatsappLogo } from '@/global/components/icons';
 import { freeTableAction, takePaymentAction } from '@/dashboard/waiter-and-cashier/lib/actions';
 import { BTN } from './OrderBits';
 import { Modal, ReceiptPaper, rs } from './ui';
@@ -94,7 +94,7 @@ export function PaymentDone({ payment, order, restaurant, branchLine, cashier, s
   return (
     <div className="grid gap-6 xl:grid-cols-[1fr_360px]">
       <section className="rounded-[16px] bg-white p-6 ring-1 ring-[#e6e6e9]">
-        <div className="flex items-center gap-4"><span className="grid size-12 place-items-center rounded-full bg-[#1c7549] text-white"><Check weight="bold" className="size-6" /></span><div><h2 className="font-display text-[1.75rem] leading-tight text-[var(--color-base)]">Payment done</h2><p className="text-sm text-[#5f5f66]">{order.table ? `Table ${order.table}` : `Order ${order.no}`} paid by {payment.method} at {new Date(payment.at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}</p></div></div>
+        <div className="flex items-center gap-4"><span className="grid size-12 place-items-center rounded-full bg-[#1c7549] text-white"><Check weight="bold" className="size-6" /></span><div><h2 className="font-display text-[1.75rem] leading-tight text-[var(--color-base)]">Payment done</h2><p className="text-sm text-[#5f5f66]">{order.table ? `Table ${order.table}` : `Order ${order.no}`} paid by {payment.method} at {new Date(payment.at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Karachi' })}</p></div></div>
         <dl className="mt-6 grid grid-cols-3 gap-3">
           <div className="rounded-[10px] bg-[#f5f5f6] p-4"><dt className="text-sm text-[#5f5f66]">Paid</dt><dd className="font-display text-2xl">{rs(payment.paid)}</dd></div>
           <div className="rounded-[10px] bg-[#f5f5f6] p-4"><dt className="text-sm text-[#5f5f66]">Received</dt><dd className="font-display text-2xl">{rs(payment.received)}</dd></div>

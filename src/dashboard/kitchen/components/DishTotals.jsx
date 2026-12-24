@@ -1,5 +1,5 @@
 'use client';
-import { CheckCircle } from '@phosphor-icons/react';
+import { CheckCircle } from '@/global/components/icons';
 import { Dish, useLiveRefresh } from '@/dashboard/waiter-and-cashier/components/ui';
 
 const CHIP = { cooking: 'bg-[#fff1d1] text-[#855300]', new: 'bg-[#fdecea] text-[#b82118]', accepted: 'bg-[#f0f0f2] text-[#3a3a3e]' };

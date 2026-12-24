@@ -1,3 +1,4 @@
+import { BookOpen, ForkKnife } from '@/global/components/icons';
 import Link from 'next/link';
 import { Monogram } from '@/website/components/ui/Monogram';
 import { SectionHeading } from '@/website/components/ui/SectionHeading';
@@ -26,8 +27,8 @@ export function MenuPreview({ groups }) {
           <span aria-hidden className="hidden bg-line lg:col-start-2 lg:row-start-1 lg:block" />
         </div>
         <div className="mt-12 flex flex-col gap-3 sm:flex-row sm:justify-center sm:gap-4">
-          <Link href="/menu" className="btn btn-gold">Order online</Link>
-          <Link href="/menu" className="btn btn-outline">Full menu</Link>
+          <Link href="/menu" className="btn btn-gold"><ForkKnife className="size-4" />Order online</Link>
+          <Link href="/menu" className="btn btn-outline"><BookOpen className="size-4" />Full menu</Link>
         </div>
       </div>
     </section>

@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
-import { CalendarPlus, CaretLeft, CaretRight, Users } from '@phosphor-icons/react';
+import { CalendarPlus, CaretLeft, CaretRight, Users } from '@/global/components/icons';
 import { BTN } from '@/dashboard/waiter-and-cashier/components/OrderBits';
 import { useAct, useLiveRefresh, useNow } from '@/dashboard/waiter-and-cashier/components/ui';
 import { addDays, pkDay, pkLongDay, pkTime } from '@/dashboard/lib/when';
@@ -42,7 +42,7 @@ export function BookingsList({ list, tables, date, today, range, q }) {
             <input id="bk-date" type="date" name="date" defaultValue={date} key={date} onChange={(e) => e.target.form.requestSubmit()} className="h-8 rounded-[8px] px-2 text-sm font-semibold outline-none" />
           </form>
           <Link href={href(addDays(date, step))} aria-label="Later" className="grid size-8 place-items-center rounded-[8px] hover:bg-[#f5f5f6]"><CaretRight className="size-4" /></Link>
-          {date !== today ? <Link href={href(today)} className="px-2 text-sm font-semibold text-[var(--color-base)] hover:underline">Today</Link> : null}
+          {date !== today ? <Link href={href(today)} className="px-2 text-sm font-semibold text-[var(--color-base)]">Today</Link> : null}
         </div>
         <div role="tablist" aria-label="Show" className="flex gap-1 rounded-full bg-white p-1 ring-1 ring-[#e6e6e9]">
           {[['day', 'One day'], ['week', '7 days']].map(([k, l]) => <Link key={k} role="tab" aria-selected={range === k} href={href(date, k)} className={`rounded-full px-3.5 py-1.5 text-sm font-semibold ${range === k ? 'bg-[var(--color-base)] text-cream' : 'text-[#5f5f66] hover:text-[#1f1f1f]'}`}>{l}</Link>)}
@@ -64,7 +64,7 @@ export function BookingsList({ list, tables, date, today, range, q }) {
               {rows.map((r) => (
                 <li key={r.id} className="grid items-center gap-x-4 gap-y-2 px-4 py-3 md:grid-cols-[64px_minmax(0,1.4fr)_minmax(0,1fr)_auto] xl:grid-cols-[64px_minmax(0,1.4fr)_minmax(0,1fr)_200px_auto]">
                   <span className="font-display text-lg">{pkTime(r.startsAt)}</span>
-                  <span className="min-w-0"><span className="block truncate font-semibold">{r.name} <span className="font-normal text-[#8e8e95]">#{r.no}</span></span><a href={`tel:${r.phone.replace(/[^0-9+]/g, '')}`} className="text-xs text-[var(--color-base)] hover:underline">{r.phone}</a>{r.occasion ? <span className="text-xs text-[#6b520e]"> · {r.occasion}</span> : null}{r.notes ? <span className="block truncate text-xs text-[#8e8e95]">{r.notes}</span> : null}</span>
+                  <span className="min-w-0"><span className="block truncate font-semibold">{r.name} <span className="font-normal text-[#8e8e95]">#{r.no}</span></span><a href={`tel:${r.phone.replace(/[^0-9+]/g, '')}`} className="text-xs text-[var(--color-base)]">{r.phone}</a>{r.occasion ? <span className="text-xs text-[#6b520e]"> · {r.occasion}</span> : null}{r.notes ? <span className="block truncate text-xs text-[#8e8e95]">{r.notes}</span> : null}</span>
                   <span className="text-sm text-[#3a3a3e]"><span className="inline-flex items-center gap-1"><Users className="size-3.5" />{r.party}</span> · Table {r.table}<span className="block text-xs text-[#8e8e95]">{r.area}, {CHANNEL[r.channel] ?? r.channel}</span></span>
                   <span className="hidden xl:block"><Pill s={bookingState(r, now)} /></span>
                   <span className="flex flex-wrap items-center justify-end gap-2"><span className="xl:hidden"><Pill s={bookingState(r, now)} /></span><BookingActions r={r} act={act} busy={busy} now={now} onPickTable={(x, kind) => setPick({ kind, r: x })} /></span>

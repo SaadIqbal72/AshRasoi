@@ -18,7 +18,10 @@ const ICON = {
 /**
  * Live delivery map, like Foodpanda: kitchen, rider and home on a real street map.
  * The rider moves every 5 seconds, from the GPS of the rider's phone.
+ * Map tiles are OpenStreetMap's own free tiles (no key). Their rules: show the credit, and keep use light
+ * (one restaurant's tracking pages is fine). A colour filter turns the light tiles dark to match the site.
  */
+const LAHORE = [31.5, 74.35];
 export function LiveRiderMap({ order, pin: phonePin, initial }) {
   const el = useRef(null);
   const map = useRef(null);
@@ -43,14 +46,15 @@ export function LiveRiderMap({ order, pin: phonePin, initial }) {
       if (dead || !el.current || map.current) return;
       const m = L.map(el.current, { zoomControl: false, attributionControl: true, scrollWheelZoom: false });
       L.control.zoom({ position: 'bottomright' }).addTo(m);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        maxZoom: 19, subdomains: 'abcd', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> contributors',
       }).addTo(m);
       const pts = [];
       const add = (p, html) => { if (!p) return; L.marker([p.lat, p.lng], { icon: L.divIcon({ html, className: '', iconSize: [0, 0] }), interactive: false }).addTo(m); pts.push([p.lat, p.lng]); };
       add(view.kitchen, pin('Kitchen', 'is-kitchen', ICON.kitchen));
       add(view.dropoff, pin('You', 'is-home', ICON.home));
-      if (pts.length) m.fitBounds(L.latLngBounds(pts).pad(0.35)); else m.setView([31.5, 74.35], 12);
+      // two points or more: fit them all; one point (the guest's spot is not known yet): a street-level view around it
+      if (pts.length > 1) m.fitBounds(L.latLngBounds(pts).pad(0.35)); else m.setView(pts[0] ?? LAHORE, pts.length ? 14 : 12);
       map.current = { m };
     })();
     return () => { dead = true; map.current?.m.remove(); map.current = null; };
@@ -82,7 +86,8 @@ export function LiveRiderMap({ order, pin: phonePin, initial }) {
 
   return (
     <div className="relative isolate overflow-hidden rounded-[4px] border border-line">
-      <div ref={el} className="h-[360px] w-full bg-[#1b0407] sm:h-[460px]" role="img" aria-label="Live map with the kitchen, the rider and your address" />
+      <div ref={el} role="img" aria-label="Live map with the kitchen, the rider and your address"
+        className="h-[360px] w-full bg-[#1b0407] sm:h-[460px] [&_.leaflet-tile-pane]:[filter:invert(1)_hue-rotate(180deg)_brightness(.85)_contrast(.9)_saturate(.5)] [&_.leaflet-control-attribution]:!bg-night/80 [&_.leaflet-control-attribution]:!text-blush [&_.leaflet-control-attribution_a]:!text-gold-light" />
       <p aria-live="polite" className="absolute inset-x-3 top-3 z-[500] flex items-center gap-2 rounded-[4px] bg-night/90 px-3 py-2 text-sm text-cream backdrop-blur">
         <span className={`size-2 shrink-0 rounded-full ${view.rider?.fresh ? 'bg-live animate-pulse' : 'bg-mute'}`} />{note}
       </p>

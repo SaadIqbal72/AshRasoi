@@ -1,5 +1,5 @@
 import { headers } from 'next/headers';
-import { Crown, LockKey, UserPlus, Users } from '@phosphor-icons/react/dist/ssr';
+import { Crown, LockKey, UserPlus, Users } from '@/global/components/icons';
 import { Kpi } from '@/dashboard/waiter-and-cashier/components/Kpi';
 import { TeamScreen } from '@/dashboard/waiter-and-cashier/components/TeamScreen';
 import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';

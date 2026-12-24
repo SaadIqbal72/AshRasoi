@@ -1,7 +1,7 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Clock, Leaf, Pepper, Plus } from '@phosphor-icons/react';
+import { Clock, Leaf, Pepper, Plus } from '@/global/components/icons';
 import { rupees } from '@/global/lib/format';
 import { useCart } from '@/website/components/cart/CartProvider';
 import { Stepper } from '@/global/components/Stepper';
@@ -29,7 +29,7 @@ export function DishCard({ item, priority }) {
   const add = () => c.add({ slug: item.slug, name: item.name, image: item.image, options: opts, unitPrice: quickPrice(item), sizeId: item.sizes?.[0]?.id });
 
   return (
-    <article className={`group flex flex-col overflow-hidden rounded-[4px] border border-line bg-raise/70 ${off ? 'opacity-60' : ''}`}>
+    <article className={`lift group flex flex-col overflow-hidden rounded-[4px] border border-line bg-raise/70 transition-colors hover:border-gold/60 ${off ? 'opacity-60' : ''}`}>
       <Link href={`/menu/${item.slug}`} className="relative block aspect-[3/2] overflow-hidden" tabIndex={-1} aria-hidden>
         {item.image ? <Image src={item.image} alt="" fill priority={priority} sizes="(min-width:1024px) 384px, (min-width:640px) 50vw, 100vw" className={`object-cover transition-transform duration-500 group-hover:scale-[1.03] ${off ? 'grayscale' : ''}`} /> : null}
         {item.tags[0] ? <span className="absolute left-3 top-3"><TagBadge tag={item.tags[0]} /></span> : null}

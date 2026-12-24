@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { Handbag, Plus, Tag, Trash, X, LockSimple } from '@phosphor-icons/react';
+import { Handbag, Plus, Tag, Trash, X, LockSimple, CreditCard, ForkKnife } from '@/global/components/icons';
 import { useCart } from './CartProvider';
 import { Stepper } from '@/global/components/Stepper';
 import { rupees } from '@/global/lib/format';
@@ -59,7 +59,7 @@ export function CartDrawer({ branchName, signedIn }) {
               <span className="grid size-14 place-items-center rounded-full bg-paper"><Handbag className="size-6" /></span>
               <p className="font-display text-2xl">Nothing here yet</p>
               <p className="text-sm text-sub">Add a dish from the menu and it shows up here.</p>
-              <Link href="/menu" onClick={close} className="btn btn-maroon">See the menu</Link>
+              <Link href="/menu" onClick={close} className="btn btn-maroon"><ForkKnife className="size-4" />See the menu</Link>
             </div>
           ) : (
             <>
@@ -95,7 +95,7 @@ export function CartDrawer({ branchName, signedIn }) {
                     <span className="min-w-0 flex-1"><span className="block text-xs text-sub">Discount code</span>
                       <input value={code} onChange={(e) => setCode(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && apply()} className="w-full bg-transparent text-[1rem] font-medium uppercase outline-none" placeholder="ASH10" /></span>
                   </label>
-                  <button type="button" onClick={apply} className="btn btn-maroon h-[54px] px-7">Apply</button>
+                  <button type="button" onClick={apply} className="btn btn-maroon h-[54px] px-7"><Tag className="size-4" />Apply</button>
                 </div>
                 {codeMsg ? <p className="mt-1.5 text-xs text-live">{codeMsg}</p> : null}
               </div>
@@ -106,7 +106,7 @@ export function CartDrawer({ branchName, signedIn }) {
                 <p className="text-sm text-sub">Delivery and tax come next</p>
               </div>
               {signedIn ? (
-                <Link href="/checkout" onClick={close} className="btn btn-maroon h-[54px] w-full">Go to checkout</Link>
+                <Link href="/checkout" onClick={close} className="btn btn-maroon h-[54px] w-full"><CreditCard className="size-4" />Go to checkout</Link>
               ) : (
                 <div className="space-y-2">
                   <Link href="/sign-in?next=/checkout" onClick={close} className="btn btn-maroon h-[54px] w-full"><LockSimple className="size-4" />Sign in to order</Link>

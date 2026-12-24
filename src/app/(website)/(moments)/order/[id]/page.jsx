@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { CheckCircle, Globe, Money } from '@phosphor-icons/react/ssr';
+import { CheckCircle, Globe, Money, CreditCard } from '@/global/components/icons';
 import { getOrder } from '@/website/lib/data/orders';
 import { orderFromSlug, orderSlug, trackHref } from '@/website/lib/ids';
 import { MomentHero } from '@/website/components/ui/MomentHero';
@@ -34,7 +34,7 @@ export default async function OrderPlaced({ params, searchParams }) {
         <div className="receipt-rule my-4" />
         <ReceiptTotals t={order.totals} code={order.code} />
         <div className="mt-4"><PaymentBox payment={order.payment} total={order.totals.total} channel={order.channel} status={order.paymentStatus} /></div>
-        {needsPay ? <Link href={`/pay/${orderSlug(order.number)}?p=${sp.p}`} className="btn btn-maroon mt-5 w-full">Finish the payment</Link> : null}
+        {needsPay ? <Link href={`/pay/${orderSlug(order.number)}?p=${sp.p}`} className="btn btn-maroon mt-5 w-full"><CreditCard className="size-4" />Finish the payment</Link> : null}
         <Link href={trackHref(order)} className={`btn mt-3 w-full ${needsPay ? 'border border-ink text-ink' : 'btn-maroon'}`}>Track my order</Link>
       </Receipt>
     }>

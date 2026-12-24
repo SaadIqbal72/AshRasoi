@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowDown, ArrowUp, BookOpen, Camera, CaretRight, Fire, ForkKnife, Image as ImageIcon, Leaf, ListBullets, Plus, SquaresFour, Star, Trash, X } from '@phosphor-icons/react';
+import { ArrowDown, ArrowUp, BookOpen, Camera, CaretRight, Fire, ForkKnife, Image as ImageIcon, Leaf, ListBullets, Plus, SquaresFour, Star, Trash, X } from '@/global/components/icons';
 import { createClient } from '@/global/lib/supabase/client';
 import { Select } from '@/dashboard/components/Select';
 import { Dish, useAct, rs } from '@/dashboard/waiter-and-cashier/components/ui';
@@ -89,7 +89,7 @@ export function MenuBoard({ data }) {
                   <tbody className="divide-y divide-[#f0f0f2]">
                     {l.map((m) => (
                       <tr key={m.id} className="hover:bg-[#fafafa]">
-                        <td className="px-4 py-2.5"><button type="button" onClick={() => setOpen(m)} className="flex items-center gap-3 text-left font-semibold hover:underline"><Dish src={m.image} size={36} />{m.name}</button></td>
+                        <td className="px-4 py-2.5"><button type="button" onClick={() => setOpen(m)} className="flex items-center gap-3 text-left font-semibold"><Dish src={m.image} size={36} />{m.name}</button></td>
                         <td className="px-3 text-[#5f5f66]">{catName[m.categoryId]}</td>
                         <td className="px-3 text-right font-semibold">{rs(m.price)}</td>
                         {canEdit ? <td className={`px-3 text-right font-semibold ${costTone(share(m))}`}>{share(m) != null ? `${Math.round(share(m))}%` : <span className="font-normal text-[#8e8e95]">No recipe</span>}</td> : null}
@@ -129,7 +129,7 @@ function DishCard({ m, canEdit, busy, onOpen, onFlip }) {
       </button>
       <div className="flex flex-1 flex-col gap-2 p-3.5">
         <div className="flex items-start justify-between gap-2">
-          <button type="button" onClick={onOpen} className="min-w-0 text-left font-semibold leading-snug hover:underline">{m.name}</button>
+          <button type="button" onClick={onOpen} className="min-w-0 text-left font-semibold leading-snug">{m.name}</button>
           <span className="shrink-0 font-display text-lg leading-tight text-[var(--color-base)]">{rs(m.price)}</span>
         </div>
         <div className="mt-auto flex items-center gap-2 text-xs text-[#5f5f66]">
@@ -220,7 +220,7 @@ function DishForm({ dish, data, startCat, onClose }) {
                 <div className="flex justify-between"><dt className="text-[#5f5f66]">Leaves you</dt><dd className="font-semibold">{rs(price - cost)}</dd></div>
                 <div className="flex justify-between"><dt className="text-[#5f5f66]">Food cost</dt><dd className={`font-semibold ${costTone(price ? (cost / price) * 100 : null)}`}>{price ? `${Math.round((cost / price) * 100)}%` : '—'}</dd></div>
               </dl> : <p className="mt-1 text-[#5f5f66]">Add a recipe to see what it costs to make.</p>}
-              <Link href={`/dashboard/recipes?dish=${dish.id}`} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-[#b82118] hover:underline">{dish.recipe ? 'Open the recipe' : 'Add a recipe'}<CaretRight className="size-3.5" aria-hidden /></Link>
+              <Link href={`/dashboard/recipes?dish=${dish.id}`} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-[#b82118]">{dish.recipe ? 'Open the recipe' : 'Add a recipe'}<CaretRight className="size-3.5" aria-hidden /></Link>
             </div>
           ) : null}
         </div>
@@ -275,7 +275,7 @@ function DishForm({ dish, data, startCat, onClose }) {
                       </li>
                     ))}
                   </ul>
-                  {canEdit ? <button type="button" onClick={() => setGroup(i, { options: [...g.options, { key: Math.random().toString(36).slice(2), name: '', price: '0' }] })} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-[#b82118] hover:underline"><Plus className="size-3.5" aria-hidden />Add a choice</button> : null}
+                  {canEdit ? <button type="button" onClick={() => setGroup(i, { options: [...g.options, { key: Math.random().toString(36).slice(2), name: '', price: '0' }] })} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-[#b82118]"><Plus className="size-3.5" aria-hidden />Add a choice</button> : null}
                 </div>
               ))}
               {!groups.length ? <p className="rounded-[10px] bg-[#fafafa] px-4 py-3 text-sm text-[#8e8e95]">No choices. Guests order it as it is.</p> : null}
@@ -332,7 +332,7 @@ function CategoryManager({ categories, onClose }) {
               <input autoFocus aria-label={`New name for ${c.name}`} value={edit[c.id]} maxLength={40} onChange={(e) => setEdit((x) => ({ ...x, [c.id]: e.target.value }))}
                 onBlur={() => rename(c)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); rename(c); } if (e.key === 'Escape') { e.stopPropagation(); setEdit((x) => { const y = { ...x }; delete y[c.id]; return y; }); } }} className={`${field} h-10 flex-1`} />
             ) : (
-              <button type="button" onClick={() => setEdit((x) => ({ ...x, [c.id]: c.name }))} className="flex-1 truncate text-left font-medium hover:underline" title="Rename">{c.name}</button>
+              <button type="button" onClick={() => setEdit((x) => ({ ...x, [c.id]: c.name }))} className="flex-1 truncate text-left font-medium" title="Rename">{c.name}</button>
             )}
             <span className="text-xs text-[#8e8e95]">{c.count} {c.count === 1 ? 'dish' : 'dishes'}</span>
             <button type="button" disabled={busy === c.id || c.count > 0} onClick={() => remove(c)} title={c.count ? 'Move or remove its dishes first' : 'Remove'} aria-label={`Remove ${c.name}`} className="grid size-9 place-items-center rounded-full text-[#5f5f66] hover:bg-[#fdecea] hover:text-[#b82118] disabled:opacity-30 disabled:hover:bg-transparent"><Trash className="size-4" /></button>

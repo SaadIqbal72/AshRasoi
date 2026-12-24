@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { CheckCircle, MapPin, Moped, NavigationArrow, Phone, WarningCircle } from '@phosphor-icons/react';
+import { CheckCircle, MapPin, Moped, NavigationArrow, Phone, WarningCircle, Pause } from '@/global/components/icons';
 import { deliveredAction, takeOrderAction } from '@/website/actions/rider';
 import { rupees } from '@/global/lib/format';
 
@@ -48,7 +48,7 @@ function Trip({ o, onDone }) {
       <p className="text-xs text-blush">{info}</p>
       {err ? <p role="alert" className="flex gap-1.5 text-xs text-rose"><WarningCircle className="size-4 shrink-0" />{err}</p> : null}
       <div className="grid grid-cols-2 gap-2">
-        {on ? <button type="button" onClick={stop} className="btn btn-outline">Pause sharing</button>
+        {on ? <button type="button" onClick={stop} className="btn btn-outline"><Pause className="size-4" />Pause sharing</button>
           : <button type="button" onClick={begin} className="btn btn-gold"><Moped className="size-4" />Start the trip</button>}
         <a href={maps} target="_blank" rel="noreferrer" className="btn btn-outline"><NavigationArrow className="size-4" />Directions</a>
       </div>

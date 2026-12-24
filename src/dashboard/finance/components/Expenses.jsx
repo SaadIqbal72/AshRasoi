@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { Broom, Camera, CheckCircle, Clock, Flame, House, Megaphone, Moped, Package, Plus, Receipt as ReceiptIcon, Trash, Wrench, X } from '@phosphor-icons/react';
+import { Broom, Camera, CheckCircle, Clock, Flame, House, Megaphone, Moped, Package, Plus, Receipt as ReceiptIcon, Trash, Wrench, X } from '@/global/components/icons';
 import { createClient } from '@/global/lib/supabase/client';
 import { Modal, rs, useAct } from '@/dashboard/waiter-and-cashier/components/ui';
 import { Select } from '@/dashboard/components/Select';
@@ -43,7 +43,7 @@ export function ExpenseTable({ data, canEdit }) {
                 <td className="px-3 py-3">
                   <span className="flex items-center gap-3">
                     <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#fdecea] text-[#d92b20]"><I className="size-4" aria-hidden /></span>
-                    {canEdit ? <button type="button" onClick={(ev) => { ev.stopPropagation(); setOpen(e); }} className="text-left hover:underline">{e.title}</button> : e.title}
+                    {canEdit ? <button type="button" onClick={(ev) => { ev.stopPropagation(); setOpen(e); }} className="text-left">{e.title}</button> : e.title}
                     {e.repeats ? <span className="rounded-full bg-[#f0f0f2] px-2 py-0.5 text-[11px] text-[#5f5f66]">Every week</span> : null}
                   </span>
                 </td>

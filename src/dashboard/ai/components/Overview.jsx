@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
-import { CalendarCheck, ChatCircleDots, Confetti, Headset, Pause, Play, Star, BookOpen, TreeStructure } from '@phosphor-icons/react';
+import { CalendarCheck, ChatCircleDots, Confetti, Headset, Pause, Play, Star, BookOpen, TreeStructure } from '@/global/components/icons';
 import { switchAction } from '@/dashboard/ai/lib/actions';
 import { useAct } from '@/dashboard/waiter-and-cashier/components/ui';
 import { BellFace, BookingCard, CHANNEL, ChannelIcon, StatusChip, Switch, barGhost, barRed, card, time } from './bits';

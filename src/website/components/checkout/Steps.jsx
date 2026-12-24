@@ -1,4 +1,4 @@
-import { Check } from '@phosphor-icons/react/ssr';
+import { Check } from '@/global/components/icons';
 
 /** Your order → Checkout → Done. */
 export function Steps({ at }) {

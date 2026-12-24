@@ -1,4 +1,4 @@
-import { Check, Clock } from '@phosphor-icons/react';
+import { Check, Clock } from '@/global/components/icons';
 
 /** The label that floats above a table on the 3D map. Positioned by FloorMap3D. */
 export function TableTag({ table: t, selected, compact, onSelect }) {

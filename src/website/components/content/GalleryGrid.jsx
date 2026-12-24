@@ -1,11 +1,13 @@
 'use client';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
-import { CaretLeft, CaretRight, X } from '@phosphor-icons/react';
+import { CaretLeft, CaretRight, X } from '@/global/components/icons';
+import { PillTabs } from '@/website/components/ui/PillTabs';
 
 const TAGS = ['Everything', 'Food', 'Rooms', 'Events', 'Kitchen'];
 
-export function GalleryGrid({ photos }) {
+/** The gallery: heading on the left, pill tabs on the right, photos in three columns, and a full-screen viewer. */
+export function GalleryGrid({ photos, head }) {
   const [tag, setTag] = useState('Everything');
   const [open, setOpen] = useState(null);
   const list = tag === 'Everything' ? photos : photos.filter((p) => p.tag === tag);
@@ -26,8 +28,9 @@ export function GalleryGrid({ photos }) {
     const i = list.indexOf(p);
     return (
       <figure key={p.src + p.alt}>
-        <button type="button" onClick={() => setOpen(i)} className="group block w-full overflow-hidden rounded-[4px]" aria-label={`Open photo: ${p.alt}`}>
-          <Image src={p.src} alt={p.alt} width={400} height={Math.round(400 / p.ratio)} sizes="(min-width:1024px) 384px, (min-width:640px) 33vw, 100vw" className="w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" style={{ aspectRatio: p.ratio }} />
+        <button type="button" onClick={() => setOpen(i)} className="lift group relative block w-full overflow-hidden rounded-[4px]" aria-label={`Open photo: ${p.alt}`}>
+          <Image src={p.src} alt={p.alt} width={400} height={Math.round(400 / p.ratio)} sizes="(min-width:1024px) 384px, (min-width:640px) 33vw, 100vw" loading={i < 3 ? 'eager' : 'lazy'} className="w-full object-cover" style={{ aspectRatio: p.ratio }} />
+          <span aria-hidden className="absolute inset-0 grid place-items-center bg-night/40 opacity-0 transition-opacity duration-500 group-hover:opacity-100"><span className="rounded-full bg-gold px-4 py-2 text-xs font-bold uppercase tracking-[0.1em] text-ink">View</span></span>
         </button>
         <figcaption className="mt-2 text-xs text-blush">{p.alt}</figcaption>
       </figure>
@@ -36,10 +39,12 @@ export function GalleryGrid({ photos }) {
 
   return (
     <>
-      <div role="radiogroup" aria-label="Show" className="flex flex-wrap justify-center gap-2">
-        {TAGS.map((t) => <button key={t} type="button" role="radio" aria-checked={tag === t} onClick={() => setTag(t)} className="chip">{t}</button>)}
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        {head}
+        <PillTabs label="Show photos of" value={tag} onChange={(t) => { setTag(t); setOpen(null); }}
+          options={TAGS.map((t) => ({ value: t, label: t, count: t === 'Everything' ? photos.length : photos.filter((p) => p.tag === t).length }))} />
       </div>
-      <div className="mt-10 grid gap-5 sm:grid-cols-3 sm:items-start lg:gap-6">
+      <div key={tag} className="page-in mt-10 grid gap-5 sm:grid-cols-3 sm:items-start lg:gap-6">
         {cols.map((c, k) => <div key={k} className="space-y-5 lg:space-y-6">{c.map(card)}</div>)}
       </div>
       {open !== null && list[open] ? (

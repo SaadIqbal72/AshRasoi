@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
-import { CheckCircle, Star } from '@phosphor-icons/react';
+import { CheckCircle, Star } from '@/global/components/icons';
 import { TablePage } from '@/qr-ordering/components/TableShell';
 import { useTable } from '@/qr-ordering/components/TableProvider';
 

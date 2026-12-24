@@ -1,5 +1,5 @@
 'use client';
-import { Minus, Plus } from '@phosphor-icons/react';
+import { Minus, Plus } from '@/global/components/icons';
 
 /** Small gold − 1 + control. */
 export function Stepper({ value, onChange, label, min = 0, max = 20, tone = 'gold', size = 'md' }) {

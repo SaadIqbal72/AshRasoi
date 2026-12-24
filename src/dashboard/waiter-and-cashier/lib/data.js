@@ -1,4 +1,5 @@
 import 'server-only';
+import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { isSupabase } from '@/dashboard/lib/mode';
 import { getBranch, getOperator, getPlaces, getStaffUser } from '@/dashboard/lib/session';
@@ -9,7 +10,10 @@ export const img = (u) => (u ? String(u).replace(/^\/dishes\//, '/images/menu/')
 const fixOrder = (o) => ({ ...o, total: Number(o.total ?? 0), items: (o.items ?? []).map((i) => ({ ...i, image: img(i.image), unitPrice: Number(i.unitPrice), lineTotal: Number(i.lineTotal) })) });
 
 /** Who and where, for every waiter and cashier screen. Sends people to sign in or choose a branch. */
-export async function staffContext(next) {
+export async function staffContext(fallback) {
+  // the page that was really asked for (set by the proxy), so sign-in comes back to it and not to the layout's default
+  const asked = (await headers()).get('x-dash-path');
+  const next = asked && /^\/dashboard(\/(?!sign-in|setup|branch|pin|forgot|verify|create-account|new-password|password-changed)|$|\?)/.test(asked) ? asked : fallback;
   const user = await getStaffUser();
   if (!user) redirect(`/dashboard/sign-in?next=${encodeURIComponent(next ?? '/dashboard/live-tables')}`);
   const places = await getPlaces();

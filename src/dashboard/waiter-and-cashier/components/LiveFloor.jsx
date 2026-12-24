@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { Bell, CallBell, CheckCircle, ForkKnife, NotePencil, Plus, Receipt, X } from '@phosphor-icons/react';
+import { Bell, CallBell, CheckCircle, ForkKnife, NotePencil, Plus, Receipt, X } from '@/global/components/icons';
 import { FloorMap3D } from '@/global/components/floor/FloorMap3D';
 import { answerCallAction, freeTableAction } from '@/dashboard/waiter-and-cashier/lib/actions';
 import { BTN, OrderActions, OrderCard } from './OrderBits';

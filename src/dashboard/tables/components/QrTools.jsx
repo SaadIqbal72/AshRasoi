@@ -1,5 +1,5 @@
 'use client';
-import { Printer } from '@phosphor-icons/react';
+import { Printer } from '@/global/components/icons';
 import { barRed } from '@/dashboard/ai/components/bits';
 
 /** Prints the QR sheet: only the codes go on paper, one floor after another. */

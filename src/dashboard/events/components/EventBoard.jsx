@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { CalendarBlank, Envelope, Phone, Plus, Users } from '@phosphor-icons/react';
+import { CalendarBlank, Envelope, Phone, Plus, Users } from '@/global/components/icons';
 import { BTN } from '@/dashboard/waiter-and-cashier/components/OrderBits';
 import { rs, useAct, useLiveRefresh, useNow } from '@/dashboard/waiter-and-cashier/components/ui';
 import { fromNow, pkDay, pkTime } from '@/dashboard/lib/when';

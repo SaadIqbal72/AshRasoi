@@ -1,5 +1,5 @@
 'use client';
-import { ChatCircleDots, CheckCircle, Clock, Globe, Headset, PaperPlaneTilt, QrCode, Star, WhatsappLogo } from '@phosphor-icons/react';
+import { ChatCircleDots, CheckCircle, Clock, Globe, Headset, PaperPlaneTilt, QrCode, Star, WhatsappLogo } from '@/global/components/icons';
 
 /**
  * Bell's face. A simple drawing until the robot from Figma is exported:

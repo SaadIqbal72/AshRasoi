@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
-import { CheckCircle, CreditCard, Money, Receipt, Star } from '@phosphor-icons/react';
+import { CheckCircle, CreditCard, Money, Receipt, Star } from '@/global/components/icons';
 import { TablePage } from '@/qr-ordering/components/TableShell';
 import { useTable } from '@/qr-ordering/components/TableProvider';
 import { rupees } from '@/global/lib/format';
@@ -25,6 +25,7 @@ export default function TableBill() {
 
   return (
     <TablePage title="Bill">
+      <h1 className="sr-only">Your bill</h1>
       <div className="receipt mt-6 rounded-t-[4px] px-5 pb-7 pt-6">
         <div className="text-center"><p className="font-display text-[1.5rem]">{visit.restaurant}</p><p className="text-xs text-sub">{visit.branch}{visit.address ? `, ${visit.address}` : ''}</p></div>
         <div className="receipt-rule mt-4 flex justify-between pt-3 text-xs text-sub"><span>Table {visit.table}</span><span>Since {clock(visit.openedAt)}</span></div>

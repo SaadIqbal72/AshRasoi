@@ -3,7 +3,7 @@ import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Armchair, CalendarBlank, Eye, Minus, Plus, Stack, Wheelchair, Leaf, Couch } from '@phosphor-icons/react';
+import { Armchair, CalendarBlank, Eye, Minus, Plus, Stack, Wheelchair, Leaf, Couch } from '@/global/components/icons';
 import { FloorPicker } from '@/website/components/floor/FloorPicker';
 import { TIMES, FULL_TIMES, shortTime, tableFeatures } from '@/website/lib/booking';
 import { useLiveSnapshot } from '@/website/components/floor/useLiveSnapshot';
@@ -68,7 +68,7 @@ export function LiveTablesBoard({ live: first, initialTable, initialTime, dateTe
       <aside aria-label="Book this table" className="self-start overflow-hidden rounded-[4px] border border-line bg-deep/70 lg:sticky lg:top-28">
         {table ? (
           <>
-            <div className="relative h-40"><Image src="/images/pages/table-view.jpg" alt={`The view from table ${table.number}`} fill sizes="300px" className="object-cover" /></div>
+            <div className="relative h-40"><Image src="/images/pages/table-view.jpg" alt={`The view from table ${table.number}`} fill priority sizes="300px" className="object-cover" /></div>
             <div className="space-y-4 p-4">
               <div>
                 <div className="flex items-start justify-between"><h2 className="font-display text-[1.625rem] leading-none text-cream">Table {table.number}</h2>

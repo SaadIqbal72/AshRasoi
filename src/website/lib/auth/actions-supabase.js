@@ -60,6 +60,37 @@ export async function supabaseSaveProfile(name, phone) {
   return error ? 'We could not save your details. Please try again.' : null;
 }
 
+/** Uploads the guest's photo to the guest-avatars bucket and keeps its address on the profile. Returns { url } or { message }. */
+export async function supabaseSavePhoto(file) {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { message: 'Please sign in again.' };
+  const bucket = supabase.storage.from('guest-avatars');
+  const path = `${user.id}/photo-${Date.now()}.webp`;
+  const { error } = await bucket.upload(path, file, { contentType: file.type || 'image/webp', upsert: true });
+  if (error) return { message: 'We could not upload the photo. Please try again in a minute.' };
+  const url = bucket.getPublicUrl(path).data.publicUrl;
+  const { error: e2 } = await supabase.from('profiles').update({ avatar_url: url }).eq('id', user.id);
+  if (e2) return { message: 'The photo uploaded, but we could not save it to your profile.' };
+  // tidy up older photos
+  const { data: old } = await bucket.list(user.id);
+  const stale = (old ?? []).map((o) => `${user.id}/${o.name}`).filter((n) => n !== path);
+  if (stale.length) await bucket.remove(stale);
+  return { url };
+}
+
+export async function supabaseRemovePhoto() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return 'Please sign in again.';
+  const { error } = await supabase.from('profiles').update({ avatar_url: null }).eq('id', user.id);
+  if (error) return 'We could not remove the photo. Please try again.';
+  const bucket = supabase.storage.from('guest-avatars');
+  const { data: old } = await bucket.list(user.id);
+  if (old?.length) await bucket.remove(old.map((o) => `${user.id}/${o.name}`));
+  return null;
+}
+
 /** True when Google is switched on in Supabase (Authentication, Sign In / Providers). */
 async function googleIsOn() {
   try {

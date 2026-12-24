@@ -24,16 +24,25 @@
   --color-green: #3e9a66;
   --color-green-dark: #1e5e3c;
 
-  --font-display: 'Playfair Display', Georgia, serif;
+  --font-display: 'Manrope Variable', 'Inter Variable', system-ui, sans-serif;
   --font-sans: 'Inter Variable', system-ui, sans-serif;
 
   --radius-card: 4px;
+  --ease-out-soft: cubic-bezier(.16, 1, .3, 1);
   --container-site: 75rem; /* 1200px */
 }
 
 @layer base {
+  :root { --btn-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8' d='M4 12h16m0 0l-6-6m6 6l-6 6'/%3E%3C/svg%3E"); }
   html { background: var(--color-base); color: var(--color-cream); scroll-behavior: smooth; }
   body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  /* Headings use Manrope, text uses Inter. Manrope has no italic, so the gold second line of a heading stays upright. */
+  h1, h2, h3, h4, .font-display { font-family: var(--font-display); }
+  .font-display { font-weight: 700; letter-spacing: -0.025em; }
+  .font-display.italic, .font-display .italic, .font-display i, .font-display em { font-style: normal; }
+  /* numbers: no up and down arrows on any number field */
+  input[type='number'] { appearance: textfield; -moz-appearance: textfield; }
+  input[type='number']::-webkit-inner-spin-button, input[type='number']::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
   ::selection { background: var(--color-gold); color: var(--color-ink); }
   :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) {
@@ -60,14 +69,28 @@
   .bg-footer { background: linear-gradient(180deg, var(--color-base) 0%, var(--color-night) 75%); }
 
   .eyebrow { font-size: 0.875rem; color: var(--color-gold); }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; height: 3.25rem; padding-inline: 1.75rem; border-radius: 2px; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; transition: background-color .2s, color .2s, border-color .2s; }
+  /* Buttons: on hover a new colour sweeps in from the left and the icon moves.
+     A button without its own icon shows an arrow that slides in on hover. */
+  .btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; height: 3.25rem; padding-inline: 1.75rem; border-radius: 2px; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; transition: color .35s, border-color .35s, box-shadow .35s, transform .35s; }
+  .btn::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--btn-hover, transparent); transform: scaleX(0); transform-origin: right; transition: transform .5s cubic-bezier(.22,1,.36,1); }
+  .btn:not(:disabled):hover::before, .btn:not(:disabled):focus-visible::before { transform: scaleX(1); transform-origin: left; }
+  .btn:not(:disabled):hover { transform: translateY(-1px); }
+  .btn:not(:disabled):active { transform: translateY(0) scale(.98); }
+  .btn > svg { transition: transform .4s cubic-bezier(.22,1,.36,1); }
+  .btn:not(:disabled):hover > svg:first-child { transform: scale(1.15) rotate(-6deg); }
+  .btn:not(:disabled):hover > svg:last-child:not(:first-child) { transform: translateX(4px); }
+  .btn:not(:has(svg))::after { content: ''; width: 0; height: 1.1em; margin-left: -0.5rem; background: currentColor; opacity: 0;
+    -webkit-mask: var(--btn-arrow) center / contain no-repeat; mask: var(--btn-arrow) center / contain no-repeat;
+    transition: width .4s cubic-bezier(.22,1,.36,1), margin .4s cubic-bezier(.22,1,.36,1), opacity .3s; }
+  .btn:not(:has(svg)):not(:disabled):hover::after { width: 1.1em; margin-left: 0; opacity: 1; }
+  .btn:disabled { cursor: not-allowed; }
   .btn-sm { height: 2.5rem; padding-inline: 1.125rem; font-size: 0.75rem; }
-  .btn-gold { background: var(--color-gold); color: var(--color-ink); }
-  .btn-gold:hover { background: var(--color-gold-light); }
-  .btn-outline { border: 1px solid var(--color-mute); color: var(--color-cream); }
-  .btn-outline:hover { border-color: var(--color-gold); color: var(--color-gold-light); }
-  .link-caps { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-gold); }
-  .link-caps:hover { color: var(--color-gold-light); }
+  .btn-gold { background: var(--color-gold); color: var(--color-ink); --btn-hover: var(--color-cream); }
+  .btn-gold:not(:disabled):hover { box-shadow: 0 14px 34px -14px rgb(212 175 55 / .8); }
+  .btn-outline { border: 1px solid var(--color-mute); color: var(--color-cream); --btn-hover: var(--color-gold); }
+  .btn-outline:not(:disabled):hover { border-color: var(--color-gold); color: var(--color-ink); }
+  .link-caps { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-gold); transition: color .25s, gap .3s; }
+  .link-caps:hover { color: var(--color-gold-light); gap: 0.85rem; }
 }
 
 @keyframes fill { from { width: 0; } to { width: 100%; } }
@@ -86,32 +109,44 @@
   .chip[aria-pressed='true'], .chip[aria-checked='true'], .chip[aria-current='true'] { background: var(--color-gold); border-color: var(--color-gold); color: var(--color-ink); }
   .chip-paper { border-color: var(--color-edge); color: var(--color-ink); background: transparent; }
   .chip-paper[aria-checked='true'] { background: var(--color-gold); border-color: var(--color-gold); }
-  .btn-ink { background: var(--color-ink); color: var(--color-cream); }
-  .btn-ink:hover { background: var(--color-base); }
+  .btn-ink { background: var(--color-ink); color: var(--color-cream); --btn-hover: var(--color-gold); }
+  .btn-ink:not(:disabled):hover { color: var(--color-ink); }
   .scrollbar-none { scrollbar-width: none; }
   .scrollbar-none::-webkit-scrollbar { display: none; }
 }
 
-/* Monogram loader: the flame draws itself, then fills with gold from the bottom. */
-@keyframes flame-draw { 0% { stroke-dashoffset: 120; } 55%, 100% { stroke-dashoffset: 0; } }
-@keyframes flame-fill { 0%, 35% { transform: translateY(100%); } 85%, 100% { transform: translateY(0); } }
-@keyframes flame-glow { 0%, 100% { opacity: .35; transform: scale(.9); } 50% { opacity: .7; transform: scale(1.05); } }
+/* Loader: the ring turns, the flame flickers, embers rise and the name shimmers. */
+@keyframes loader-spin { to { transform: rotate(360deg); } }
+@keyframes loader-spin-back { to { transform: rotate(-360deg); } }
+@keyframes flame-flicker { 0%, 100% { transform: scale(1, 1) skewX(0); } 20% { transform: scale(.97, 1.06) skewX(-2.5deg); } 45% { transform: scale(1.02, .95) skewX(1.5deg); } 70% { transform: scale(.98, 1.04) skewX(-1deg); } }
+@keyframes flame-glow { 0%, 100% { opacity: .55; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes ember-rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-26px); opacity: 0; } }
+@keyframes word-shine { to { background-position: -200% 0; } }
+@keyframes bar-run { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
 @keyframes splash-out { to { opacity: 0; visibility: hidden; } }
 @layer components {
-  .loader-draw { stroke-dasharray: 120; animation: flame-draw 1.6s cubic-bezier(.22,1,.36,1) infinite alternate; }
-  .loader-fill { animation: flame-fill 1.6s cubic-bezier(.22,1,.36,1) infinite alternate; transform-box: fill-box; }
-  .loader-glow { animation: flame-glow 1.6s ease-in-out infinite; }
+  .loader-orbit { transform-origin: 60px 60px; animation: loader-spin 1.4s cubic-bezier(.55,.15,.45,.85) infinite; }
+  .loader-orbit-back { transform-origin: 60px 60px; animation: loader-spin-back 2.6s linear infinite; }
+  .loader-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flame-flicker 1.5s ease-in-out infinite; }
+  .loader-flame-core { animation-duration: 1.1s; animation-direction: reverse; }
+  .loader-glow { animation: flame-glow 1.8s ease-in-out infinite; }
+  .loader-ember { animation: ember-rise 2s ease-out infinite; opacity: 0; }
+  .loader-word { background: linear-gradient(90deg, var(--color-gold) 0%, var(--color-gold) 35%, #fff3c4 50%, var(--color-gold) 65%, var(--color-gold) 100%) 0 0 / 200% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent; animation: word-shine 2.4s linear infinite; padding-left: .42em; }
+  .loader-word-light { background-image: linear-gradient(90deg, var(--color-base) 0%, var(--color-base) 35%, var(--color-gold) 50%, var(--color-base) 65%, var(--color-base) 100%); }
+  .loader-bar::after { content: ''; position: absolute; inset: 0; width: 40%; border-radius: inherit; background: linear-gradient(90deg, transparent, var(--color-gold), transparent); animation: bar-run 1.3s ease-in-out infinite; }
   /* if scripts never run, the splash still goes away */
   .splash { animation: splash-out .4s ease 4s forwards; }
   @media (prefers-reduced-motion: reduce) {
-    .loader-draw, .loader-fill, .loader-glow { animation: none; stroke-dashoffset: 0; transform: none; }
+    .loader-orbit, .loader-orbit-back, .loader-flame, .loader-glow, .loader-word, .loader-bar::after { animation: none; }
+    .loader-ember { display: none; }
   }
 }
 html.splash-seen .splash { display: none; }
 @layer components {
   /* the maroon button from the receipts and the order sidebar */
-  .btn-maroon { background: var(--color-base); color: var(--color-cream); }
-  .btn-maroon:hover { background: var(--color-raise); }
+  .btn-maroon { background: var(--color-base); color: var(--color-cream); --btn-hover: var(--color-gold); }
+  .btn-maroon:not(:disabled):hover { color: var(--color-ink); }
   .text-base-ink { color: var(--color-base); }
 }
 @layer components {
@@ -167,8 +202,24 @@ html::-webkit-scrollbar-corner, .dash::-webkit-scrollbar-corner { background: va
   html, .dash { scrollbar-width: thin; scrollbar-color: var(--color-gold) var(--color-base); }
 }
 
-/* Website: sections and cards rise softly into view as you scroll (set up by ScrollReveal). */
-@keyframes reveal-up { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+/* Website: sections and cards rise into view as you scroll (set up by ScrollReveal).
+   Cards come up from below, lose their blur and settle; photos inside them zoom out slowly as they arrive.
+   Headings slide up from behind a line, and each new page fades in. */
+@keyframes reveal-up { from { opacity: 0; transform: translate3d(0, 64px, 0) scale(.96); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes reveal-title { from { opacity: 0; transform: translate3d(0, 40px, 0); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); } }
+@keyframes reveal-photo { from { transform: scale(1.22); } to { transform: none; } }
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
 .reveal { opacity: 0; }
-.reveal.is-in { animation: reveal-up .8s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms) both; }
-@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; } .reveal.is-in { animation: none; } }
+.reveal.is-in { animation: reveal-up 1.1s var(--ease-out-soft) var(--reveal-delay, 0ms) both; }
+.reveal.reveal-title.is-in { animation-name: reveal-title; animation-duration: 1s; }
+.reveal.is-in img { animation: reveal-photo 1.1s var(--ease-out-soft) var(--reveal-delay, 0ms) both; }
+.page-in { animation: page-in .6s ease-out both; }
+/* cards with a photo lift on hover and the photo grows a little */
+.lift { transition: transform .5s var(--ease-out-soft), box-shadow .5s var(--ease-out-soft); }
+.lift img { transition: transform .9s var(--ease-out-soft); }
+.lift:hover { transform: translateY(-6px); box-shadow: 0 28px 50px -24px rgb(0 0 0 / .7); }
+.lift:hover img { transform: scale(1.06); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; } .reveal.is-in, .reveal.is-in img, .page-in { animation: none; }
+  .lift:hover, .lift:hover img { transform: none; }
+}

@@ -1,6 +1,7 @@
 'use client';
 import { useMemo, useState } from 'react';
-import { MagnifyingGlass } from '@phosphor-icons/react';
+import { MagnifyingGlass } from '@/global/components/icons';
+import { PillTabs } from '@/website/components/ui/PillTabs';
 import { DishCard } from './DishCard';
 import { CartBar } from '@/website/components/cart/CartBar';
 import { useCart } from '@/website/components/cart/CartProvider';
@@ -36,15 +37,9 @@ export function MenuBrowser({ categories, items }) {
         </div>
       </div>
 
-      <nav aria-label="Menu sections" className="scrollbar-none -mx-5 mt-10 overflow-x-auto border-b border-line px-5 lg:mx-0 lg:px-0">
-        <ul className="flex gap-8">
-          {categories.map((x) => (
-            <li key={x.id}>
-              <button type="button" aria-current={!q && cat === x.id ? 'true' : undefined} onClick={() => { setCat(x.id); setQ(''); }}
-                className={`-mb-px whitespace-nowrap border-b-2 pb-3 text-sm ${!q && cat === x.id ? 'border-gold text-gold' : 'border-transparent text-blush hover:text-cream'}`}>{x.label}</button>
-            </li>
-          ))}
-        </ul>
+      <nav aria-label="Menu sections" className="mt-10">
+        <PillTabs label="Menu sections" value={q ? null : cat} onChange={(v) => { setCat(v); setQ(''); }}
+          options={categories.map((x) => ({ value: x.id, label: x.label, count: items.filter((m) => m.categoryIds.includes(x.id)).length }))} />
       </nav>
 
       {q ? <p className="mt-6 text-sm text-blush">{list.length} {list.length === 1 ? 'dish' : 'dishes'} for “{q}”</p> : null}

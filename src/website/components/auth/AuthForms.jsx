@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useActionState, useState } from 'react';
-import { Check, Envelope, Eye, EyeSlash, LockSimple, User } from '@phosphor-icons/react';
+import { Check, Envelope, Eye, EyeSlash, LockSimple, User } from '@/global/components/icons';
 import { PhoneField } from '@/website/components/ui/PhoneField';
 import { Field } from '@/website/components/ui/Field';
 import { googleAction, newPasswordAction, resetPasswordAction, signInAction, signUpAction } from '@/website/actions/auth';
@@ -34,7 +34,7 @@ export function SignInForm({ next, notice }) {
       <h1 className="font-display text-[1.75rem] leading-tight">Good to see you</h1>
       <p className="text-xs text-sub">Your orders, bookings and addresses are waiting.</p>
       <div className="mt-5 space-y-3">
-        <Field id="email" name="email" type="email" tone="paper" label="Email" icon={<Envelope className="size-5" />} autoComplete="email" placeholder="you@example.com" error={err.email} />
+        <Field id="email" name="email" type="email" tone="paper" label="Email" icon={<Envelope className="size-5" />} autoComplete="email" placeholder="you@example.com" defaultValue={state.values?.email} error={err.email} />
         <Password error={err.password} autoComplete="current-password" />
       </div>
       <div className="mt-3 flex items-center justify-between text-xs">
@@ -43,12 +43,12 @@ export function SignInForm({ next, notice }) {
           <span aria-hidden className={`grid size-4 place-items-center rounded-[2px] border peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-gold ${remember ? 'border-ink bg-ink text-cream' : 'border-sub'}`}>{remember ? <Check weight="bold" className="size-3" /> : null}</span>
           Keep me signed in
         </label>
-        <Link href="/forgot-password" className="font-semibold hover:underline">Forgot password?</Link>
+        <Link href="/forgot-password" className="font-semibold">Forgot password?</Link>
       </div>
       {state.message || notice ? <p role="alert" className="mt-3 text-sm text-live">{state.message ?? notice}</p> : null}
       <button disabled={pending} className="btn btn-ink mt-5 w-full">{pending ? 'Signing in…' : 'Sign in'}</button>
       <GoogleButton next={next} />
-      <p className="mt-5 text-center text-xs text-sub">New here? <Link href={next && next !== '/account' ? `/sign-up?next=${encodeURIComponent(next)}` : '/sign-up'} className="font-semibold text-ink hover:underline">Create an account</Link></p>
+      <p className="mt-5 text-center text-xs text-sub">New here? <Link href={next && next !== '/account' ? `/sign-up?next=${encodeURIComponent(next)}` : '/sign-up'} className="font-semibold text-ink">Create an account</Link></p>
     </form>
   );
 }
@@ -62,15 +62,15 @@ export function SignUpForm({ next }) {
       <h1 className="font-display text-[1.75rem] leading-tight">Pull up a chair</h1>
       <p className="text-xs text-sub">Save your address and your favourite table.</p>
       <div className="mt-5 space-y-3">
-        <Field id="name" name="name" tone="paper" label="Name" icon={<User className="size-5" />} autoComplete="name" placeholder="Your full name" error={err.name} />
+        <Field id="name" name="name" tone="paper" label="Name" icon={<User className="size-5" />} autoComplete="name" placeholder="Your full name" defaultValue={state.values?.name} error={err.name} />
         <PhoneField id="phone" name="phone" tone="paper" error={err.phone} />
-        <Field id="email" name="email" type="email" tone="paper" label="Email" icon={<Envelope className="size-5" />} autoComplete="email" placeholder="you@example.com" error={err.email} />
+        <Field id="email" name="email" type="email" tone="paper" label="Email" icon={<Envelope className="size-5" />} autoComplete="email" placeholder="you@example.com" defaultValue={state.values?.email} error={err.email} />
         <Password error={err.password} autoComplete="new-password" />
       </div>
       {state.message ? <p role="alert" className="mt-3 text-sm text-live">{state.message}</p> : null}
       <button disabled={pending} className="btn btn-ink mt-5 w-full">{pending ? 'Creating…' : 'Create account'}</button>
       <GoogleButton next={next} />
-      <p className="mt-5 text-center text-xs text-sub">Already have an account? <Link href={next ? `/sign-in?next=${encodeURIComponent(next)}` : '/sign-in'} className="font-semibold text-ink hover:underline">Sign in</Link></p>
+      <p className="mt-5 text-center text-xs text-sub">Already have an account? <Link href={next ? `/sign-in?next=${encodeURIComponent(next)}` : '/sign-in'} className="font-semibold text-ink">Sign in</Link></p>
     </form>
   );
 }
@@ -81,10 +81,10 @@ export function ResetForm() {
     <form action={action} noValidate>
       <h1 className="font-display text-[1.75rem] leading-tight">Set a new password</h1>
       <p className="text-xs text-sub">Add your email and we send you a link.</p>
-      <div className="mt-5"><Field id="email" name="email" type="email" tone="paper" label="Email" icon={<Envelope className="size-5" />} autoComplete="email" placeholder="you@example.com" error={state.errors?.email} /></div>
+      <div className="mt-5"><Field id="email" name="email" type="email" tone="paper" label="Email" icon={<Envelope className="size-5" />} autoComplete="email" placeholder="you@example.com" defaultValue={state.values?.email} error={state.errors?.email} /></div>
       {state.message ? <p role="status" className="mt-3 text-sm text-green-dark">{state.message}</p> : null}
       <button disabled={pending} className="btn btn-ink mt-5 w-full">{pending ? 'Sending…' : 'Send the link'}</button>
-      <p className="mt-5 text-center text-xs text-sub"><Link href="/sign-in" className="font-semibold text-ink hover:underline">Back to sign in</Link></p>
+      <p className="mt-5 text-center text-xs text-sub"><Link href="/sign-in" className="font-semibold text-ink">Back to sign in</Link></p>
     </form>
   );
 }

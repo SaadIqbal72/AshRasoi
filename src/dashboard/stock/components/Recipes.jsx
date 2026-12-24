@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { CheckCircle, ListChecks, Package, Plus, Trash, Warning } from '@phosphor-icons/react';
+import { CheckCircle, ListChecks, Package, Plus, Trash, Warning } from '@/global/components/icons';
 import { Select } from '@/dashboard/components/Select';
 import { Dish, rs, useAct } from '@/dashboard/waiter-and-cashier/components/ui';
 import { saveRecipeAction } from '@/dashboard/stock/lib/actions';

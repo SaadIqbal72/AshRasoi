@@ -1,4 +1,4 @@
-import { CallBell } from '@phosphor-icons/react/dist/ssr';
+import { CallBell } from '@/global/components/icons';
 
 /** RestoraOS logo: the call bell on a red tile. */
 export function Brand({ size = 32, light = true }) {

@@ -4,7 +4,7 @@ import { useLiveSnapshot } from './useLiveSnapshot';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { Armchair, ArrowRight, Clock, Users } from '@phosphor-icons/react';
+import { Armchair, ArrowRight, Clock, Users } from '@/global/components/icons';
 import { FloorPicker } from './FloorPicker';
 
 // three.js only runs in the browser

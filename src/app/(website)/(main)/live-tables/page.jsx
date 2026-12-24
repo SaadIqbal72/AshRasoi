@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Clock } from '@phosphor-icons/react/ssr';
+import { Clock } from '@/global/components/icons';
 import { getLiveSnapshot, getChrome } from '@/website/lib/data';
 import { LiveTablesBoard } from '@/website/components/booking/LiveTablesBoard';
 import { LiveDot } from '@/website/components/ui/LiveDot';

@@ -1,4 +1,4 @@
-import { FileText, Receipt, ShoppingCart, Warning } from '@phosphor-icons/react/dist/ssr';
+import { FileText, Receipt, ShoppingCart, Warning } from '@/global/components/icons';
 import { Kpi } from '@/dashboard/waiter-and-cashier/components/Kpi';
 import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
 import { rs } from '@/dashboard/waiter-and-cashier/lib/format';

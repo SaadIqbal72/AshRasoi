@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useActionState, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Briefcase, Cake, Clock, Coffee, EnvelopeSimple, ForkKnife, Hamburger, Hash, LockKey, LockSimple, PaperPlaneTilt, Phone, Storefront } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowRight, Briefcase, Cake, Clock, Coffee, EnvelopeSimple, ForkKnife, Hamburger, Hash, LockKey, LockSimple, PaperPlaneTilt, Phone, Storefront } from '@/global/components/icons';
 import { forgotAction, newPasswordAction, resendCodeAction, resendResetAction, setupAction, signInAction, signUpAction, verifyCodeAction } from '@/dashboard/auth/lib/actions';
 import { formatPhone, passwordStrength } from '@/dashboard/lib/validate';
 import { Button, Checkbox, Field, Note, SelectField, Steps } from '@/dashboard/components/Field';
@@ -12,7 +12,7 @@ import { ReceiptFoot, ReceiptHead, ReceiptTitle } from './Receipt';
 export function Now() {
   const [t, setT] = useState('');
   useEffect(() => {
-    const tick = () => setT(new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }));
+    const tick = () => setT(new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Karachi' }));
     tick();
     const i = setInterval(tick, 20_000);
     return () => clearInterval(i);
@@ -20,7 +20,7 @@ export function Now() {
   return <span suppressHydrationWarning>{t}</span>;
 }
 
-const linkRed = 'font-semibold text-dash-red-dark hover:underline';
+const linkRed = 'font-semibold text-dash-red-dark';
 
 // ---------- Sign in (and the wrong password state)
 export function SignInForm({ place, next, sample, linkError, till }) {

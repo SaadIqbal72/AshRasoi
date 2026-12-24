@@ -1,10 +1,9 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { cleanPhone } from '@/website/lib/validate';
-import { Check, MapPin, Moped, Phone } from '@phosphor-icons/react/ssr';
+import { Check, MapPin, Moped, Phone } from '@/global/components/icons';
 import { getOrder } from '@/website/lib/data/orders';
 import { orderFromSlug, orderSlug } from '@/website/lib/ids';
-import { RouteMap } from '@/website/components/order/RouteMap';
 import { LiveRiderMap } from '@/website/components/order/LiveRiderMap';
 import { getRiderView } from '@/website/lib/data/tracking';
 import { Receipt, ReceiptLines, ReceiptTotals, PaymentBox } from '@/website/components/ui/Receipt';
@@ -33,7 +32,7 @@ export default async function TrackOrder({ params, searchParams }) {
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_440px] lg:gap-6">
           <div>
-            {order.service === 'delivery' ? (riderView?.kitchen ? <LiveRiderMap order={orderSlug(order.number)} pin={pin} initial={riderView} /> : <RouteMap stage={order.stage} />) : <div className="grid aspect-[4/3] place-items-center rounded-[4px] border border-line text-blush">{order.service === 'pickup' ? 'Pick it up at the counter' : 'We bring it to your table'}</div>}
+            {order.service === 'delivery' ? <LiveRiderMap order={orderSlug(order.number)} pin={pin} initial={riderView ?? { status: order.stage }} /> : <div className="grid aspect-[4/3] place-items-center rounded-[4px] border border-line text-blush">{order.service === 'pickup' ? 'Pick it up at the counter' : 'We bring it to your table'}</div>}
             {order.address ? <p className="mt-4 flex items-center gap-2 text-sm text-blush"><MapPin className="size-4 text-gold" />{order.address}.{order.riderNote ? ` ${order.riderNote}.` : ''}</p> : null}
           </div>
           <div className="space-y-5">
@@ -57,7 +56,7 @@ export default async function TrackOrder({ params, searchParams }) {
                 <a href={`tel:${order.rider.phone.replace(/\s/g, '')}`} aria-label={`Call ${order.rider.name}`} className="grid size-10 place-items-center rounded-[2px] bg-gold text-ink"><Phone className="size-5" /></a>
               </div>
             ) : null}
-            <Link href="/contact" className="btn btn-outline w-full">Contact the restaurant</Link>
+            <Link href="/contact" className="btn btn-outline w-full"><Phone className="size-4" />Contact the restaurant</Link>
             <Receipt>
               <div className="flex items-baseline justify-between"><h2 className="font-display text-xl">Order {order.number}</h2><span className="text-xs font-semibold text-sub">{order.payment === 'cod' ? 'COD' : order.payment === 'pay_at_table' ? 'At table' : order.paymentStatus === 'paid' ? 'Paid online' : 'Not paid yet'}</span></div>
               <div className="receipt-rule my-4" />

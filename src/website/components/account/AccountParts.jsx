@@ -1,6 +1,6 @@
 'use client';
 import { useActionState, useState } from 'react';
-import { Briefcase, Envelope, House, Plus, User } from '@phosphor-icons/react';
+import { Briefcase, Envelope, House, Plus, User, FloppyDisk } from '@/global/components/icons';
 import { PhoneField } from '@/website/components/ui/PhoneField';
 import { Field } from '@/website/components/ui/Field';
 import { RadioCard } from '@/website/components/ui/Chips';
@@ -25,7 +25,7 @@ export function Addresses({ initial }) {
       {adding ? (
         <div className="mt-3 flex gap-2">
           <Field id="new-address" label="New address" icon={<House className="size-5" />} value={line} onChange={(e) => setLine(e.target.value)} placeholder="House, street, area" className="flex-1" />
-          <button type="button" onClick={save} className="btn btn-gold h-auto">Save</button>
+          <button type="button" onClick={save} className="btn btn-gold h-auto"><FloppyDisk className="size-4" />Save</button>
         </div>
       ) : null}
       {msg ? <p className="mt-2 text-xs text-rose">{msg}</p> : null}

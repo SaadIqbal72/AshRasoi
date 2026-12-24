@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
-import { ArrowSquareOut, CalendarBlank, ChatCircleText, ChatsCircle, Download, HandPalm, PaperPlaneTilt, Robot, Star } from '@phosphor-icons/react';
+import { ArrowSquareOut, CalendarBlank, ChatCircleText, ChatsCircle, Download, HandPalm, PaperPlaneTilt, Robot, Star } from '@/global/components/icons';
 import { replyAction, takeOverAction } from '@/dashboard/ai/lib/actions';
 import { FILTERS } from '@/dashboard/ai/lib/options';
 import { useAct, useLiveRefresh } from '@/dashboard/waiter-and-cashier/components/ui';

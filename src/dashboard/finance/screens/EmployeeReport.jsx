@@ -1,5 +1,5 @@
-import { Clock, Fingerprint, Timer, Wallet } from '@phosphor-icons/react/dist/ssr';
-import { Star } from '@phosphor-icons/react/dist/ssr';
+import { Clock, Fingerprint, Timer, Wallet } from '@/global/components/icons';
+import { Star } from '@/global/components/icons';
 import { Kpi } from '@/dashboard/waiter-and-cashier/components/Kpi';
 import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
 import { roleName } from '@/dashboard/lib/roles';

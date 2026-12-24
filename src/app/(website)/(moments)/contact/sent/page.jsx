@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { CheckCircle } from '@phosphor-icons/react/ssr';
+import { CheckCircle, ForkKnife } from '@/global/components/icons';
 import { MomentHero } from '@/website/components/ui/MomentHero';
 import { Receipt } from '@/website/components/ui/Receipt';
 import { ReceiptHead } from '@/website/components/ui/ReceiptHead';
@@ -28,8 +28,8 @@ export default async function Sent({ searchParams }) {
           {phone ? <p className="text-sm text-sub">We will call {phone}</p> : null}
         </div>
         <div className="receipt-rule my-5" />
-        <Link href="/menu" className="btn btn-ink w-full">See the menu</Link>
-        <Link href="/" className="mt-3 block py-2 text-center text-xs font-semibold uppercase tracking-[0.08em] hover:underline">Back to home</Link>
+        <Link href="/menu" className="btn btn-ink w-full"><ForkKnife className="size-4" />See the menu</Link>
+        <Link href="/" className="mt-3 block py-2 text-center text-xs font-semibold uppercase tracking-[0.08em]">Back to home</Link>
       </Receipt>
     }>
       <h1 className="font-display text-[2.75rem] leading-[1.05] text-cream lg:text-[4rem]">{t.title}<span className="block italic text-gold-light">{t.italic}</span></h1>

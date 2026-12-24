@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowSquareOut, Info, Stack, Armchair, Users, WifiHigh } from '@phosphor-icons/react/dist/ssr';
+import { ArrowSquareOut, Info, Stack, Armchair, Users, WifiHigh } from '@/global/components/icons';
 import { Kpi } from '@/dashboard/waiter-and-cashier/components/Kpi';
 import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
 import { barGhost } from '@/dashboard/ai/components/bits';
@@ -67,7 +67,7 @@ export async function TablesQrScreen({ ctx, sp }) {
                       <p className="mt-1 font-display text-2xl text-[#24060a]">Table {t.number}</p>
                       <div role="img" aria-label={`QR code for table ${t.number}`} className="mt-3 w-full max-w-[150px] [&_svg]:h-auto [&_svg]:w-full" dangerouslySetInnerHTML={{ __html: t.svg }} />
                       <p className="mt-3 text-xs text-[#5f5f66]">{t.seats} seats · {t.area}{t.active ? '' : ' · off'}</p>
-                      <a href={`/t/${t.token}`} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#b82118] hover:underline print:hidden">Open<ArrowSquareOut className="size-3.5" aria-hidden /></a>
+                      <a href={`/t/${t.token}`} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#b82118] print:hidden">Open<ArrowSquareOut className="size-3.5" aria-hidden /></a>
                     </li>
                   ))}
                 </ul>

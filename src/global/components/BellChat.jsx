@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, BellSimple, DotsThree, Microphone, PaperPlaneRight, WhatsappLogo } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowCounterClockwise, ArrowRight, BellSimple, Microphone, PaperPlaneRight, WhatsappLogo } from '@/global/components/icons';
 
 export function BellIcon({ size = 44 }) {
   return <span className="grid shrink-0 place-items-center rounded-full bg-gold text-ink" style={{ width: size, height: size }} aria-hidden><BellSimple weight="fill" style={{ width: size * 0.5, height: size * 0.5 }} /></span>;
@@ -69,8 +69,12 @@ export function BellChat({ phone, signedIn, firstName }) {
         <Link href="/" aria-label="Back to home" className="grid size-11 place-items-center lg:hidden"><ArrowLeft className="size-5" /></Link>
         <BellIcon />
         <div className="flex-1"><p className="font-semibold text-cream">Bell</p><p className="flex items-center gap-1.5 text-xs text-blush"><span className="size-2 rounded-full bg-green" />Online, replies in seconds</p></div>
-        <a href="https://wa.me/923005550164" target="_blank" rel="noreferrer" aria-label="Continue on WhatsApp" className="grid size-11 place-items-center rounded-full border border-line hover:border-gold"><WhatsappLogo className="size-5" /></a>
-        <button type="button" onClick={() => setMsgs(start)} aria-label="Start again" className="hidden size-11 place-items-center rounded-full border border-line hover:border-gold lg:grid"><DotsThree className="size-5" /></button>
+        <a href="https://wa.me/923005550164" target="_blank" rel="noreferrer" aria-label="Continue on WhatsApp" title="Continue on WhatsApp" className="grid size-11 place-items-center rounded-full border border-line transition-colors hover:border-[#25d366] hover:bg-[#25d366] hover:text-white"><WhatsappLogo className="size-5" /></a>
+        <button type="button" onClick={() => { setMsgs(start); setText(''); session.current = typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : String(Date.now()); }}
+          disabled={busy || msgs.length <= start.length} title="Clear this chat and start a new one" aria-label="Start a new chat"
+          className="group inline-flex h-11 items-center gap-2 rounded-full border border-line px-3 text-xs font-semibold uppercase tracking-[0.08em] text-cream transition-colors hover:border-gold hover:bg-gold hover:text-ink disabled:pointer-events-none disabled:opacity-40 lg:px-4">
+          <ArrowCounterClockwise className="size-5 transition-transform duration-500 group-hover:-rotate-180" /><span className="hidden sm:inline">New chat</span>
+        </button>
       </div>
       <div ref={list} role="log" aria-live="polite" aria-label="Chat with Bell" className="flex-1 space-y-4 overflow-y-auto border-t border-line px-4 py-5 lg:px-7">
         <p className="text-center text-xs text-mute">Today</p>
@@ -92,7 +96,7 @@ export function BellChat({ phone, signedIn, firstName }) {
           <input value={text} onChange={(e) => setText(e.target.value)} maxLength={600} placeholder="Type a message to Bell" className="w-full bg-transparent text-sm text-cream outline-none placeholder:text-mute" />
           <Microphone className="size-5 text-gold" aria-hidden />
         </label>
-        <button disabled={busy || !text.trim()} aria-label="Send" className="grid size-12 shrink-0 place-items-center rounded-full bg-gold text-ink disabled:opacity-50"><PaperPlaneRight weight="fill" className="size-5" /></button>
+        <button disabled={busy || !text.trim()} aria-label="Send" className="grid size-12 shrink-0 place-items-center rounded-full bg-gold text-ink transition-all duration-300 hover:scale-105 hover:bg-cream disabled:opacity-50 disabled:hover:scale-100"><PaperPlaneRight weight="fill" className="size-5" /></button>
       </form>
     </div>
   );

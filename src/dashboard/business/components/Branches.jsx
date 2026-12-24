@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowsLeftRight, Armchair, Camera, Clock, Crosshair, MapPin, PencilSimple, Phone, Plus, Receipt, Storefront, UsersThree } from '@phosphor-icons/react';
+import { ArrowsLeftRight, Armchair, Camera, Clock, Crosshair, MapPin, PencilSimple, Phone, Plus, Receipt, Storefront, UsersThree } from '@/global/components/icons';
 import { createClient } from '@/global/lib/supabase/client';
 import { rs, useAct } from '@/dashboard/waiter-and-cashier/components/ui';
 import { Switch, barRed } from '@/dashboard/ai/components/bits';
@@ -42,9 +42,9 @@ export function BranchBoard({ data }) {
               <div className="flex flex-1 flex-col p-5">
                 <h2 className="font-display text-2xl leading-tight text-[var(--color-base)]">{b.name}</h2>
                 <ul className="mt-2 space-y-1 text-sm text-[#3a3a3e]">
-                  {b.address ? <li className="flex gap-2"><MapPin className="mt-0.5 size-4 shrink-0 text-[#8e8e95]" aria-hidden />{b.lat != null ? <a href={`https://www.google.com/maps?q=${b.lat},${b.lng}`} target="_blank" rel="noopener noreferrer" className="hover:underline">{b.address}</a> : b.address}</li> : null}
+                  {b.address ? <li className="flex gap-2"><MapPin className="mt-0.5 size-4 shrink-0 text-[#8e8e95]" aria-hidden />{b.lat != null ? <a href={`https://www.google.com/maps?q=${b.lat},${b.lng}`} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-gold">{b.address}</a> : b.address}</li> : null}
                   {b.hours ? <li className="flex gap-2"><Clock className="mt-0.5 size-4 shrink-0 text-[#8e8e95]" aria-hidden />{b.hours}</li> : null}
-                  {b.phone ? <li className="flex gap-2"><Phone className="mt-0.5 size-4 shrink-0 text-[#8e8e95]" aria-hidden /><a href={`tel:${b.phone}`} className="hover:underline">{b.phone}</a></li> : null}
+                  {b.phone ? <li className="flex gap-2"><Phone className="mt-0.5 size-4 shrink-0 text-[#8e8e95]" aria-hidden /><a href={`tel:${b.phone}`} className="transition-colors hover:text-gold">{b.phone}</a></li> : null}
                 </ul>
 
                 <dl className="mt-4 grid grid-cols-2 gap-2">

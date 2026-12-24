@@ -1,5 +1,5 @@
 'use client';
-import { Check, CookingPot, NoteBlank, Plus } from '@phosphor-icons/react';
+import { Check, CookingPot, NoteBlank, Plus } from '@/global/components/icons';
 import { setStatusAction } from '@/dashboard/waiter-and-cashier/lib/actions';
 import { BTN } from '@/dashboard/waiter-and-cashier/components/OrderBits';
 import { SERVICE, at, timing } from '@/dashboard/waiter-and-cashier/components/ui';
@@ -40,7 +40,7 @@ export function Ticket({ o, now, ticked = [], onTick, act, busy, fresh }) {
   const left = out ? gone : o.status === 'new' ? 'Not accepted yet' : o.status === 'ready' ? 'Waiting to go' : late ? `${-t.left} min over` : t.left <= 1 ? 'Any minute' : `${t.left} min left`;
 
   return (
-    <article aria-label={`${name}, ${left}`} className={`overflow-hidden rounded-[12px] bg-white ${out ? 'opacity-80 ring-1 ring-[#e6e6e9]' : late ? 'ring-2 ring-[#d92b20]' : fresh ? 'ring-2 ring-gold shadow-[0_0_0_4px_rgb(212_175_55/.25)]' : 'ring-1 ring-[#e6e6e9]'}`}>
+    <article suppressHydrationWarning aria-label={`${name}, ${left}`} className={`overflow-hidden rounded-[12px] bg-white ${out ? 'opacity-80 ring-1 ring-[#e6e6e9]' : late ? 'ring-2 ring-[#d92b20]' : fresh ? 'ring-2 ring-gold shadow-[0_0_0_4px_rgb(212_175_55/.25)]' : 'ring-1 ring-[#e6e6e9]'}`}>
       <header className={`flex items-center gap-3 px-4 py-3 ${headTone(o, late)}`}>
         <span className="font-display text-[1.75rem] leading-none">{o.table ? `T${o.table}` : `#${o.no}`}</span>
         <span className="min-w-0 flex-1 text-xs leading-snug">
@@ -52,7 +52,7 @@ export function Ticket({ o, now, ticked = [], onTick, act, busy, fresh }) {
           <span className="text-[11px] font-medium opacity-85">{left}</span>
         </span>
       </header>
-      {canTick ? <div aria-hidden className="h-1 bg-[#f0f0f2]"><span className={`block h-full ${late ? 'bg-[#d92b20]' : soon ? 'bg-[#f0803c]' : 'bg-gold'}`} style={{ width: `${t.progress * 100}%` }} /></div> : null}
+      {canTick ? <div aria-hidden className="h-1 bg-[#f0f0f2]"><span className={`block h-full ${late ? 'bg-[#d92b20]' : soon ? 'bg-[#f0803c]' : 'bg-gold'}`} suppressHydrationWarning style={{ width: `${t.progress * 100}%` }} /></div> : null}
 
       <ul className="divide-y divide-dashed divide-[#e6e6e9] px-4">
         {o.items.map((i) => {

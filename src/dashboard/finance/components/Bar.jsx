@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { CalendarBlank, CaretDown, Download } from '@phosphor-icons/react';
+import { CalendarBlank, CaretDown, Download } from '@/global/components/icons';
 import { barGhost } from '@/dashboard/ai/components/bits';
 
 /** The period button in the top bar: a short list of links. options: [[href, label, current]] */

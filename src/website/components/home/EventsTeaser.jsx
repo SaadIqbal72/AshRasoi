@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight } from '@phosphor-icons/react/ssr';
+import { ArrowRight, Confetti } from '@/global/components/icons';
 import { SectionHeading } from '@/website/components/ui/SectionHeading';
 
 export function EventsTeaser({ events }) {
@@ -26,7 +26,7 @@ export function EventsTeaser({ events }) {
             </li>
           ))}
         </ul>
-        <Link href="/events" className="btn btn-outline mt-7 w-full lg:hidden">Plan an event</Link>
+        <Link href="/events" className="btn btn-outline mt-7 w-full lg:hidden"><Confetti className="size-4" />Plan an event</Link>
       </div>
     </section>
   );

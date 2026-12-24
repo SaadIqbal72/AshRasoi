@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { ArrowsDownUp, CheckCircle, SquaresFour } from '@phosphor-icons/react';
+import { ArrowsDownUp, CheckCircle, SquaresFour } from '@/global/components/icons';
 import { OrderCard } from './OrderBits';
 import { PaymentDone, PaymentModal } from './Payment';
 import { Dish, Modal, statusOf, useAct, useLiveRefresh, useNow } from './ui';

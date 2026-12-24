@@ -1,7 +1,7 @@
 'use client';
 import { Children, isValidElement, useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { CaretDown, Check } from '@phosphor-icons/react';
+import { CaretDown, Check } from '@/global/components/icons';
 
 const text = (n) => Children.toArray(n).map((c) => (typeof c === 'string' || typeof c === 'number' ? String(c) : isValidElement(c) ? text(c.props.children) : '')).join('');
 
@@ -94,7 +94,7 @@ export function Select({ children, value, defaultValue, onChange, name, id, requ
             const on = o.value === v, active = i === hi;
             return (
               <li key={o.value} data-i={i} role="option" aria-selected={on} aria-disabled={o.disabled || undefined} onMouseEnter={() => setHi(i)} onMouseDown={(e) => e.preventDefault()} onClick={() => pick(o)}
-                className={`relative flex cursor-pointer items-center gap-3 rounded-[4px] py-2.5 pl-4 pr-3 transition-colors ${o.disabled ? 'cursor-not-allowed opacity-40' : ''} ${active ? 'bg-paper' : ''}`}>
+                className={`relative flex cursor-pointer items-center gap-3 rounded-l-[4px] py-2.5 pl-4 pr-3 transition-colors ${o.disabled ? 'cursor-not-allowed opacity-40' : ''} ${active ? 'bg-paper' : ''}`}>
                 <span aria-hidden className={`absolute inset-y-2 left-1 w-[3px] rounded-full ${on ? 'bg-gold' : 'bg-transparent'}`} />
                 <span className="min-w-0 flex-1 text-sm font-semibold text-ink">{o.label}</span>
                 <Check weight="bold" className={`size-4 shrink-0 text-gold ${on ? '' : 'invisible'}`} aria-hidden />

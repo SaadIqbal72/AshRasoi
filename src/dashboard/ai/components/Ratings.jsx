@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
-import { CalendarBlank, CaretDown, Download, Star } from '@phosphor-icons/react';
+import { CalendarBlank, CaretDown, Download, Star } from '@/global/components/icons';
 import { suggestAction } from '@/dashboard/ai/lib/actions';
 import { DAYS, TABS } from '@/dashboard/ai/lib/options';
 import { Dish, useAct } from '@/dashboard/waiter-and-cashier/components/ui';

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import {
   Armchair, CalendarCheck, CaretRight, ChatCircleDots, CheckCircle, CookingPot, Desktop, Envelope, ForkKnife, Money, Package, Receipt, Storefront,
   Confetti, Truck, UsersThree, Warning, Wallet, ChartBar, Moped, ShoppingBag, Clock,
-} from '@phosphor-icons/react/dist/ssr';
+} from '@/global/components/icons';
 import { Kpi } from '@/dashboard/waiter-and-cashier/components/Kpi';
 import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
 import { Dish } from '@/dashboard/waiter-and-cashier/components/ui';
@@ -35,7 +35,7 @@ function Section({ id, title, link, linkText, children, className = '' }) {
     <section aria-labelledby={id} className={`${card} p-5 ${className}`}>
       <div className="mb-4 flex items-center justify-between gap-3">
         <h2 id={id} className="text-lg font-semibold">{title}</h2>
-        {link ? <Link href={link} className="inline-flex items-center gap-1 text-sm font-semibold text-[#b82118] hover:underline">{linkText}<CaretRight weight="bold" className="size-3.5" aria-hidden /></Link> : null}
+        {link ? <Link href={link} className="inline-flex items-center gap-1 text-sm font-semibold text-[#b82118]">{linkText}<CaretRight weight="bold" className="size-3.5" aria-hidden /></Link> : null}
       </div>
       {children}
     </section>

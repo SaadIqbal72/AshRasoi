@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getLiveSnapshot } from '@/website/lib/data';
+import { getLiveSnapshot, getMenu } from '@/website/lib/data';
 import { getGuest } from '@/website/lib/auth/session';
 
 /**
@@ -88,7 +88,7 @@ async function answer(req) {
     try {
       const r = await fetch(hook, {
         method: 'POST', headers: { 'content-type': 'application/json', ...(process.env.N8N_BELL_SECRET ? { 'x-bell-secret': process.env.N8N_BELL_SECRET } : {}) },
-        body: JSON.stringify({ sessionId: String(body.sessionId ?? '').slice(0, 64), message: last, history: messages, guest: guest ? { name: guest.name, phone: guest.phone, email: guest.email } : null }),
+        body: JSON.stringify({ mode: 'website', sessionId: String(body.sessionId ?? '').slice(0, 64), message: last, history: messages, guest: guest ? { name: guest.name, phone: guest.phone, email: guest.email } : null, ...(await context()) }),
         signal: AbortSignal.timeout(20000),
       });
       if (!r.ok) throw new Error(String(r.status));
@@ -99,6 +99,17 @@ async function answer(req) {
     }
   }
   return NextResponse.json(await builtIn(last));
+}
+
+/** What Bell needs to know right now: free tables and the menu. If one fails, Bell still answers without it. */
+async function context() {
+  const [live, menu] = await Promise.all([getLiveSnapshot().catch(() => null), getMenu().catch(() => null)]);
+  const floor = (id) => live?.floors.find((f) => f.id === id)?.name ?? '';
+  return {
+    now: new Date().toLocaleString('en-US', { timeZone: 'Asia/Karachi', weekday: 'long', hour: 'numeric', minute: '2-digit' }),
+    tables: live ? live.tables.filter((x) => x.status === 'free' || x.status === 'soon').map((x) => ({ number: x.number, seats: x.seats, place: `${floor(x.floorId)}, ${x.area.toLowerCase()}`, status: x.status, freeInMinutes: x.freeInMinutes ?? null })) : [],
+    menu: menu ? menu.items.map((i) => ({ slug: i.slug, name: i.name, price: i.price, short: i.description, available: i.isAvailable, minutes: i.minutes, tags: i.tags ?? [], popular: (i.categoryIds ?? []).includes('loved') })) : [],
+  };
 }
 
 async function builtIn(raw) {

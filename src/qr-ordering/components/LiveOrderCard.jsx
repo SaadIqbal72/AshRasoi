@@ -1,13 +1,14 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { ArrowRight } from '@phosphor-icons/react';
+import { ArrowRight } from '@/global/components/icons';
 import { FLOW, headline, STEP_NAMES } from '@/qr-ordering/lib/status';
 import { useTable } from './TableProvider';
 
 export function useNow(every = 10_000) {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => { const t = setInterval(() => setNow(Date.now()), every); return () => clearInterval(t); }, [every]);
+  // whole minute first, so server and phone draw the same text while loading; the exact time right after
+  const [now, setNow] = useState(() => Math.floor(Date.now() / 60_000) * 60_000);
+  useEffect(() => { setNow(Date.now()); const t = setInterval(() => setNow(Date.now()), every); return () => clearInterval(t); }, [every]);
   return now;
 }
 

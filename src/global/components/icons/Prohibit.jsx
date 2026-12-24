@@ -1,0 +1,4 @@
+/* Made by scripts/icons.mjs from Iconify icon sets (Solar, Remix Icon, MingCute). Do not edit by hand: change the script and run `npm run icons`. */
+import { icon } from '../icon-base';
+
+export const Prohibit = /* @__PURE__ */ icon('Prohibit', 24, 24, "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"1.5\"><path d=\"M18.5 5.5L5.50002 18.4998\" opacity=\".5\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/></g>", "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"1.5\"><path d=\"M18.5 5.5L5.50002 18.4998\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/></g>", "<path fill=\"currentColor\" d=\"M12 22C17.5228 22 22 17.5228 22 12C22 9.50853 21.0889 7.22987 19.5816 5.47906L5.47905 19.5816C7.22987 21.0889 9.50853 22 12 22Z\"/><path fill=\"currentColor\" d=\"M12 2C6.47715 2 2 6.47715 2 12C2 14.4915 2.91114 16.7701 4.41839 18.5209L18.5209 4.41839C16.7701 2.91114 14.4915 2 12 2Z\"/>");

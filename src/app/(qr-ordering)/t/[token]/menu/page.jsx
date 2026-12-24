@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { MagnifyingGlass, Plus, Star } from '@phosphor-icons/react';
+import { MagnifyingGlass, Plus, Star } from '@/global/components/icons';
 import { TablePage } from '@/qr-ordering/components/TableShell';
 import { DishSheet } from '@/qr-ordering/components/DishSheet';
 import { useTable } from '@/qr-ordering/components/TableProvider';
@@ -39,6 +39,7 @@ export default function TableMenu() {
 
   return (
     <TablePage title="Menu" roomy>
+      <h1 className="sr-only">Menu</h1>
       <div className="sticky top-16 z-20 -mx-4 border-b border-line bg-base/95 px-4 pb-3 pt-3 backdrop-blur">
         <label className="flex h-11 items-center gap-2.5 rounded-full border border-line bg-rail px-4 focus-within:border-gold">
           <MagnifyingGlass className="size-4 text-mute" aria-hidden /><span className="sr-only">Search the menu</span>

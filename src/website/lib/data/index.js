@@ -4,6 +4,8 @@
  */
 import * as S from '@/global/lib/data/static';
 import { isSupabaseConfigured } from '@/global/lib/supabase/config';
+import { unstable_rethrow } from 'next/navigation';
+import { mergeSiteContent } from '@/global/lib/data/site-content';
 
 const useSupabase = () => process.env.NEXT_PUBLIC_DATA_SOURCE === 'supabase' && isSupabaseConfigured();
 export const defaultBranch = process.env.NEXT_PUBLIC_DEFAULT_BRANCH ?? 'gulberg';
@@ -41,7 +43,7 @@ export async function getHomeData(branchSlug = defaultBranch) {
   }
   return {
     site: S.site, slides: S.slides, live: await getLiveSnapshot(branchSlug), signature: S.signature,
-    menu: S.menu, events: S.events, review: S.review, branches: S.branches,
+    menu: S.menu, events: S.events, review: S.review, reviews: S.reviews, gallery: S.gallery, branches: S.branches,
   };
 }
 
@@ -51,6 +53,16 @@ export async function getChrome(branchSlug = defaultBranch) {
   const home = { site: S.site, branches: list.map((b) => (b.slug === branchSlug ? { ...b, liveNote: `${live.tablesFree} tables free now` } : b)) };
   const branch = home.branches.find((b) => b.slug === branchSlug) ?? home.branches[0];
   return { site: home.site, branches: home.branches, tablesFree: live.tablesFree, branchName: `${home.site.name}, ${branch.name}` };
+}
+
+/** About, Events and Gallery wording: what the owner saved on Dashboard > Website, on top of the written defaults. */
+export async function getSiteContent() {
+  if (!useSupabase()) return mergeSiteContent({});
+  try { return mergeSiteContent(await (await import('./supabase')).fetchSiteContent()); }
+  catch (e) {
+    unstable_rethrow(e); // Next's own signals (this page reads cookies, so it is rendered on every visit) must pass through
+    console.error('[site content]', e.message); return mergeSiteContent({}); // the page still shows, with the default wording
+  }
 }
 
 export async function getMenu() {

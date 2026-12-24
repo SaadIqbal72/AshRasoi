@@ -1,6 +1,6 @@
 'use client';
 import { useActionState } from 'react';
-import { Receipt as ReceiptIcon } from '@phosphor-icons/react';
+import { Receipt as ReceiptIcon } from '@/global/components/icons';
 import { PhoneField } from '@/website/components/ui/PhoneField';
 import { Field } from '@/website/components/ui/Field';
 import { findOrderAction } from '@/website/actions/track';

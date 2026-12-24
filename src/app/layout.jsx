@@ -1,5 +1,4 @@
-import '@fontsource/playfair-display/400.css';
-import '@fontsource/playfair-display/400-italic.css';
+import '@fontsource-variable/manrope';
 import '@fontsource-variable/inter';
 import '@/global/styles/globals.css';
 import { Splash } from '@/global/components/Splash';
@@ -13,7 +12,7 @@ export const viewport = { themeColor: '#4A0A10' };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* skip the opening splash when it was already seen in this visit */}
         <script dangerouslySetInnerHTML={{ __html: "try{if(sessionStorage.getItem('ash-splash')=='1')document.documentElement.classList.add('splash-seen')}catch(e){}" }} />

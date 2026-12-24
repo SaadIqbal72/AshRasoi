@@ -4,6 +4,7 @@ import { unstable_rethrow } from 'next/navigation';
 import { db, staffContext } from '@/dashboard/waiter-and-cashier/lib/data';
 import { getCustomer } from './data';
 import { BOSS_ROLES } from './options';
+import { GALLERY_TAGS, SITE_DEFAULTS } from '@/global/lib/data/site-content';
 
 /**
  * Changes from Customers, Branches and Settings. The database checks who may do what again
@@ -94,5 +95,64 @@ export async function deleteCodeAction(codeId) {
   return run(async () => {
     const { branch } = await who('/dashboard/settings');
     return db.rpc('dash_discount_delete', { p_branch: branch.branchId, p_id: id(codeId) });
+  });
+}
+
+/* ---------------------------------------------------------------- website wording */
+
+const t = (v, max) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
+/** Rows shaped like the defaults: only the known fields, each trimmed. */
+const sameRows = (v, defaults, max) => defaults.map((d, i) => Object.fromEntries(Object.keys(d).map((k) => [k, t(v?.[i]?.[k], max[k] ?? 120)])));
+
+/** Keeps only the fields each page has, trimmed to size, so nothing else can be stored. */
+function cleanPage(page, v) {
+  const D = SITE_DEFAULTS;
+  if (page === 'about') {
+    return {
+      intro: t(v?.intro, 400), since: t(v?.since, 10), storyText: t(v?.storyText, 400),
+      facts: sameRows(v?.facts, D.about.facts, { value: 12, label: 40 }),
+      years: (Array.isArray(v?.years) ? v.years : []).slice(0, 12).map((y) => ({ year: t(y?.year, 12), title: t(y?.title, 60), text: t(y?.text, 400) })),
+      chefName: t(v?.chefName, 60), chefText: t(v?.chefText, 400), chefQuote: t(v?.chefQuote, 200),
+      values: sameRows(v?.values, D.about.values, { title: 40, text: 240 }),
+    };
+  }
+  if (page === 'events') {
+    return {
+      intro: t(v?.intro, 400), caterText: t(v?.caterText, 400), planText: t(v?.planText, 400),
+      packs: sameRows(v?.packs, D.events.packs, { title: 40, size: 20, text: 240 }),
+      caterPoints: D.events.caterPoints.map((_, i) => t(v?.caterPoints?.[i], 80)),
+    };
+  }
+  if (page === 'gallery') {
+    const saved = new Map((Array.isArray(v?.photos) ? v.photos : []).map((p) => [p?.src, p]));
+    return {
+      intro: t(v?.intro, 400),
+      photos: D.gallery.photos.map(({ src }) => { const p = saved.get(src); return { src, alt: t(p?.alt, 80), tag: GALLERY_TAGS.includes(p?.tag) ? p.tag : '', hidden: p?.hidden === true }; }),
+    };
+  }
+  throw new Error('Pick a page to save');
+}
+
+/** Saves the About, Events or Gallery wording. Empty fields go back to the written default on the website. */
+export async function saveWebsitePageAction(page, v) {
+  return run(async () => {
+    const { branch } = await who('/dashboard/website');
+    const data = await db.rpc('dash_save_site_content', { p_restaurant: branch.restaurantId, p_page: page, p_data: cleanPage(page, v) });
+    revalidatePath('/', 'layout');
+    return data;
+  });
+}
+
+/** Changes the words on one home slide, or hides it. The photo and where the buttons go stay the same. */
+export async function saveSlideAction(slideId, v) {
+  return run(async () => {
+    const { branch } = await who('/dashboard/website');
+    if (!t(v?.title, 60)) throw new Error('A slide needs a title');
+    const data = await db.rpc('dash_save_slide', {
+      p_restaurant: branch.restaurantId, p_slide: id(slideId),
+      p: { tab: t(v?.tab, 30), eyebrow: t(v?.eyebrow, 60), title: t(v?.title, 60), titleItalic: t(v?.titleItalic, 60), text: t(v?.text, 240), primaryLabel: t(v?.primaryLabel, 30), secondaryLabel: t(v?.secondaryLabel, 30), published: v?.published !== false },
+    });
+    revalidatePath('/', 'layout');
+    return data;
   });
 }

@@ -21,7 +21,7 @@
   --shadow-dash-pop: 0 24px 48px -16px rgb(0 0 0 / 0.45);
 }
 
-/* same fonts as the website: Inter for text, Playfair Display (font-display) for titles */
+/* same fonts as the website: Inter for text, Manrope (font-display) for titles */
 .dash {
   font-family: var(--font-sans);
   color: var(--color-dash-ink);
@@ -101,3 +101,7 @@
   .chart-x, .chart-y, .chart-reveal, .chart-sweep, .chart-fade, .chart-pop, .chart-cell { animation: none; }
   .chart-sweep { stroke-dasharray: none; }
 }
+
+/* collapsed side menu: no scrollbar, so the icons stay in the middle (it still scrolls with the wheel) */
+.dash-nav-scroll.is-slim { scrollbar-width: none; }
+.dash-nav-scroll.is-slim::-webkit-scrollbar { width: 0; height: 0; display: none; }

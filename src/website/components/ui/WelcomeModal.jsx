@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, BellSimple, Cube, X } from '@phosphor-icons/react';
+import { ArrowRight, BellSimple, Cube, X, Sparkle } from '@/global/components/icons';
 import { onSplashDone } from '@/global/components/Splash';
 
 const KEY = 'ash-welcome-v1';
@@ -62,7 +62,7 @@ export function WelcomeModal({ tablesFree }) {
           </li>
         </ul>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          <Link href="/chat" onClick={close} className="btn btn-maroon">Chat with Bell</Link>
+          <Link href="/chat" onClick={close} className="btn btn-maroon"><Sparkle className="size-4" />Chat with Bell</Link>
           <Link href="/live-tables" onClick={close} className="btn border border-ink text-ink hover:bg-paper">See live tables <ArrowRight className="size-4" /></Link>
         </div>
         <button type="button" onClick={close} className="mt-4 w-full py-2 text-center text-xs font-semibold uppercase tracking-[0.08em] text-sub hover:text-ink">Maybe later</button>

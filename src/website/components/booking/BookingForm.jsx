@@ -1,6 +1,6 @@
 'use client';
 import { useActionState, useEffect, useState } from 'react';
-import { Envelope, NotePencil, User } from '@phosphor-icons/react';
+import { Envelope, NotePencil, User } from '@/global/components/icons';
 import { PhoneField } from '@/website/components/ui/PhoneField';
 import { Field, AreaField } from '@/website/components/ui/Field';
 import { Chips } from '@/website/components/ui/Chips';
@@ -27,15 +27,15 @@ export function BookingForm({ table, guests, time, guest }) {
     <form action={action} noValidate className="space-y-6">
       <input type="hidden" name="table" value={table} /><input type="hidden" name="guests" value={guests} /><input type="hidden" name="time" value={time} />
       <div className="grid gap-3 sm:grid-cols-2">
-        <Field id="name" name="name" defaultValue={guest?.name} label="Name" icon={<User className="size-5" />} autoComplete="name" placeholder="Your full name" error={err.name} />
+        <Field id="name" name="name" defaultValue={state.values?.name ?? guest?.name} label="Name" icon={<User className="size-5" />} autoComplete="name" placeholder="Your full name" error={err.name} />
         <PhoneField id="phone" name="phone" defaultValue={guest?.phone} error={err.phone} />
-        <Field id="email" name="email" defaultValue={guest?.email} label="Email" icon={<Envelope className="size-5" />} type="email" autoComplete="email" placeholder="you@example.com" error={err.email} className="sm:col-span-2" />
+        <Field id="email" name="email" defaultValue={state.values?.email ?? guest?.email} label="Email" icon={<Envelope className="size-5" />} type="email" autoComplete="email" placeholder="you@example.com" error={err.email} className="sm:col-span-2" />
       </div>
       <div>
         <h2 className="font-display text-xl text-cream">Is it a special day?</h2>
         <div className="mt-3"><Chips label="Is it a special day?" name="occasion" value={day} onChange={setDay} options={DAYS} /></div>
       </div>
-      <AreaField id="note" name="note" label="Anything we should know?" icon={<NotePencil className="size-5" />} maxLength={300} placeholder="One high chair, and a candle with the dessert" />
+      <AreaField id="note" name="note" label="Anything we should know?" icon={<NotePencil className="size-5" />} maxLength={300} defaultValue={state.values?.note} placeholder="One high chair, and a candle with the dessert" />
       {state.message ? <p role="alert" className="text-sm text-rose">{state.message}</p> : null}
       <div>
         <button disabled={pending} className="btn btn-gold w-full disabled:opacity-60">{pending ? 'Booking…' : 'Confirm reservation'}</button>

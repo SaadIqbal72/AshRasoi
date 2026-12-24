@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { redirect } from 'next/navigation';
-import { ArrowRight, CheckCircle, Clock, IdentificationCard } from '@phosphor-icons/react/dist/ssr';
+import { ArrowRight, CheckCircle, Clock, IdentificationCard } from '@/global/components/icons';
 import hallm from '@/dashboard/auth/assets/scene-hallm.jpg';
 import phoneHall from '@/dashboard/auth/assets/scene-phall.jpg';
 import cHall from '@/dashboard/auth/assets/scene-c_hall.jpg';
@@ -24,7 +24,7 @@ export default async function Branch({ searchParams }) {
   const first = user.name.split(' ')[0];
   return (
     <AuthShell wide scene={hallm} phoneScene={phoneHall} top={
-      <form action={signOutAction} className="flex items-center gap-1 text-sm"><span className="text-dash-blush">Not {first}?</span><button className="font-semibold text-white hover:underline">Sign out</button></form>
+      <form action={signOutAction} className="flex items-center gap-1 text-sm"><span className="text-dash-blush">Not {first}?</span><button className="font-semibold text-white">Sign out</button></form>
     }>
       <main id="main" className="flex flex-1 flex-col justify-between gap-10 pt-12 lg:px-6">
         <div>

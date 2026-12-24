@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useRef, useState, useTransition } from 'react';
-import { Crosshair, Clock, Briefcase, CreditCard, DeviceMobile, Envelope, ForkKnife, House, Moped, NotePencil, Plus, ShieldCheck, Storefront, User, Money, Armchair, Check, MapPin } from '@phosphor-icons/react';
+import { Crosshair, Clock, Briefcase, CreditCard, DeviceMobile, Envelope, ForkKnife, House, Moped, NotePencil, Plus, ShieldCheck, Storefront, User, Money, Armchair, Check, MapPin } from '@/global/components/icons';
 import { useCart } from '@/website/components/cart/CartProvider';
 import { PhoneField } from '@/website/components/ui/PhoneField';
 import { Field } from '@/website/components/ui/Field';
@@ -65,7 +65,7 @@ export function CheckoutForm({ addresses, branchName, branches, guest }) {
       <div className="rounded-[4px] border border-line p-10 text-center">
         <p className="font-display text-3xl text-cream">Your order is empty</p>
         <p className="mt-2 text-blush">Add a dish from the menu, then come back here.</p>
-        <Link href="/menu" className="btn btn-gold mt-6">See the menu</Link>
+        <Link href="/menu" className="btn btn-gold mt-6"><ForkKnife className="size-4" />See the menu</Link>
       </div>
     );
   }

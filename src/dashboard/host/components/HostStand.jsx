@@ -1,6 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
-import { Bell, BellRinging, CalendarPlus, Cake, Globe, NoteBlank, Phone, Plus, UserPlus, Users, X } from '@phosphor-icons/react';
+import { Bell, BellRinging, CalendarPlus, Cake, Globe, NoteBlank, Phone, Plus, UserPlus, Users, X } from '@/global/components/icons';
 import { BTN } from '@/dashboard/waiter-and-cashier/components/OrderBits';
 import { useAct, useLiveRefresh, useNow } from '@/dashboard/waiter-and-cashier/components/ui';
 import { fromNow, pkTime } from '@/dashboard/lib/when';
@@ -32,7 +32,7 @@ export function BookingCard({ r, now, act, busy, onPickTable }) {
       ) : null}
       {r.status === 'confirmed' && r.tableBusy ? <p className="mt-2 rounded-[6px] bg-[#fff1d1] px-2.5 py-1.5 text-xs font-medium text-[#855300]">Table {r.table} is still in use. Seat them at another table, or wait until it is free.</p> : null}
       <footer className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-[#e6e6e9] pt-3">
-        <a href={`tel:${r.phone.replace(/[^0-9+]/g, '')}`} className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-base)] hover:underline"><Phone className="size-4" />{r.phone}</a>
+        <a href={`tel:${r.phone.replace(/[^0-9+]/g, '')}`} className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-base)]"><Phone className="size-4" />{r.phone}</a>
         <BookingActions r={r} act={act} busy={busy} now={now} onPickTable={onPickTable} />
       </footer>
     </article>
@@ -87,7 +87,7 @@ export function HostStand({ host, tables }) {
         <section aria-labelledby="wl" className="rounded-[16px] bg-white p-5 ring-1 ring-[#e6e6e9]">
           <div className="flex items-baseline justify-between gap-2">
             <h2 id="wl" className="font-display text-xl text-[var(--color-base)]">Waiting list</h2>
-            <button type="button" onClick={() => setForm({ walkIn: {} })} className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--color-base)] hover:underline"><Plus weight="bold" className="size-3.5" />Add</button>
+            <button type="button" onClick={() => setForm({ walkIn: {} })} className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--color-base)]"><Plus weight="bold" className="size-3.5" />Add</button>
           </div>
           <p className="text-xs text-[#8e8e95]">{waiting.length ? `${waiting.length} waiting` : 'Nobody waiting'}{avgWait != null ? `, ${seatedToday.length} seated today after ${avgWait} min on average` : ''}</p>
           <ol className="mt-3 space-y-2.5">
@@ -120,7 +120,7 @@ export function HostStand({ host, tables }) {
               <ul className="mt-2 space-y-2">
                 {host.web.map((m) => (
                   <li key={m.id} className="rounded-[10px] bg-[#f5f5f6] p-2.5 text-sm">
-                    <p className="flex justify-between gap-2"><a href={`tel:${m.phone.replace(/[^0-9+]/g, '')}`} className="font-semibold text-[var(--color-base)] hover:underline">{m.name || m.phone}</a><span className="text-xs text-[#8e8e95]">{fromNow(m.at, now)}</span></p>
+                    <p className="flex justify-between gap-2"><a href={`tel:${m.phone.replace(/[^0-9+]/g, '')}`} className="font-semibold text-[var(--color-base)]">{m.name || m.phone}</a><span className="text-xs text-[#8e8e95]">{fromNow(m.at, now)}</span></p>
                     <p className="text-xs text-[#5f5f66]">{m.message}</p>
                     <div className="mt-2 flex gap-1.5">
                       <button type="button" onClick={() => setForm({ walkIn: { name: m.name, phone: m.phone, note: m.message, source: 'website', messageId: m.id } })} className={`${BTN.line} h-8 px-2.5`}>Add to list</button>

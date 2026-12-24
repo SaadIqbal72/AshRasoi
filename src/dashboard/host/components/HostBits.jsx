@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { Select } from '@/dashboard/components/Select';
-import { Armchair, CalendarCheck, CheckCircle, Clock, HourglassMedium, Prohibit, Users, Warning, XCircle } from '@phosphor-icons/react';
+import { Armchair, CalendarCheck, CheckCircle, Clock, HourglassMedium, Prohibit, Users, Warning, XCircle } from '@/global/components/icons';
 import { BTN } from '@/dashboard/waiter-and-cashier/components/OrderBits';
 import { Modal, Pill } from '@/dashboard/waiter-and-cashier/components/ui';
 import { addDays, pkClock, pkDate, pkTime } from '@/dashboard/lib/when';

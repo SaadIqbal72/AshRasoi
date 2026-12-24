@@ -1,4 +1,4 @@
-import { ChatCircleDots, Star, TrendUp, Warning } from '@phosphor-icons/react/dist/ssr';
+import { ChatCircleDots, Star, TrendUp, Warning } from '@/global/components/icons';
 import { Kpi } from '@/dashboard/waiter-and-cashier/components/Kpi';
 import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
 import { staffContext } from '@/dashboard/waiter-and-cashier/lib/data';

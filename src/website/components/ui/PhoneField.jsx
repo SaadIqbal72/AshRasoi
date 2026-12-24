@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Phone } from '@phosphor-icons/react';
+import { Phone } from '@/global/components/icons';
 import { Field } from './Field';
 
 /** Turns what the guest types into 0300 555 0164. +92 300... becomes 0300... */

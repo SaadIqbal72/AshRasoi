@@ -1,6 +1,6 @@
 'use client';
 import { useId, useState } from 'react';
-import { Eye, EyeSlash, WarningCircle } from '@phosphor-icons/react';
+import { Eye, EyeSlash, WarningCircle } from '@/global/components/icons';
 import { Select } from './Select';
 
 /**

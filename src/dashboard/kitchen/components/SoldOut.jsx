@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { Select } from '@/dashboard/components/Select';
-import { MagnifyingGlass, X } from '@phosphor-icons/react';
+import { MagnifyingGlass, X } from '@/global/components/icons';
 import { Dish, useAct } from '@/dashboard/waiter-and-cashier/components/ui';
 import { setAvailableAction } from '@/dashboard/kitchen/lib/actions';
 

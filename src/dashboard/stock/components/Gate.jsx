@@ -1,4 +1,4 @@
-import { Info, LockKey } from '@phosphor-icons/react/dist/ssr';
+import { Info, LockKey } from '@/global/components/icons';
 import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
 
 export function NoAccess({ who, title, boss }) {

@@ -47,7 +47,7 @@ export async function fetchHomeData(branchSlug) {
   const h = data;
   const toDish = (d) => ({
     id: d.id, name: d.name, description: d.description, price: Number(d.price), image: d.tall_image_url ?? webImage(d.image_url),
-    tags: [...(d.is_spicy ? ['spicy'] : []), ...(d.is_vegetarian ? ['vegetarian'] : [])], isAvailable: d.is_available,
+    tags: [...(d.is_spicy ? ['spicy'] : []), ...(d.is_vegetarian ? ['vegetarian'] : [])], isAvailable: d.is_available, isSignature: !!d.is_signature,
   });
   const branches = h.branches.map((b) => ({
     id: b.slug, slug: b.slug, name: b.name, address: b.address, hours: b.hours, phone: b.phone, image: b.image_url, isOpen: b.is_open,
@@ -62,7 +62,11 @@ export async function fetchHomeData(branchSlug) {
       image: s.image_url, imageMobile: s.image_mobile_url,
     })),
     live,
-    signature: h.dishes.filter((d) => d.is_signature).sort((a, b) => sigOrder(a.name) - sigOrder(b.name)).map(toDish),
+    // the signature plates first, then other dishes with a photo, so the home slider has enough to show
+    signature: [
+      ...h.dishes.filter((d) => d.is_signature).sort((a, b) => sigOrder(a.name) - sigOrder(b.name)),
+      ...h.dishes.filter((d) => !d.is_signature && d.is_available && (d.tall_image_url || d.image_url)),
+    ].slice(0, 8).map(toDish),
     // the short menu on the home page: two groups, four dishes each
     menu: [
       { id: 'charcoal', title: 'From the charcoal', dishes: h.dishes.filter((d) => ['Charcoal', 'Grill'].includes(d.category) && d.is_available).slice(0, 4).map(toDish) },
@@ -70,6 +74,10 @@ export async function fetchHomeData(branchSlug) {
     ],
     events: h.events.map((e) => ({ id: e.id, title: e.title, text: e.body, image: e.image_url })),
     review: h.review ? { ...h.review, isSample: false } : S.review,
+    // every published review when the database sends them; else the featured one; else the samples
+    reviews: h.reviews?.length ? h.reviews.map((r) => ({ ...r, isSample: false }))
+      : h.review ? [{ ...h.review, isSample: false }] : S.reviews,
+    gallery: S.gallery,
     branches,
   };
 }
@@ -215,6 +223,13 @@ export async function saveGuestMessage(m) {
     p_restaurant: RESTAURANT, p_kind: m.kind, p_name: m.name, p_phone: m.phone, p_message: m.message, p_reference: m.orderNumber, p_branch: m.extra?.branch, p_details: m.extra ?? {},
   });
   if (error) throw new Error(error.message);
+}
+
+export async function fetchSiteContent() {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc('get_site_content', { p_restaurant: RESTAURANT });
+  if (error) throw error;
+  return data ?? {};
 }
 
 export async function fetchBranches() {

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Clock, CookingPot, Package, Question, Trash } from '@phosphor-icons/react/dist/ssr';
+import { Clock, CookingPot, Package, Question, Trash } from '@/global/components/icons';
 import { Kpi } from '@/dashboard/waiter-and-cashier/components/Kpi';
 import { TopBar } from '@/dashboard/waiter-and-cashier/components/TopBar';
 import { rs } from '@/dashboard/waiter-and-cashier/lib/format';

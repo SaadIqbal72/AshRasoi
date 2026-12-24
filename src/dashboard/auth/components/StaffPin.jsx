@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
-import { Backspace } from '@phosphor-icons/react';
+import { Backspace } from '@/global/components/icons';
 import { pinAction } from '@/dashboard/auth/lib/actions';
 import { Note } from '@/dashboard/components/Field';
 import { ReceiptHead } from './Receipt';
@@ -93,8 +93,8 @@ export function StaffPin({ staff, branch, sample }) {
               </div>
               <div className="mt-6"><div className="dash-cut" /></div>
               <div className="mt-5 flex justify-between text-sm font-semibold">
-                <button type="button" onClick={() => setErr(`Ask your manager at ${branch} to reset your PIN.`)} className="text-dash-red-dark hover:underline">I forgot my PIN</button>
-                <Link href="/dashboard/sign-in" className="hover:underline">Use email</Link>
+                <button type="button" onClick={() => setErr(`Ask your manager at ${branch} to reset your PIN.`)} className="text-dash-red-dark">I forgot my PIN</button>
+                <Link href="/dashboard/sign-in" className="transition-colors hover:text-gold">Use email</Link>
               </div>
             </div>
             <div aria-hidden className="dash-teeth" />

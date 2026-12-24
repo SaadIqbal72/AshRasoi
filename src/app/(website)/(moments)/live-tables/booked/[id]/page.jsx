@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { CheckCircle } from '@phosphor-icons/react/ssr';
+import { CheckCircle, ForkKnife } from '@/global/components/icons';
 import { getBooking } from '@/website/lib/data/orders';
 import { MomentHero } from '@/website/components/ui/MomentHero';
 import { Receipt, CHANNEL_TEXT } from '@/website/components/ui/Receipt';
@@ -26,10 +26,10 @@ export default async function Booked({ params, searchParams }) {
         <dl className="mt-5 space-y-2.5 text-xs">
           {rows.map(([k, v]) => <div key={k} className="flex justify-between gap-4"><dt className="text-sub">{k}</dt><dd className="text-right font-semibold">{v}</dd></div>)}
         </dl>
-        <Link href="/menu" className="btn btn-ink mt-6 w-full">Order food ahead</Link>
+        <Link href="/menu" className="btn btn-ink mt-6 w-full"><ForkKnife className="size-4" />Order food ahead</Link>
         <div className="mt-4 flex justify-center gap-8 text-xs font-semibold uppercase tracking-[0.08em]">
-          <Link href="/contact" className="hover:underline">Get directions</Link>
-          <Link href={`/contact?topic=booking&ref=${b.number}`} className="text-sub hover:underline">Cancel</Link>
+          <Link href="/contact" className="transition-colors hover:text-gold">Get directions</Link>
+          <Link href={`/contact?topic=booking&ref=${b.number}`} className="text-sub">Cancel</Link>
         </div>
       </Receipt>
     }>

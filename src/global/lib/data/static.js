@@ -79,10 +79,16 @@ export const tables = [
 const dish = (id, name, description, price, extra = {}) =>
   ({ id, name, description, price, tags: [], isAvailable: true, ...extra });
 
+// The plates on the home page slider. The first three are the ones guests ask for by name.
 export const signature = [
-  dish('charcoal-karahi', 'Charcoal karahi', 'Half chicken, tomato, green chilli', 1450, { image: '/images/dishes/karahi-tall.jpg', tags: ['spicy'] }),
-  dish('sindhi-biryani', 'Sindhi biryani', 'Potato, saffron, slow steam', 690, { image: '/images/dishes/biryani-tall.jpg', tags: ['spicy'] }),
-  dish('seekh-kebab', 'Seekh kebab', 'Four skewers, beef, mint raita', 980, { image: '/images/dishes/kebab-tall.jpg' }),
+  dish('charcoal-karahi', 'Charcoal karahi', 'Half chicken, tomato, green chilli', 1450, { image: '/images/dishes/karahi-tall.jpg', tags: ['spicy'], href: '/menu/charcoal-karahi', isSignature: true }),
+  dish('sindhi-biryani', 'Sindhi biryani', 'Potato, saffron, slow steam', 690, { image: '/images/dishes/biryani-tall.jpg', tags: ['spicy'], href: '/menu/sindhi-biryani', isSignature: true }),
+  dish('seekh-kebab', 'Seekh kebab', 'Four skewers, beef, mint raita', 980, { image: '/images/dishes/kebab-tall.jpg', href: '/menu/seekh-kebab', isSignature: true }),
+  dish('grilled-beef-steak', 'Grilled beef steak', 'Herb butter and charred potato', 2490, { image: '/images/menu/steak.jpg', href: '/menu/grilled-beef-steak' }),
+  dish('fire-wings', 'Fire wings', 'Eight pieces, garlic dip', 790, { image: '/images/menu/wings.jpg', tags: ['spicy'], href: '/menu/fire-wings' }),
+  dish('ash-chicken-burger', 'Ash chicken burger', 'Smoked mayo, house pickles', 690, { image: '/images/menu/burger.jpg', href: '/menu/ash-chicken-burger' }),
+  dish('tandoori-pizza', 'Tandoori pizza', 'Tikka, onion, green chilli', 1290, { image: '/images/menu/pizza.jpg', tags: ['spicy'], href: '/menu/tandoori-pizza' }),
+  dish('gulab-jamun', 'Gulab jamun', 'Two pieces, warm, rose syrup', 320, { image: '/images/menu/jamun.jpg', tags: ['vegetarian'], href: '/menu/gulab-jamun' }),
 ];
 
 export const menu = [
@@ -105,10 +111,35 @@ export const events = [
   { id: 'private', title: 'Birthdays and office dinners', text: 'Private side, 12 to 40 guests', image: '/images/places/private-dinner.jpg' },
 ];
 
+// Sample reviews until real ones are added in the dashboard. The site marks them as samples.
 export const review = {
   id: 'r1', quote: 'We picked table 15 on the map, walked in and the sofa was waiting for us.',
   author: 'Hira Qureshi, family dinner', isSample: true,
 };
+export const reviews = [
+  { id: 'r1', quote: 'We picked table 15 on the map, walked in and the sofa was waiting for us. The karahi came out still bubbling.', author: 'Hira Qureshi', note: 'Family dinner, Gulberg', rating: 5, isSample: true },
+  { id: 'r2', quote: 'Best seekh kebab in Lahore, and I have tried them all. Soft inside, smoky outside, and the raita is made fresh.', author: 'Usman Tariq', note: 'Dinner for two, DHA Phase 5', rating: 5, isSample: true },
+  { id: 'r3', quote: 'Ordered biryani for the office at 1 PM and it was on our desks by 1:40, hot and properly packed.', author: 'Sana Malik', note: 'Office lunch, delivery', rating: 5, isSample: true },
+  { id: 'r4', quote: 'They hosted my mother’s 60th birthday on the terrace. The team handled the cake, the music and forty guests without a single slip.', author: 'Ahmed Raza', note: 'Birthday, 40 guests', rating: 5, isSample: true },
+  { id: 'r5', quote: 'Bell booked our table in English while my father chatted with it in Urdu. Funny, quick and it actually worked.', author: 'Mariam Iqbal', note: 'Booked with Bell', rating: 4, isSample: true },
+  { id: 'r6', quote: 'The naan comes to the table so fast you can still hear it crackle. Ask for extra green chilli with the karahi.', author: 'Bilal Sheikh', note: 'Regular since 2015, Johar Town', rating: 5, isSample: true },
+];
+
+// Photos for the gallery page and the home page gallery. ratio is width / height.
+export const gallery = [
+  { src: '/images/menu/karahi.jpg', alt: 'Karahi, straight from the fire', tag: 'Food', ratio: 0.78 },
+  { src: '/images/places/main-hall.jpg', alt: 'Main hall, Gulberg', tag: 'Rooms', ratio: 1.47 },
+  { src: '/images/menu/burger.jpg', alt: 'Ash chicken burger', tag: 'Food', ratio: 1.29 },
+  { src: '/images/pages/room.jpg', alt: 'Lunch in DHA Phase 5', tag: 'Rooms', ratio: 1.38 },
+  { src: '/images/menu/biryani.jpg', alt: 'Sindhi biryani', tag: 'Food', ratio: 0.8 },
+  { src: '/images/pages/chef.jpg', alt: 'The open kitchen', tag: 'Kitchen', ratio: 1.47 },
+  { src: '/images/menu/steak.jpg', alt: 'Grilled beef steak', tag: 'Food', ratio: 1.47 },
+  { src: '/images/pages/private.jpg', alt: 'A winter wedding table', tag: 'Events', ratio: 1.27 },
+  { src: '/images/menu/jamun.jpg', alt: 'Gulab jamun', tag: 'Food', ratio: 1.47 },
+  { src: '/images/pages/weddings.jpg', alt: 'The long hall, set for a wedding', tag: 'Events', ratio: 1.56 },
+  { src: '/images/pages/market.jpg', alt: 'From the morning market', tag: 'Kitchen', ratio: 1.4 },
+  { src: '/images/menu/naan.jpg', alt: 'Roghni naan', tag: 'Food', ratio: 2.06 },
+];
 
 export const branches = [
   { id: 'gulberg', slug: 'gulberg', name: 'Gulberg', address: 'Main Boulevard, Gulberg III', hours: 'Every day, 1:00 PM to 1:00 AM', phone: '042 555 0164', image: '/images/places/gulberg.jpg', isOpen: true, liveNote: '14 tables free now' },

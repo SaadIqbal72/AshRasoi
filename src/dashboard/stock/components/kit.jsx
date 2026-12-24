@@ -1,5 +1,5 @@
 'use client';
-import { MagnifyingGlass, X } from '@phosphor-icons/react';
+import { MagnifyingGlass, X } from '@/global/components/icons';
 import { Modal } from '@/dashboard/waiter-and-cashier/components/ui';
 
 /** Popup with the maroon header used across the dashboard's forms (Add expense, receipts). */

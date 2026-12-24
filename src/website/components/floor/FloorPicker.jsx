@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { CaretDown, Check } from '@phosphor-icons/react';
+import { CaretDown, Check } from '@/global/components/icons';
 
 const badge = (level) => (level === 0 ? 'G' : String(level));
 

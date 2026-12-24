@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, Clock } from '@phosphor-icons/react/ssr';
+import { ArrowLeft, Clock } from '@/global/components/icons';
 import { getMenuItem } from '@/website/lib/data';
 import { DishOrder } from '@/website/components/menu/DishOrder';
 import { DishCard, TagBadge } from '@/website/components/menu/DishCard';

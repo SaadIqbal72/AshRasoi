@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Clock, Fire, X } from '@phosphor-icons/react';
+import { Check, Clock, Fire, X } from '@/global/components/icons';
 import { Stepper } from '@/global/components/Stepper';
 import { rupees } from '@/global/lib/format';
 import { useTable } from './TableProvider';

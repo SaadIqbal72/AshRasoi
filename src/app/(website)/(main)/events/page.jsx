@@ -1,26 +1,23 @@
 import Image from 'next/image';
-import { Check, Phone } from '@phosphor-icons/react/ssr';
+import { Check, Phone, Confetti } from '@/global/components/icons';
 import { PageHero } from '@/website/components/ui/PageHero';
 import { SectionHeading } from '@/website/components/ui/SectionHeading';
 import { EventForm } from '@/website/components/content/EventForm';
-import { getChrome } from '@/website/lib/data';
+import { getChrome, getSiteContent } from '@/website/lib/data';
 
 export const metadata = { title: 'Events', description: 'Weddings, birthdays, private dinners and catering, from twelve cousins to a hundred and eighty guests.' };
 
-const PACKS = [
-  { title: 'Weddings', size: 'Up to 180', text: 'The whole hall, your own menu and a kitchen that stays until the last guest.', image: '/images/pages/weddings.jpg', wide: true },
-  { title: 'Private dinners', size: '12 to 40', text: 'A closed side of the room with one long table and one waiter.', image: '/images/pages/private.jpg' },
-  { title: 'Birthdays', size: '10 to 60', text: 'The terrace under the lights. Bring the cake, we bring the candles.', image: '/images/pages/deck.jpg' },
-  { title: 'Company lunches', size: '20 to 90', text: 'Set menus, one bill and a start time we keep.', image: '/images/pages/room.jpg', wide: true },
-];
+// the wording comes from Dashboard > Website (with written defaults); each position keeps its photo
+const PACK_IMAGES = ['/images/pages/weddings.jpg', '/images/pages/private.jpg', '/images/pages/deck.jpg', '/images/pages/room.jpg'];
 
 export default async function EventsPage() {
-  const { site, branches } = await getChrome();
+  const [{ site, branches }, { events: e }] = await Promise.all([getChrome(), getSiteContent()]);
+  const PACKS = e.packs.map((p, i) => ({ ...p, image: PACK_IMAGES[i] }));
   return (
     <>
       <PageHero image="/images/pages/events-hero.jpg" imageMobile="/images/pages/events-hero-mobile.jpg" title="Bring everyone," italic="we bring the fire">
-        <p className="mt-5 max-w-md leading-7 text-blush">From twelve cousins to a hundred and eighty guests, in our rooms or at your place.</p>
-        <a href="#plan" className="btn btn-gold mt-7">Plan an event</a>
+        <p className="mt-5 max-w-md leading-7 text-blush">{e.intro}</p>
+        <a href="#plan" className="btn btn-gold mt-7"><Confetti className="size-4" />Plan an event</a>
       </PageHero>
 
       <section aria-label="Kinds of events" className="bg-base py-16 lg:py-24">
@@ -34,9 +31,9 @@ export default async function EventsPage() {
         <div className="site-container grid items-center gap-10 lg:grid-cols-[520px_1fr] lg:gap-20">
           <div className="relative aspect-[520/400] overflow-hidden rounded-[4px]"><Image src="/images/menu/kebab.jpg" alt="Seekh kebab for a garden party" fill sizes="(min-width:1024px) 520px, 100vw" className="object-cover" /></div>
           <div>
-            <SectionHeading id="cater-title" title="We also come" italic="to you" text="The same charcoal grill, set up in your garden, office or hall. We bring the cooks, the plates and take everything back." />
+            <SectionHeading id="cater-title" title="We also come" italic="to you" text={e.caterText} />
             <ul className="mt-6 space-y-3 text-sm text-cream">
-              {['Live karahi and tandoor counter', 'From 30 guests, anywhere in Lahore', 'Book at least five days before'].map((t) => <li key={t} className="flex items-center gap-3"><Check className="size-4 text-gold" />{t}</li>)}
+              {e.caterPoints.map((t, i) => <li key={i} className="flex items-center gap-3"><Check className="size-4 text-gold" />{t}</li>)}
             </ul>
           </div>
         </div>
@@ -45,7 +42,7 @@ export default async function EventsPage() {
       <section id="plan" aria-labelledby="plan-title" className="scroll-mt-24 bg-base py-16 lg:py-28">
         <div className="site-container grid gap-10 lg:grid-cols-[1fr_560px] lg:gap-20">
           <div>
-            <SectionHeading id="plan-title" title="Start with" italic="a few lines" text="A date and a number of guests is enough. We send you a menu and one clear price." />
+            <SectionHeading id="plan-title" title="Start with" italic="a few lines" text={e.planText} />
             <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="mt-6 inline-flex items-center gap-2 font-semibold text-cream hover:text-gold-light"><Phone className="size-5 text-gold" />{site.phone}</a>
           </div>
           <EventForm branches={branches} />
