@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { createHash } from 'node:crypto';
 import * as T from '@/global/lib/table-data';
 import { tableBell } from '@/qr-ordering/lib/bell';
 
@@ -26,7 +27,8 @@ export async function POST(req) {
       const r = await fetch(hook, {
         method: 'POST', headers: { 'content-type': 'application/json', ...(process.env.N8N_BELL_SECRET ? { 'x-bell-secret': process.env.N8N_BELL_SECRET } : {}) },
         body: JSON.stringify({
-          mode: 'table', message: last, history: messages,
+          // one chat per table visit, so the n8n memory remembers this table's conversation (the visit key itself is not sent)
+          mode: 'table', sessionId: `table-${createHash('sha256').update(key).digest('hex').slice(0, 32)}`, message: last, history: messages,
           table: { number: visit.table, area: visit.area, branch: visit.branch, total: visit.total, orders: visit.orders.map((o) => ({ no: o.no, status: o.status, minutes: o.minutes, items: o.items.map((i) => `${i.quantity} x ${i.name}`) })) },
           menu: menu.items.map((i) => ({ id: i.id, name: i.name, price: i.price, available: i.available, minutes: i.minutes, popular: i.popular, tags: i.tags ?? [] })),
         }),

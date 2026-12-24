@@ -8,6 +8,16 @@ export function BellIcon({ size = 44 }) {
   return <span className="grid shrink-0 place-items-center rounded-full bg-gold text-ink" style={{ width: size, height: size }} aria-hidden><BellSimple weight="fill" style={{ width: size * 0.5, height: size * 0.5 }} /></span>;
 }
 
+/**
+ * Scrollbar of the Bell chats (website and table QR): a thin gold bar on a clear track, inset from the rounded corners,
+ * like the dashboard menu's. Chrome, Edge and Safari use the ::-webkit-scrollbar rules; Firefox the thin gold scrollbar-color.
+ */
+export const CHAT_SCROLL = [
+  '[&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-button]:hidden [&::-webkit-scrollbar-track]:my-3 [&::-webkit-scrollbar-track]:bg-transparent',
+  '[&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[linear-gradient(180deg,var(--color-gold-light),var(--color-gold))] [&::-webkit-scrollbar-thumb:hover]:bg-gold-light',
+  'supports-[not_selector(::-webkit-scrollbar)]:[scrollbar-width:thin] supports-[not_selector(::-webkit-scrollbar)]:[scrollbar-color:var(--color-gold)_transparent]',
+].join(' ');
+
 const START = [{ from: 'bell', text: 'Hi, good to see you. What would you like to do tonight?', cards: [{ type: 'quick', options: ['Book a table', 'Order food', 'Track my order'] }] }];
 
 function Cards({ cards, onQuick, disabled }) {
@@ -38,14 +48,17 @@ function Cards({ cards, onQuick, disabled }) {
   );
 }
 
-export function BellChat({ phone, signedIn, firstName }) {
+/**
+ * The website chat with Bell. The server remembers the conversation (see /api/bell and lib/bell-memory.js):
+ * `history` is what Bell already said in this chat, so a refresh shows it again, and Bell answers with it in mind.
+ */
+export function BellChat({ phone, signedIn, firstName, history = [] }) {
   const start = signedIn ? [{ ...START[0], text: `Hi ${firstName ?? 'there'}, good to see you. What would you like to do tonight?` }]
     : [{ from: 'bell', text: 'Hi, I am Bell. I can answer questions now. To book a table or order food, please sign in first.', cards: [{ type: 'link', label: 'Sign in', href: '/sign-in?next=/chat' }, { type: 'quick', options: ['What are your hours?', 'Plan an event'] }] }];
-  const [msgs, setMsgs] = useState(start);
+  const [msgs, setMsgs] = useState(() => [...start, ...history]);
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const list = useRef(null);
-  const session = useRef(typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : String(Date.now()));
 
   useEffect(() => { list.current?.scrollTo({ top: list.current.scrollHeight, behavior: 'smooth' }); }, [msgs, busy]);
 
@@ -55,7 +68,7 @@ export function BellChat({ phone, signedIn, firstName }) {
     const next = [...msgs, { from: 'guest', text: t }];
     setMsgs(next); setText(''); setBusy(true);
     try {
-      const r = await fetch('/api/bell', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sessionId: session.current, messages: next.map(({ from, text }) => ({ from, text })) }) });
+      const r = await fetch('/api/bell', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: t }) });
       const reply = (await r.json());
       setMsgs((m) => [...m, { from: 'bell', text: reply.text ?? 'Sorry, something went wrong.', cards: reply.cards }]);
     } catch {
@@ -70,13 +83,13 @@ export function BellChat({ phone, signedIn, firstName }) {
         <BellIcon />
         <div className="flex-1"><p className="font-semibold text-cream">Bell</p><p className="flex items-center gap-1.5 text-xs text-blush"><span className="size-2 rounded-full bg-green" />Online, replies in seconds</p></div>
         <a href="https://wa.me/923005550164" target="_blank" rel="noreferrer" aria-label="Continue on WhatsApp" title="Continue on WhatsApp" className="grid size-11 place-items-center rounded-full border border-line transition-colors hover:border-[#25d366] hover:bg-[#25d366] hover:text-white"><WhatsappLogo className="size-5" /></a>
-        <button type="button" onClick={() => { setMsgs(start); setText(''); session.current = typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : String(Date.now()); }}
+        <button type="button" onClick={async () => { setMsgs(start); setText(''); try { await fetch('/api/bell', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ reset: true }) }); } catch { /* the next message starts a chat anyway */ } }}
           disabled={busy || msgs.length <= start.length} title="Clear this chat and start a new one" aria-label="Start a new chat"
           className="group inline-flex h-11 items-center gap-2 rounded-full border border-line px-3 text-xs font-semibold uppercase tracking-[0.08em] text-cream transition-colors hover:border-gold hover:bg-gold hover:text-ink disabled:pointer-events-none disabled:opacity-40 lg:px-4">
           <ArrowCounterClockwise className="size-5 transition-transform duration-500 group-hover:-rotate-180" /><span className="hidden sm:inline">New chat</span>
         </button>
       </div>
-      <div ref={list} role="log" aria-live="polite" aria-label="Chat with Bell" className="flex-1 space-y-4 overflow-y-auto border-t border-line px-4 py-5 lg:px-7">
+      <div ref={list} role="log" aria-live="polite" aria-label="Chat with Bell" className={`flex-1 space-y-4 overflow-y-auto overscroll-contain border-t border-line px-4 py-5 lg:px-7 ${CHAT_SCROLL}`}>
         <p className="text-center text-xs text-mute">Today</p>
         {msgs.map((m, i) => (
           <div key={i}>

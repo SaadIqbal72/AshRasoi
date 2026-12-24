@@ -79,9 +79,9 @@ export function ChatView({ data }) {
       <ol className="flex flex-1 flex-col gap-3 overflow-y-auto bg-[#f5f5f6] px-5 py-5">
         {data.messages.map((m) => (
           <li key={m.id} className={`flex flex-col ${m.from === 'guest' ? 'items-end' : 'items-start'}`}>
-            {m.card ? <span className="flex items-end gap-2"><BellFace size={28} /><BookingCard card={m.card} /></span> : null}
-            <span className={`flex items-end gap-2 ${m.card ? 'mt-2' : ''}`}>
-              {m.from !== 'guest' && !m.card ? (m.from === 'bell' ? <BellFace size={28} /> : <span className="grid size-7 place-items-center rounded-full bg-[var(--color-base)] text-[10px] font-semibold text-cream">You</span>) : null}
+            {m.card?.type === 'booking' ? <span className="flex items-end gap-2"><BellFace size={28} /><BookingCard card={m.card} /></span> : null}
+            <span className={`flex items-end gap-2 ${m.card?.type === 'booking' ? 'mt-2' : ''}`}>
+              {m.from !== 'guest' && m.card?.type !== 'booking' ? (m.from === 'bell' ? <BellFace size={28} /> : <span className="grid size-7 place-items-center rounded-full bg-[var(--color-base)] text-[10px] font-semibold text-cream">You</span>) : null}
               <span className={`max-w-[440px] rounded-[10px] px-4 py-2.5 text-sm ${m.from === 'guest' ? 'bg-[#d92b20] text-white' : m.from === 'staff' ? 'bg-[var(--color-base)] text-cream' : 'bg-white ring-1 ring-[#e6e6e9]'}`}>{m.text}</span>
             </span>
             <span className={`mt-1 text-xs text-[#5f5f66] ${m.from === 'guest' ? '' : 'pl-9'}`}>{time(m.at)}</span>

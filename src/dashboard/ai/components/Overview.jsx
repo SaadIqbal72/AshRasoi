@@ -56,7 +56,7 @@ export function Hero({ kpi, live, paused }) {
           <>
             <div className="flex items-center gap-2"><ChannelIcon channel={chat.channel} /><span className="flex-1 truncate font-semibold">{chat.name}</span><span className="rounded-full bg-[#e3f4eb] px-2 py-0.5 text-xs text-[#1c7549]">Live</span></div>
             <div className="mt-4 flex flex-1 flex-col justify-end gap-2 text-sm">
-              {live.messages.map((m, i) => m.card ? <BookingCard key={i} card={m.card} /> : (
+              {live.messages.map((m, i) => m.card?.type === 'booking' ? <BookingCard key={i} card={m.card} /> : (
                 <p key={i} className={`max-w-[85%] rounded-[10px] px-3 py-2 ${m.from === 'guest' ? 'self-end bg-[#d92b20] text-white' : 'self-start bg-[#f5f5f6] ring-1 ring-[#e6e6e9]'}`}>{m.text}</p>
               ))}
             </div>

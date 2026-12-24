@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, PaperPlaneRight, Plus } from '@/global/components/icons';
-import { BellIcon } from '@/global/components/BellChat';
+import { BellIcon, CHAT_SCROLL } from '@/global/components/BellChat';
 import { DishSheet } from '@/qr-ordering/components/DishSheet';
 import { TableHeader, TableNav } from '@/qr-ordering/components/TableShell';
 import { useTable } from '@/qr-ordering/components/TableProvider';
@@ -19,9 +19,23 @@ export default function TableBell() {
   const [added, setAdded] = useState({});
   const list = useRef(null);
 
-  // the chat stays while the guest moves between screens
-  useEffect(() => { try { const s = JSON.parse(sessionStorage.getItem(store) ?? 'null'); if (Array.isArray(s) && s.length) setMsgs(s); } catch { /* ignore */ } }, [store]);
-  useEffect(() => { try { sessionStorage.setItem(store, JSON.stringify(msgs.slice(-30))); } catch { /* ignore */ } }, [msgs, store]);
+  const [ready, setReady] = useState(false); // true once the saved chat has been read
+
+  // The chat is kept on this phone for this visit (localStorage), so a refresh, closing the tab
+  // or moving between screens carries on the same chat. It is read first and only then saved,
+  // so the greeting can never overwrite a saved chat.
+  useEffect(() => {
+    try {
+      const s = JSON.parse(localStorage.getItem(store) ?? sessionStorage.getItem(store) ?? 'null');
+      const kept = Array.isArray(s) ? s : s?.msgs;
+      if (Array.isArray(kept) && kept.length > 1) setMsgs(kept);
+    } catch { /* ignore */ }
+    setReady(true);
+  }, [store]);
+  useEffect(() => {
+    if (!ready) return;
+    try { if (msgs.length > 1) localStorage.setItem(store, JSON.stringify({ msgs: msgs.slice(-40), at: Date.now() })); } catch { /* private mode: the chat is just not kept */ }
+  }, [msgs, store, ready]);
   useEffect(() => { list.current?.scrollTo({ top: list.current.scrollHeight, behavior: 'smooth' }); }, [msgs, busy]);
 
   const send = async (raw) => {
@@ -51,7 +65,7 @@ export default function TableBell() {
     <div className="flex h-dvh flex-col bg-base">
       <TableHeader title="Ask Bell" />
       <h1 className="sr-only">Ask Bell</h1>
-      <div ref={list} role="log" aria-live="polite" aria-label="Chat with Bell" className="mx-auto w-full max-w-xl flex-1 space-y-4 overflow-y-auto px-4 pb-44 pt-5">
+      <div ref={list} role="log" aria-live="polite" aria-label="Chat with Bell" className={`mx-auto w-full max-w-xl flex-1 space-y-4 overflow-y-auto overscroll-contain px-4 pb-44 pt-5 ${CHAT_SCROLL}`}>
         {msgs.map((m, i) => (
           <div key={i}>
             {m.from === 'guest' ? (

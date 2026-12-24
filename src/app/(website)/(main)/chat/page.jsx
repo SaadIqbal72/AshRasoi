@@ -3,6 +3,7 @@ import { BellChat, BellIcon } from '@/global/components/BellChat';
 import { Monogram } from '@/website/components/ui/Monogram';
 import { getChrome } from '@/website/lib/data';
 import { getGuest } from '@/website/lib/auth/session';
+import { getBellSession, loadBellHistory } from '@/website/lib/bell-memory';
 
 export const metadata = { title: 'Ask Bell', description: 'Bell books tables, takes food orders and tracks them. Write in English or Urdu.' };
 
@@ -16,7 +17,8 @@ const CAN = [
 export const dynamic = 'force-dynamic';
 
 export default async function ChatPage() {
-  const [{ site }, guest] = await Promise.all([getChrome(), getGuest()]);
+  // the chat so far (the server remembers it, so a refresh shows it again)
+  const [{ site }, guest, history] = await Promise.all([getChrome(), getGuest(), getBellSession().then((sid) => loadBellHistory(sid, 60))]);
   return (
     <section className="pt-header relative overflow-hidden">
       <Monogram className="-left-36 top-[360px] hidden size-[560px] lg:block" />
@@ -31,7 +33,7 @@ export default async function ChatPage() {
           <p className="flex gap-2 text-xs text-mute"><Info className="size-4 shrink-0" />Bell is a computer assistant. A person from our team checks every booking and order.</p>
         </div>
         <h1 className="sr-only lg:hidden">Ask Bell</h1>
-        <BellChat phone={site.phone} signedIn={!!guest} firstName={guest?.name.split(' ')[0]} />
+        <BellChat phone={site.phone} signedIn={!!guest} firstName={guest?.name.split(' ')[0]} history={history} />
       </div>
     </section>
   );

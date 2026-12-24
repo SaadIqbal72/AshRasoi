@@ -1,5 +1,7 @@
 'use server';
 import { redirect } from 'next/navigation';
+import { cookies } from 'next/headers';
+import { BELL_COOKIE } from '@/website/lib/bell-memory';
 import { setSampleGuest, clearSampleGuest, setSamplePhoto, getGuest } from '@/website/lib/auth/session';
 import { revalidatePath } from 'next/cache';
 import { emailError, nameError, phoneError, formatPhone } from '@/website/lib/validate';
@@ -46,6 +48,7 @@ export async function signOutAction() {
     const { supabaseSignOut } = await import('@/website/lib/auth/actions-supabase');
     await supabaseSignOut();
   } else await clearSampleGuest();
+  (await cookies()).delete(BELL_COOKIE); // the next person on this device starts a new chat with Bell
   redirect('/');
 }
 
