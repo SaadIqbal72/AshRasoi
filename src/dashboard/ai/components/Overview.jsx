@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { CalendarCheck, ChatCircleDots, Confetti, Headset, Pause, Play, Star, BookOpen, TreeStructure } from '@/global/components/icons';
 import { switchAction } from '@/dashboard/ai/lib/actions';
 import { useAct } from '@/dashboard/waiter-and-cashier/components/ui';
-import { BellFace, BookingCard, CHANNEL, ChannelIcon, StatusChip, Switch, barGhost, barRed, card, time } from './bits';
+import { BookingCard, CHANNEL, ChannelIcon, StatusChip, Switch, barGhost, barRed, card, time } from './bits';
 
 export const SKILLS = [
   ['book_table', 'Book a table', 'Checks free tables, then confirms', CalendarCheck],
@@ -32,8 +32,8 @@ export function OverviewButtons({ paused, canEdit }) {
 export function Hero({ kpi, live, paused }) {
   const chat = live?.chat;
   return (
-    <section className="grid overflow-hidden rounded-[12px] bg-[var(--color-base)] text-cream lg:grid-cols-[minmax(0,1fr)_320px]">
-      <div className="relative grid gap-6 p-6 sm:p-8 md:grid-cols-[minmax(0,1fr)_220px] md:items-center">
+    <section className="grid overflow-hidden rounded-[12px] bg-[linear-gradient(110deg,#560d13_0%,#4a0a10_45%,#3a070c_100%)] text-cream lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="relative grid gap-6 p-6 sm:p-8 md:grid-cols-[minmax(0,1fr)_300px] md:items-center xl:grid-cols-[minmax(0,1fr)_390px] xl:py-4">
         <div>
           <span className="inline-flex items-center gap-2 rounded-full bg-raise px-3 py-1.5 text-sm"><span className={`size-2 rounded-full ${paused ? 'bg-gold' : 'bg-[#3e9a66]'}`} />{paused ? 'Paused, guests are asked to call' : 'Online, connected to n8n'}</span>
           <h2 className="mt-5 text-[2.25rem] font-semibold leading-[1.1] tracking-[-0.02em] text-white">{kpi.booked ? `Bell booked ${kpi.booked} ${kpi.booked === 1 ? 'table' : 'tables'} for you today` : 'Bell is ready for your guests'}</h2>
@@ -44,7 +44,12 @@ export function Hero({ kpi, live, paused }) {
             <div><dt className="sr-only">Always on</dt><dd className="text-2xl font-semibold text-white">24/7</dd><dd className="text-xs text-blush">always on</dd></div>
           </dl>
         </div>
-        <div aria-hidden className="mx-auto hidden size-[200px] place-items-center rounded-full bg-raise md:grid"><BellFace size={150} /></div>
+        <div aria-hidden className="relative mx-auto hidden size-[300px] place-items-center md:grid xl:size-[390px]">
+          <span className="absolute inset-0 rounded-full bg-[#5c1218]" />
+          <span className="absolute inset-[13%] rounded-full bg-[#741c22]" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/bell.svg" alt="" width={326} height={402} className="relative h-[104%] w-auto max-w-none drop-shadow-[0_16px_28px_rgba(0,0,0,0.35)]" />
+        </div>
       </div>
       <div className="m-4 flex min-h-[280px] flex-col rounded-[10px] bg-white p-4 text-[#1f1f1f]">
         {chat ? (

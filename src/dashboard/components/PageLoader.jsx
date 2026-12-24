@@ -15,7 +15,6 @@ export function PageLoader() {
             <span className="dash-shimmer block h-3.5 w-36 rounded-[6px]" />
           </div>
           <span className="dash-shimmer hidden h-10 w-28 rounded-[8px] sm:block" />
-          <span className="dash-shimmer size-11 rounded-full" />
         </div>
       </div>
       <div className="grid min-h-[calc(100dvh-7rem)] place-items-center py-10">

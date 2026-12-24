@@ -15,7 +15,7 @@ export async function getStaffUser() {
     const u = data?.user;
     if (!u) return null;
     const meta = u.user_metadata ?? {};
-    return { id: u.id, email: u.email ?? '', phone: u.phone ?? meta.phone ?? '', name: meta.full_name || meta.name || (u.email ?? '').split('@')[0], requestedRole: meta.requested_role || 'owner', confirmed: !!(u.email_confirmed_at || u.phone_confirmed_at) };
+    return { id: u.id, email: u.email ?? '', phone: u.phone ?? meta.phone ?? '', name: meta.full_name || meta.name || (u.email ?? '').split('@')[0], photo: meta.avatar_url || meta.picture || null, requestedRole: meta.requested_role || 'owner', confirmed: !!(u.email_confirmed_at || u.phone_confirmed_at) };
   }
   try { const u = JSON.parse((await cookies()).get('dash-sample-user')?.value ?? 'null'); return u ? { requestedRole: 'owner', ...u } : null; } catch { return null; }
 }
